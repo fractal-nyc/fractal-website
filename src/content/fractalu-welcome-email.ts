@@ -5,7 +5,6 @@
  * real note is ready. Keep the plain-text version next to the HTML.
  *
  * Filled in at send time:
- *   firstName    — first word of the name the student typed
  *   classTitle   — course title from the catalog
  *   substackUrl  — FRACTALU_SUBSTACK_URL below
  *
@@ -31,11 +30,6 @@ export function replyToForFrom(from: string): string {
   return EMAIL_ADDRESS.test(candidate) ? candidate : DEFAULT_FRACTALU_REPLY_TO;
 }
 
-export function welcomeFirstName(name: string): string {
-  const first = name.trim().split(/\s+/)[0];
-  return first || "there";
-}
-
 function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -51,34 +45,28 @@ export interface FractalUWelcomeEmail {
 }
 
 export function buildFractaluWelcomeEmail(input: {
-  name: string;
   classTitle: string;
 }): FractalUWelcomeEmail {
-  const firstName = welcomeFirstName(input.name);
   const classTitle = input.classTitle.replace(/[\r\n]+/g, " ").trim();
   const substackUrl = FRACTALU_SUBSTACK_URL;
   const subject = `Welcome — you're applying to ${classTitle}`;
   const text = [
-    `Hi ${firstName},`,
+    `You're applying to ${classTitle} at FractalU. This placeholder note is from Priya — the real welcome will replace it.`,
     "",
-    `You're applying to ${classTitle} at Fractal U. This placeholder note is from Priya — the real welcome will replace it.`,
-    "",
-    `You can follow Fractal U on Substack: ${substackUrl}`,
+    `You can follow FractalU on Substack: ${substackUrl}`,
     "",
     "Priya",
-    "Fractal U",
+    "FractalU",
   ].join("\n");
-  const safeName = escapeHtml(firstName);
   const safeTitle = escapeHtml(classTitle);
   const safeUrl = escapeHtml(substackUrl);
   // Literal colors: mail clients do not load the site stylesheet.
   const html = `<!DOCTYPE html>
 <html lang="en">
 <body style="margin:0;padding:24px;background:#ffffff;color:#1a1a1a;font-family:Georgia, 'Times New Roman', serif;font-size:16px;line-height:1.5;">
-  <p>Hi ${safeName},</p>
-  <p>You're applying to ${safeTitle} at Fractal U. This placeholder note is from Priya — the real welcome will replace it.</p>
-  <p>You can follow Fractal U on Substack:<br><a href="${safeUrl}">${safeUrl}</a></p>
-  <p>Priya<br>Fractal U</p>
+  <p>You're applying to ${safeTitle} at FractalU. This placeholder note is from Priya — the real welcome will replace it.</p>
+  <p>You can follow FractalU on Substack:<br><a href="${safeUrl}">${safeUrl}</a></p>
+  <p>Priya<br>FractalU</p>
 </body>
 </html>`;
   return { subject, html, text };

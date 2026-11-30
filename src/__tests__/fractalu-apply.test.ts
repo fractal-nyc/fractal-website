@@ -38,7 +38,7 @@ function harness(catalog: FractalUCatalog = FRACTALU_CATALOG) {
   return { deps, sendEmail, storeSignup };
 }
 
-describe("Fractal U apply function", () => {
+describe("FractalU apply function", () => {
   it("exposes a Vercel fetch handler and keeps /api out of the SPA rewrite", () => {
     expect(typeof fractaluApplyFunction.fetch).toBe("function");
     const vercel = JSON.parse(readFileSync(resolve(process.cwd(), "vercel.json"), "utf8")) as {
@@ -52,7 +52,6 @@ describe("Fractal U apply function", () => {
   it("sends one welcome email, records the signup, and returns the teacher's form", async () => {
     const { deps, sendEmail, storeSignup } = harness();
     const response = await handleFractaluApply(post({
-      name: "Ada Lovelace",
       email: "Ada@Example.com",
       slug: "mission-driven-money",
     }), deps);
@@ -62,12 +61,10 @@ describe("Fractal U apply function", () => {
     expect(sendEmail).toHaveBeenCalledTimes(1);
     expect(sendEmail).toHaveBeenCalledWith({
       to: "ada@example.com",
-      name: "Ada Lovelace",
       classTitle: course.title,
     });
     expect(storeSignup).toHaveBeenCalledWith({
       timestamp: "2026-11-30T14:40:00.000Z",
-      name: "Ada Lovelace",
       email: "ada@example.com",
       classSlug: "mission-driven-money",
       classTitle: course.title,
@@ -78,7 +75,6 @@ describe("Fractal U apply function", () => {
     const emailDown = harness();
     emailDown.sendEmail.mockRejectedValue(new Error("resend down"));
     const stored = await handleFractaluApply(post({
-      name: "Ada Lovelace",
       email: "ada@example.com",
       slug: "mission-driven-money",
     }), emailDown.deps);
@@ -88,7 +84,6 @@ describe("Fractal U apply function", () => {
     const blobDown = harness();
     blobDown.storeSignup.mockRejectedValue(new Error("blob down"));
     const emailed = await handleFractaluApply(post({
-      name: "Ada Lovelace",
       email: "ada@example.com",
       slug: "mission-driven-money",
     }), blobDown.deps);
@@ -100,7 +95,6 @@ describe("Fractal U apply function", () => {
   it("rejects a bad email and an unknown class without sending", async () => {
     const { deps, sendEmail, storeSignup } = harness();
     const invalid = await handleFractaluApply(post({
-      name: "Ada",
       email: "not-an-email",
       slug: "mission-driven-money",
     }), deps);
@@ -108,7 +102,6 @@ describe("Fractal U apply function", () => {
     expect(sendEmail).not.toHaveBeenCalled();
 
     const missing = await handleFractaluApply(post({
-      name: "Ada",
       email: "ada@example.com",
       slug: "not-a-class",
     }), deps);
@@ -119,7 +112,6 @@ describe("Fractal U apply function", () => {
   it("skips the email and the record when the honeypot is filled, then still redirects", async () => {
     const { deps, sendEmail, storeSignup } = harness();
     const response = await handleFractaluApply(post({
-      name: "Ada Lovelace",
       email: "ada@example.com",
       slug: "mission-driven-money",
       company: "acme",
@@ -136,7 +128,6 @@ describe("Fractal U apply function", () => {
       courses: [{ ...course, applicationUrl: "javascript:alert(1)" }],
     });
     const response = await handleFractaluApply(post({
-      name: "Ada",
       email: "ada@example.com",
       slug: course.id,
     }), deps);
@@ -150,18 +141,21 @@ describe("Fractal U apply function", () => {
   });
 });
 
-describe("Fractal U welcome email", () => {
-  it("greets by first name, names the class, and links the Substack placeholder", () => {
+describe("FractalU welcome email", () => {
+  it("names the class and links the Substack placeholder without a first-name greeting", () => {
     const email = buildFractaluWelcomeEmail({
-      name: "Ada Lovelace",
       classTitle: `Mission <Money> & "more"`,
     });
     expect(email.subject).toContain("Mission <Money>");
-    expect(email.text).toContain("Hi Ada,");
+    expect(email.text).not.toMatch(/^Hi /);
     expect(email.text).toContain("Mission <Money> & \"more\"");
+    expect(email.text).toContain("FractalU");
+    expect(email.text).not.toContain("Fractal U");
     expect(email.text).toContain(FRACTALU_SUBSTACK_URL);
-    expect(email.html).toContain("Hi Ada,");
+    expect(email.html).not.toContain("Hi ");
     expect(email.html).toContain("Mission &lt;Money&gt; &amp; &quot;more&quot;");
+    expect(email.html).toContain("FractalU");
+    expect(email.html).not.toContain("Fractal U");
     expect(email.html).toContain(`href="${FRACTALU_SUBSTACK_URL}"`);
     expect(email.html).not.toContain("<Money>");
   });
@@ -172,7 +166,7 @@ describe("Fractal U welcome email", () => {
 
     const send = vi.fn(async () => ({ data: { id: "email_1" }, error: null }));
     await sendFractaluWelcome(
-      { to: "ada@example.com", name: "Ada Lovelace", classTitle: course.title },
+      { to: "ada@example.com", classTitle: course.title },
       { RESEND_API_KEY: "re_test", FRACTALU_FROM_EMAIL: "Priya Rose <priya@fractalnyc.com>" },
       { emails: { send } },
     );
@@ -185,7 +179,7 @@ describe("Fractal U welcome email", () => {
 
     const skipped = vi.fn();
     await sendFractaluWelcome(
-      { to: "ada@example.com", name: "Ada", classTitle: course.title },
+      { to: "ada@example.com", classTitle: course.title },
       {},
       { emails: { send: skipped } },
     );
@@ -193,7 +187,7 @@ describe("Fractal U welcome email", () => {
   });
 });
 
-describe("Fractal U signup records", () => {
+describe("FractalU signup records", () => {
   it("writes one private JSON object under fractalu-signups/", async () => {
     const put = vi.fn(async (_pathname: string, body: string) => {
       void body;
@@ -201,7 +195,6 @@ describe("Fractal U signup records", () => {
     });
     await storeFractaluSignup({
       timestamp: "2026-11-30T14:40:00.000Z",
-      name: "Ada Lovelace",
       email: "ada@example.com",
       classSlug: "mission-driven-money",
       classTitle: course.title,
@@ -220,7 +213,6 @@ describe("Fractal U signup records", () => {
     const put = vi.fn();
     await storeFractaluSignup({
       timestamp: "2026-11-30T14:40:00.000Z",
-      name: "Ada",
       email: "ada@example.com",
       classSlug: "mission-driven-money",
       classTitle: course.title,

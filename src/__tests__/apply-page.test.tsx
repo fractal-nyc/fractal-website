@@ -40,14 +40,16 @@ afterEach(() => {
 });
 
 describe("Apply page", () => {
-  it("renders the class, teacher, and welcome line for a real slug", () => {
+  it("renders the class and an email-only form for a real slug", () => {
     renderAt(`/apply/${COURSE_ID}`);
+    expect(screen.getByText("FractalU")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: course.title })).toBeInTheDocument();
     expect(screen.getByText(new RegExp(course.instructor))).toBeInTheDocument();
     expect(screen.getByText(new RegExp(FRACTALU_CATALOG.semester))).toBeInTheDocument();
-    expect(screen.getByText(/welcome email from Fractal U/)).toBeInTheDocument();
+    expect(screen.queryByLabelText("Name")).toBeNull();
+    expect(screen.queryByText(/By continuing/)).toBeNull();
     expect(screen.getByRole("button", { name: "Next" })).toBeEnabled();
-    expect(document.title).toContain(course.title);
+    expect(document.title).toContain("FractalU");
   });
 
   it("keeps the form in one column at a 375px viewport", () => {
@@ -56,7 +58,7 @@ describe("Apply page", () => {
     const form = screen.getByRole("form", { name: `Apply to ${course.title}` });
     expect(window.innerWidth).toBe(375);
     expect(form).toHaveClass("flex-col", "w-full");
-    expect(screen.getByLabelText("Name")).toHaveClass("w-full");
+    expect(screen.queryByLabelText("Name")).toBeNull();
     expect(screen.getByLabelText("Email")).toHaveClass("w-full");
     expect(screen.getByRole("button", { name: "Next" })).toBeVisible();
   });
@@ -92,17 +94,16 @@ describe("Apply page", () => {
       </WouterRouter>,
     );
 
-    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Ada Lovelace" } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
 
     await waitFor(() => expect(redirect).toHaveBeenCalledWith(course.applicationUrl));
     const init = fetchMock.mock.calls[0]?.[1];
     expect(init?.method).toBe("POST");
-    expect(JSON.parse(String(init?.body))).toMatchObject({
-      name: "Ada Lovelace",
+    expect(JSON.parse(String(init?.body))).toEqual({
       email: "ada@example.com",
       slug: COURSE_ID,
+      company: "",
     });
   });
 
@@ -119,7 +120,6 @@ describe("Apply page", () => {
         </FractalUContentProvider>
       </WouterRouter>,
     );
-    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Ada Lovelace" } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await waitFor(() => expect(redirect).toHaveBeenCalledWith(course.applicationUrl));
@@ -137,9 +137,9 @@ describe("Apply page", () => {
         </FractalUContentProvider>
       </WouterRouter>,
     );
-    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "not-an-email" } });
     fireEvent.submit(screen.getByRole("form", { name: `Apply to ${course.title}` }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Enter your name.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Enter a valid email address.");
     expect(fetchMock).not.toHaveBeenCalled();
     expect(redirect).not.toHaveBeenCalled();
   });

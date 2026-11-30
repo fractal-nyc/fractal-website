@@ -57,7 +57,7 @@ export async function handleFractaluApply(
     }
     payload = JSON.parse(text);
   } catch {
-    return json({ ok: false, error: "Enter your name and email." }, 400);
+    return json({ ok: false, error: "Enter your email." }, 400);
   }
 
   const parsed = validateApplyInput(payload);
@@ -73,7 +73,6 @@ export async function handleFractaluApply(
   if (!parsed.value.honeypot) {
     const record: FractalUSignupRecord = {
       timestamp: (deps.now?.() ?? new Date()).toISOString(),
-      name: parsed.value.name,
       email: parsed.value.email,
       classSlug: course.id,
       classTitle: course.title,
@@ -84,7 +83,7 @@ export async function handleFractaluApply(
       ?? ((entry: FractalUSignupRecord) => storeFractaluSignup(entry, { token: env.BLOB_READ_WRITE_TOKEN }));
     await Promise.all([
       bestEffort(
-        sendEmail({ to: parsed.value.email, name: parsed.value.name, classTitle: course.title }),
+        sendEmail({ to: parsed.value.email, classTitle: course.title }),
         "welcome email",
       ),
       bestEffort(storeSignup(record), "signup record"),

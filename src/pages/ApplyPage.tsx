@@ -38,7 +38,7 @@ function MissingClass() {
       <div data-apply-state="missing">
         <h1 className="text-title text-background">This class isn't open for applications.</h1>
         <p className="text-body mt-4 text-background/80">
-          That link doesn't match a Fractal U class with an application form.
+          That link doesn't match a FractalU class with an application form.
         </p>
         <p className="text-body mt-6">
           <Link href="/education" className="text-background underline decoration-background/40 underline-offset-4">
@@ -59,7 +59,6 @@ function ApplyForm({
   semester: string;
   redirect: (url: string) => void;
 }) {
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -67,12 +66,12 @@ function ApplyForm({
   const teacher = course.instructor;
 
   useEffect(() => {
-    document.title = `Apply · ${course.title} · Fractal U`;
+    document.title = `Apply · ${course.title} · FractalU`;
   }, [course.title]);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const parsed = validateApplyInput({ name, email, slug: course.id, company });
+    const parsed = validateApplyInput({ email, slug: course.id, company });
     if (!parsed.ok) {
       setError(parsed.error);
       return;
@@ -83,11 +82,11 @@ function ApplyForm({
       const response = await fetch("/api/fractalu-apply", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, email, slug: course.id, company }),
+        body: JSON.stringify({ email, slug: course.id, company }),
       });
       if (response.status === 400) {
         const payload = await response.json().catch(() => null) as { error?: string } | null;
-        setError(payload?.error ?? "Check your name and email, then try again.");
+        setError(payload?.error ?? "Check your email, then try again.");
         setSubmitting(false);
         return;
       }
@@ -107,7 +106,7 @@ function ApplyForm({
   return (
     <ApplyShell>
       <div data-apply-state="ready">
-        <p className="text-label text-background/70">Fractal U</p>
+        <p className="text-label text-background/70">FractalU</p>
         <h1 className="text-title mt-3 text-background">{course.title}</h1>
         <p className="text-body mt-3 text-background/80">
           {[teacher, semester].filter(Boolean).join(" · ")}
@@ -129,20 +128,6 @@ function ApplyForm({
             />
           </div>
           <div>
-            <label htmlFor="apply-name" className="text-label text-background">Name</label>
-            <input
-              id="apply-name"
-              name="name"
-              type="text"
-              required
-              autoComplete="name"
-              maxLength={80}
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              className="text-input mt-2 w-full rounded-md border border-foreground/15 bg-background px-3 py-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-house-education-light)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            />
-          </div>
-          <div>
             <label htmlFor="apply-email" className="text-label text-background">Email</label>
             <input
               id="apply-email"
@@ -156,9 +141,6 @@ function ApplyForm({
               className="text-input mt-2 w-full rounded-md border border-foreground/15 bg-background px-3 py-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-house-education-light)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             />
           </div>
-          <p className="text-body text-background/80">
-            By continuing, you'll get a welcome email from Fractal U.
-          </p>
           {error && (
             <p role="alert" className="text-body text-background">{error}</p>
           )}
@@ -186,7 +168,7 @@ export function ApplyExperience({
   const open = course && isSafeFractalUUrl(course.applicationUrl) ? course : undefined;
 
   useEffect(() => {
-    if (!open) document.title = "Apply · Fractal U";
+    if (!open) document.title = "Apply · FractalU";
   }, [open]);
 
   if (!open && status === "loading") {

@@ -2,7 +2,6 @@ import { put } from "@vercel/blob";
 
 export interface FractalUSignupRecord {
   timestamp: string;
-  name: string;
   email: string;
   classSlug: string;
   classTitle: string;

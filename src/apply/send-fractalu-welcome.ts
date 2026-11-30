@@ -7,7 +7,6 @@ import {
 
 export interface WelcomeSend {
   to: string;
-  name: string;
   classTitle: string;
 }
 
@@ -40,7 +39,7 @@ export async function sendFractaluWelcome(
     return;
   }
   const from = fractaluFromAddress(env);
-  const email = buildFractaluWelcomeEmail({ name: message.name, classTitle: message.classTitle });
+  const email = buildFractaluWelcomeEmail({ classTitle: message.classTitle });
   const resend = client ?? new Resend(apiKey);
   const { error } = await resend.emails.send({
     from,
