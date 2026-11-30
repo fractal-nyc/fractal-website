@@ -4,7 +4,7 @@
  * Subject and both bodies are the note students receive after they
  * apply. Keep the plain-text version next to the HTML.
  *
- * Swap FRACTAL_AI_ACCELERATOR_URL when the Dub short link is ready.
+ * FRACTAL_AI_ACCELERATOR_URL is the Dub short link in the welcome note.
  * This send does not add the student to a mailing list.
  * ---------------------------------------------------------------
  */
@@ -12,7 +12,7 @@
 export const FRACTALU_WELCOME_SUBJECT = "So, what is Fractal?";
 
 /** One-line swap for the Fractal AI Accelerator link in the welcome note. */
-export const FRACTAL_AI_ACCELERATOR_URL = "https://www.fractalaccelerator.com/";
+export const FRACTAL_AI_ACCELERATOR_URL = "https://go.fractalaccelerator.com/fractalu-welcome-email";
 
 const FRACTALU_URL = "https://fractalnyc.com/education";
 const FRACTAL_URL = "https://fractalnyc.com";

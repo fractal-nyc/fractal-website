@@ -144,6 +144,7 @@ describe("FractalU apply function", () => {
 describe("FractalU welcome email", () => {
   it("uses Priya's note, links the named places, and leaves Fractal Campus and the class unlinked", () => {
     const email = buildFractaluWelcomeEmail();
+    expect(FRACTAL_AI_ACCELERATOR_URL).toBe("https://go.fractalaccelerator.com/fractalu-welcome-email");
     expect(email.subject).toBe(FRACTALU_WELCOME_SUBJECT);
     expect(email.text).toContain("Thanks for applying to FractalU (https://fractalnyc.com/education).");
     expect(email.text).toContain("So, what is Fractal (https://fractalnyc.com)?");
