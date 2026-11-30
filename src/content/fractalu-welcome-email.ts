@@ -1,19 +1,26 @@
 /**
  * WELCOME EMAIL — edit this file.
  * ---------------------------------------------------------------
- * Placeholder copy. Replace the subject and both bodies when the
- * real note is ready. Keep the plain-text version next to the HTML.
+ * Subject and both bodies are the note students receive after they
+ * apply. Keep the plain-text version next to the HTML.
  *
- * Filled in at send time:
- *   classTitle   — course title from the catalog
- *   substackUrl  — FRACTALU_SUBSTACK_URL below
- *
+ * Swap FRACTAL_AI_ACCELERATOR_URL when the Dub short link is ready.
  * This send does not add the student to a mailing list.
  * ---------------------------------------------------------------
  */
 
-/** Placeholder Fractal Substack URL. Swap this when the real one is confirmed. */
-export const FRACTALU_SUBSTACK_URL = "https://fractaluniversity.substack.com";
+export const FRACTALU_WELCOME_SUBJECT = "So, what is Fractal?";
+
+/** One-line swap for the Fractal AI Accelerator link in the welcome note. */
+export const FRACTAL_AI_ACCELERATOR_URL = "https://www.fractalaccelerator.com/";
+
+const FRACTALU_URL = "https://fractalnyc.com/education";
+const FRACTAL_URL = "https://fractalnyc.com";
+const MAXIMUM_NEW_YORK_URL = "https://www.maximumnewyork.com/";
+const MERLINS_PLACE_URL = "https://supernuclear.substack.com/p/case-study-merlins-place";
+const EVENTS_URL = "https://fractalnyc.com/events";
+const DISCORD_URL = "https://discord.gg/GWFhSatyPX";
+const CUTIES_URL = "https://cuties.app/community/fractal/directory";
 
 /** Default From. Override the whole value with FRACTALU_FROM_EMAIL. */
 export const DEFAULT_FRACTALU_FROM_EMAIL = "Priya Rose <priya@fractalnyc.com>";
@@ -30,44 +37,45 @@ export function replyToForFrom(from: string): string {
   return EMAIL_ADDRESS.test(candidate) ? candidate : DEFAULT_FRACTALU_REPLY_TO;
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
 export interface FractalUWelcomeEmail {
   subject: string;
   html: string;
   text: string;
 }
 
-export function buildFractaluWelcomeEmail(input: {
-  classTitle: string;
-}): FractalUWelcomeEmail {
-  const classTitle = input.classTitle.replace(/[\r\n]+/g, " ").trim();
-  const substackUrl = FRACTALU_SUBSTACK_URL;
-  const subject = `Welcome — you're applying to ${classTitle}`;
+function link(href: string, label: string): string {
+  return `<a href="${href}" style="color:#1155cc;text-decoration:underline;">${label}</a>`;
+}
+
+export function buildFractaluWelcomeEmail(): FractalUWelcomeEmail {
   const text = [
-    `You're applying to ${classTitle} at FractalU. This placeholder note is from Priya — the real welcome will replace it.`,
+    `Thanks for applying to FractalU (${FRACTALU_URL}). Instructor(s) will contact you separately about classes you applied to. In the meantime, we'd love to properly introduce ourselves.`,
     "",
-    `You can follow FractalU on Substack: ${substackUrl}`,
+    `So, what is Fractal (${FRACTAL_URL})?`,
     "",
-    "Priya",
-    "FractalU",
+    "Fractal is a community of friendly, ambitious nerds in NYC. It began a few years ago, when my husband and I set out to bring 1,000 of us within a five-minute walk of one another. By the time 20 friends had moved nearby, our neighborhood was full of dinners, dance parties, salons, and spontaneous run-ins. It felt like being on a campus.",
+    "",
+    `The density unleashed immense creative energy. Today, the broader ecosystem includes FractalU (${FRACTALU_URL}), Fractal Campus, Fractal AI Accelerator (${FRACTAL_AI_ACCELERATOR_URL}), Maximum New York (${MAXIMUM_NEW_YORK_URL}), Merlin's Place (${MERLINS_PLACE_URL}) and hundreds of events (${EVENTS_URL}).`,
+    "",
+    `Say hi on Discord (${DISCORD_URL}), or meet people via our opt-in directory on Cuties (${CUTIES_URL}).`,
+    "",
+    "See you soon,",
+    "Priya + the FractalU crew",
   ].join("\n");
-  const safeTitle = escapeHtml(classTitle);
-  const safeUrl = escapeHtml(substackUrl);
+
   // Literal colors: mail clients do not load the site stylesheet.
+  // Kept plain so it reads as a note from Priya, not a campaign.
   const html = `<!DOCTYPE html>
 <html lang="en">
-<body style="margin:0;padding:24px;background:#ffffff;color:#1a1a1a;font-family:Georgia, 'Times New Roman', serif;font-size:16px;line-height:1.5;">
-  <p>You're applying to ${safeTitle} at FractalU. This placeholder note is from Priya — the real welcome will replace it.</p>
-  <p>You can follow FractalU on Substack:<br><a href="${safeUrl}">${safeUrl}</a></p>
-  <p>Priya<br>FractalU</p>
+<body style="margin:0;padding:0;background:#ffffff;color:#222222;font-family:Helvetica, Arial, sans-serif;font-size:16px;line-height:1.5;">
+  <p style="margin:0 0 16px;">Thanks for applying to ${link(FRACTALU_URL, "FractalU")}. Instructor(s) will contact you separately about classes you applied to. In the meantime, we'd love to properly introduce ourselves.</p>
+  <p style="margin:0 0 16px;">So, what is ${link(FRACTAL_URL, "Fractal")}?</p>
+  <p style="margin:0 0 16px;">Fractal is a community of friendly, ambitious nerds in NYC. It began a few years ago, when my husband and I set out to bring 1,000 of us within a five-minute walk of one another. By the time 20 friends had moved nearby, our neighborhood was full of dinners, dance parties, salons, and spontaneous run-ins. It felt like being on a campus.</p>
+  <p style="margin:0 0 16px;">The density unleashed immense creative energy. Today, the broader ecosystem includes ${link(FRACTALU_URL, "FractalU")}, Fractal Campus, ${link(FRACTAL_AI_ACCELERATOR_URL, "Fractal AI Accelerator")}, ${link(MAXIMUM_NEW_YORK_URL, "Maximum New York")}, ${link(MERLINS_PLACE_URL, "Merlin's Place")} and ${link(EVENTS_URL, "hundreds of events")}.</p>
+  <p style="margin:0 0 16px;">Say hi on ${link(DISCORD_URL, "Discord")}, or meet people via our opt-in directory on ${link(CUTIES_URL, "Cuties")}.</p>
+  <p style="margin:0;">See you soon,<br>Priya + the FractalU crew</p>
 </body>
 </html>`;
-  return { subject, html, text };
+
+  return { subject: FRACTALU_WELCOME_SUBJECT, html, text };
 }

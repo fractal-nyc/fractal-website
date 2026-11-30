@@ -83,7 +83,7 @@ export async function handleFractaluApply(
       ?? ((entry: FractalUSignupRecord) => storeFractaluSignup(entry, { token: env.BLOB_READ_WRITE_TOKEN }));
     await Promise.all([
       bestEffort(
-        sendEmail({ to: parsed.value.email, classTitle: course.title }),
+        sendEmail({ to: parsed.value.email }),
         "welcome email",
       ),
       bestEffort(storeSignup(record), "signup record"),

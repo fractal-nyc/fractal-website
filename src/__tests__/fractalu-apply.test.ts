@@ -8,7 +8,8 @@ import { storeFractaluSignup } from "@/apply/store-fractalu-signup";
 import {
   DEFAULT_FRACTALU_FROM_EMAIL,
   DEFAULT_FRACTALU_REPLY_TO,
-  FRACTALU_SUBSTACK_URL,
+  FRACTAL_AI_ACCELERATOR_URL,
+  FRACTALU_WELCOME_SUBJECT,
   buildFractaluWelcomeEmail,
   replyToForFrom,
 } from "@/content/fractalu-welcome-email";
@@ -61,7 +62,6 @@ describe("FractalU apply function", () => {
     expect(sendEmail).toHaveBeenCalledTimes(1);
     expect(sendEmail).toHaveBeenCalledWith({
       to: "ada@example.com",
-      classTitle: course.title,
     });
     expect(storeSignup).toHaveBeenCalledWith({
       timestamp: "2026-11-30T14:40:00.000Z",
@@ -142,22 +142,27 @@ describe("FractalU apply function", () => {
 });
 
 describe("FractalU welcome email", () => {
-  it("names the class and links the Substack placeholder without a first-name greeting", () => {
-    const email = buildFractaluWelcomeEmail({
-      classTitle: `Mission <Money> & "more"`,
-    });
-    expect(email.subject).toContain("Mission <Money>");
-    expect(email.text).not.toMatch(/^Hi /);
-    expect(email.text).toContain("Mission <Money> & \"more\"");
-    expect(email.text).toContain("FractalU");
-    expect(email.text).not.toContain("Fractal U");
-    expect(email.text).toContain(FRACTALU_SUBSTACK_URL);
-    expect(email.html).not.toContain("Hi ");
-    expect(email.html).toContain("Mission &lt;Money&gt; &amp; &quot;more&quot;");
-    expect(email.html).toContain("FractalU");
-    expect(email.html).not.toContain("Fractal U");
-    expect(email.html).toContain(`href="${FRACTALU_SUBSTACK_URL}"`);
-    expect(email.html).not.toContain("<Money>");
+  it("uses Priya's note, links the named places, and leaves Fractal Campus and the class unlinked", () => {
+    const email = buildFractaluWelcomeEmail();
+    expect(email.subject).toBe(FRACTALU_WELCOME_SUBJECT);
+    expect(email.text).toContain("Thanks for applying to FractalU (https://fractalnyc.com/education).");
+    expect(email.text).toContain("So, what is Fractal (https://fractalnyc.com)?");
+    expect(email.text).toContain(`Fractal AI Accelerator (${FRACTAL_AI_ACCELERATOR_URL})`);
+    expect(email.text).toContain("Fractal Campus,");
+    expect(email.text).not.toContain("Fractal Campus (http");
+    expect(email.text).not.toContain(course.title);
+    expect(email.text).toContain("See you soon,\nPriya + the FractalU crew");
+    expect(email.html).toContain('href="https://fractalnyc.com/education"');
+    expect(email.html).toContain('href="https://fractalnyc.com"');
+    expect(email.html).toContain(`href="${FRACTAL_AI_ACCELERATOR_URL}"`);
+    expect(email.html).toContain('href="https://www.maximumnewyork.com/"');
+    expect(email.html).toContain('href="https://supernuclear.substack.com/p/case-study-merlins-place"');
+    expect(email.html).toContain('href="https://fractalnyc.com/events"');
+    expect(email.html).toContain('href="https://discord.gg/GWFhSatyPX"');
+    expect(email.html).toContain('href="https://cuties.app/community/fractal/directory"');
+    expect(email.html).toContain("Fractal Campus");
+    expect(email.html).not.toContain(">Fractal Campus</a>");
+    expect(email.html).not.toContain(course.title);
   });
 
   it("defaults the sender to Priya and lets FRACTALU_FROM_EMAIL override From and reply-to", async () => {
@@ -166,7 +171,7 @@ describe("FractalU welcome email", () => {
 
     const send = vi.fn(async () => ({ data: { id: "email_1" }, error: null }));
     await sendFractaluWelcome(
-      { to: "ada@example.com", classTitle: course.title },
+      { to: "ada@example.com" },
       { RESEND_API_KEY: "re_test", FRACTALU_FROM_EMAIL: "Priya Rose <priya@fractalnyc.com>" },
       { emails: { send } },
     );
@@ -174,12 +179,12 @@ describe("FractalU welcome email", () => {
       from: "Priya Rose <priya@fractalnyc.com>",
       replyTo: "priya@fractalnyc.com",
       to: ["ada@example.com"],
-      subject: expect.stringContaining(course.title),
+      subject: FRACTALU_WELCOME_SUBJECT,
     }));
 
     const skipped = vi.fn();
     await sendFractaluWelcome(
-      { to: "ada@example.com", classTitle: course.title },
+      { to: "ada@example.com" },
       {},
       { emails: { send: skipped } },
     );
