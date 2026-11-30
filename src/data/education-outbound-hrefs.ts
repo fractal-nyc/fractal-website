@@ -1,4 +1,5 @@
 import { EDUCATION_EVENT, isEducationEventVisible } from "./education-event";
+import { fractalUApplyPath } from "./fractalu-apply-path";
 import { FRACTALU_CATALOG } from "./fractalu";
 
 const SUBSTACK_URL = "https://fractaluniversity.substack.com";
@@ -10,7 +11,7 @@ export function fractalUCatalogOutboundHrefs(): string[] {
   return [
     ...FRACTALU_CATALOG.courses.flatMap((course) => [
       ...(course.detailsUrl ? [course.detailsUrl] : []),
-      course.applicationUrl,
+      fractalUApplyPath(course.id),
       ...(course.videoUrl ? [course.videoUrl] : []),
     ]),
     ...FRACTALU_CATALOG.clubs.flatMap((club) => [

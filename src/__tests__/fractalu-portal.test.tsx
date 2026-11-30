@@ -11,6 +11,7 @@ import {
   FRACTALU_CATEGORIES,
   FRACTALU_SOURCE_PROVENANCE,
 } from "@/data/fractalu";
+import { fractalUApplyPath } from "@/data/fractalu-apply-path";
 
 const MEL_BRAND_BIO =
   "Mel Brand is a Brooklyn-based industrial designer creating environmentally conscious furniture that balances sustainability with playful conceptual thinking. With 10 years of experience in architecture, architectural lighting design, and industrial design her work considers the relationship between furniture, space, and human interaction in the home. She brings levity to complex topics, using humor as a design tool to make serious issues more approachable. Her recent projects span furniture, lighting, and home goods, often working with materials such as wood, 3D printing, ceramics, and fabric. By combining thoughtful design with a systems-oriented mindset, Mel aims to create work that sparks both joy and reflection.";
@@ -25,7 +26,7 @@ function expectedPortalOutboundHrefs() {
   return [
     ...FRACTALU_CATALOG.courses.flatMap((course) => [
       ...(course.detailsUrl ? [course.detailsUrl] : []),
-      course.applicationUrl,
+      fractalUApplyPath(course.id),
       ...(course.videoUrl ? [course.videoUrl] : []),
     ]),
     ...FRACTALU_CATALOG.clubs.flatMap((club) => [
@@ -554,7 +555,7 @@ describe("FractalUniversityPortal", () => {
     expect(fallbackCard.querySelector("[data-course-title-fallback]")).toBeTruthy();
     expect(within(fallbackCard).getByRole("link", { name: /^Apply for / })).toHaveAttribute(
       "href",
-      fallbackSample.applicationUrl,
+      fractalUApplyPath(fallbackSample.id),
     );
   });
 

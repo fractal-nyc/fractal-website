@@ -1,9 +1,9 @@
-import { FRACTALU_CATALOG, type FractalUCatalog } from "@/data/fractalu";
-import { normalizeFractalUCatalog } from "@/content/normalize-fractalu";
-import { createPublishedSanityClient } from "@/sanity/client";
-import { getSanityPublicConfig, type SanityPublicConfig } from "@/sanity/env";
-import { FRACTALU_CATALOG_QUERY } from "@/sanity/queries";
-import type { FRACTALU_CATALOG_QUERYResult } from "@/sanity/sanity.types";
+import { FRACTALU_CATALOG, type FractalUCatalog } from "../data/fractalu";
+import { normalizeFractalUCatalog } from "../content/normalize-fractalu";
+import { createPublishedSanityClient } from "./client";
+import { getSanityPublicConfig, type SanityPublicConfig } from "./env";
+import { FRACTALU_CATALOG_QUERY } from "./queries";
+import type { FRACTALU_CATALOG_QUERYResult } from "./sanity.types";
 
 export async function loadPublishedFractalUCatalog(
   config?: SanityPublicConfig,

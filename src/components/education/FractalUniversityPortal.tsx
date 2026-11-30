@@ -24,6 +24,7 @@ import {
   type FractalUClub,
   type FractalUCourse,
 } from "@/data/fractalu";
+import { fractalUApplyPath } from "@/data/fractalu-apply-path";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useFractalUContent } from "@/content/FractalUContentProvider";
 
@@ -190,7 +191,7 @@ function CourseActions({ course }: { course: FractalUCourse }) {
   return (
     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 md:mt-5">
       <EducationOutboundLink
-        href={course.applicationUrl}
+        href={fractalUApplyPath(course.id)}
         accessibleName={`${course.applicationLabel} for ${course.title}`}
       >
         {course.applicationLabel}

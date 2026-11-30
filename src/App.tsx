@@ -11,6 +11,7 @@ import { PeoplePage } from "@/pages/PeoplePage";
 import { EducationPage } from "@/pages/EducationPage";
 import { CapPage } from "@/pages/CapPage";
 import { MembersPage } from "@/pages/MembersPage";
+import { ApplyPage } from "@/pages/ApplyPage";
 import { membersHomePathForHost } from "@/data/member-links";
 
 import NotFound from "@/pages/not-found";
@@ -46,9 +47,12 @@ function PageBackground() {
     const root = document.documentElement;
     const pathname = location.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/";
 
+    const applyPage = pathname === "/apply" || pathname.startsWith("/apply/");
     root.style.setProperty(
       "--page-background",
-      PAGE_BACKGROUND_BY_ROUTE[pathname] ?? DEFAULT_PAGE_BACKGROUND,
+      applyPage
+        ? "var(--color-house-education-deep)"
+        : PAGE_BACKGROUND_BY_ROUTE[pathname] ?? DEFAULT_PAGE_BACKGROUND,
     );
 
     return () => {
@@ -94,6 +98,7 @@ function Router() {
       <Route path="/library" component={LibraryPage} />
       <Route path="/people" component={PeoplePage} />
       <Route path="/education" component={EducationPage} />
+      <Route path="/apply/:slug" component={ApplyPage} />
       <Route path="/members" component={MembersPage} />
 
       {/* Legacy Education paths now lead to the first-party destination hub. */}
