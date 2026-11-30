@@ -32,9 +32,6 @@ test-results/
 # Local agent coordination state (required locally; never commit)
 .lattice/
 
-# Generated FractalU welcome-email preview
-tmp/
-
 # Claude Code worktrees
 .claude/worktrees/
 

@@ -3,16 +3,13 @@ import { resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { FRACTALU_CATALOG, type FractalUCatalog } from "@/data/fractalu";
 import { handleFractaluApply } from "@/apply/handle-fractalu-apply";
-import { sendFractaluWelcome, fractaluFromAddress } from "@/apply/send-fractalu-welcome";
-import { storeFractaluSignup } from "@/apply/store-fractalu-signup";
 import {
   DEFAULT_FRACTALU_FROM_EMAIL,
-  DEFAULT_FRACTALU_REPLY_TO,
-  FRACTAL_AI_ACCELERATOR_URL,
-  FRACTALU_WELCOME_SUBJECT,
-  buildFractaluWelcomeEmail,
-  replyToForFrom,
-} from "@/content/fractalu-welcome-email";
+  DEFAULT_FRACTALU_WELCOME_TEMPLATE_ID,
+  fractaluFromAddress,
+  sendFractaluWelcome,
+} from "@/apply/send-fractalu-welcome";
+import { storeFractaluSignup } from "@/apply/store-fractalu-signup";
 import fractaluApplyFunction from "../../api/fractalu-apply";
 
 const course = FRACTALU_CATALOG.courses.find((item) => item.id === "mission-driven-money")!;
@@ -142,58 +139,41 @@ describe("FractalU apply function", () => {
 });
 
 describe("FractalU welcome email", () => {
-  it("uses Priya's note, links the named places, and leaves Fractal Campus and the class unlinked", () => {
-    const email = buildFractaluWelcomeEmail();
-    expect(FRACTAL_AI_ACCELERATOR_URL).toBe("https://go.fractalaccelerator.com/fractalu-welcome-email");
-    expect(email.subject).toBe(FRACTALU_WELCOME_SUBJECT);
-    expect(email.text).toContain("Thanks for applying to FractalU (https://fractalnyc.com/education).");
-    expect(email.text).toContain("So, what is Fractal (https://fractalnyc.com)?");
-    expect(email.text).toContain(`Fractal AI Accelerator (${FRACTAL_AI_ACCELERATOR_URL})`);
-    expect(email.text).toContain("Fractal Campus,");
-    expect(email.text).not.toContain("Fractal Campus (http");
-    expect(email.text).not.toContain(course.title);
-    const signatureAt = email.text.indexOf("See you soon,\nPriya + the FractalU crew");
-    const ps = "P.S. We'd love to get to know you. Say hi on Discord (https://discord.gg/GWFhSatyPX), or meet people via our opt-in directory on Cuties (https://cuties.app/community/fractal/directory).";
-    expect(signatureAt).toBeGreaterThan(0);
-    expect(email.text.slice(0, signatureAt)).not.toContain("Say hi on Discord");
-    expect(email.text.indexOf(ps)).toBeGreaterThan(signatureAt);
-    expect(email.text).toContain("Substack: https://fractaluniversity.substack.com/");
-    expect(email.text).toContain("X: https://x.com/fractal_nyc");
-    expect(email.html.indexOf("See you soon,")).toBeLessThan(email.html.indexOf("P.S. We'd love to get to know you."));
-    expect(email.html).toContain('alt="Substack"');
-    expect(email.html).toContain('alt="X"');
-    expect(email.html).toContain('src="https://img.icons8.com/ios-filled/48/222222/substack.png"');
-    expect(email.html).toContain('src="https://img.icons8.com/ios-glyphs/48/222222/twitterx.png"');
-    expect(email.html).toContain('href="https://fractalnyc.com/education"');
-    expect(email.html).toContain('href="https://fractalnyc.com"');
-    expect(email.html).toContain(`href="${FRACTAL_AI_ACCELERATOR_URL}"`);
-    expect(email.html).toContain('href="https://www.maximumnewyork.com/"');
-    expect(email.html).toContain('href="https://supernuclear.substack.com/p/case-study-merlins-place"');
-    expect(email.html).toContain('href="https://fractalnyc.com/events"');
-    expect(email.html).toContain('href="https://discord.gg/GWFhSatyPX"');
-    expect(email.html).toContain('href="https://cuties.app/community/fractal/directory"');
-    expect(email.html).toContain("Fractal Campus");
-    expect(email.html).not.toContain(">Fractal Campus</a>");
-    expect(email.html).not.toContain(course.title);
-  });
-
-  it("defaults the sender to Priya and lets FRACTALU_FROM_EMAIL override From and reply-to", async () => {
+  it("sends the published Resend template and does not inline html or text", async () => {
     expect(fractaluFromAddress({})).toBe(DEFAULT_FRACTALU_FROM_EMAIL);
-    expect(replyToForFrom(DEFAULT_FRACTALU_FROM_EMAIL)).toBe(DEFAULT_FRACTALU_REPLY_TO);
 
     const send = vi.fn(async () => ({ data: { id: "email_1" }, error: null }));
     await sendFractaluWelcome(
       { to: "ada@example.com" },
-      { RESEND_API_KEY: "re_test", FRACTALU_FROM_EMAIL: "Priya Rose <priya@fractalnyc.com>" },
+      { RESEND_API_KEY: "re_test" },
       { emails: { send } },
     );
-    expect(send).toHaveBeenCalledWith(expect.objectContaining({
-      from: "Priya Rose <priya@fractalnyc.com>",
-      replyTo: "priya@fractalnyc.com",
+    expect(send).toHaveBeenCalledWith({
+      from: DEFAULT_FRACTALU_FROM_EMAIL,
       to: ["ada@example.com"],
-      subject: FRACTALU_WELCOME_SUBJECT,
-    }));
+      template: { id: DEFAULT_FRACTALU_WELCOME_TEMPLATE_ID },
+    });
+  });
 
+  it("lets env override the From address and the template id", async () => {
+    const send = vi.fn(async () => ({ data: { id: "email_1" }, error: null }));
+    await sendFractaluWelcome(
+      { to: "ada@example.com" },
+      {
+        RESEND_API_KEY: "re_test",
+        FRACTALU_FROM_EMAIL: "Priya Rose <priya@fractalnyc.com>",
+        FRACTALU_WELCOME_TEMPLATE_ID: "8bf66c60-da7e-4e12-b491-362446827976",
+      },
+      { emails: { send } },
+    );
+    expect(send).toHaveBeenCalledWith({
+      from: "Priya Rose <priya@fractalnyc.com>",
+      to: ["ada@example.com"],
+      template: { id: "8bf66c60-da7e-4e12-b491-362446827976" },
+    });
+  });
+
+  it("skips the send when the Resend key is missing and throws when Resend returns an error", async () => {
     const skipped = vi.fn();
     await sendFractaluWelcome(
       { to: "ada@example.com" },
@@ -201,6 +181,13 @@ describe("FractalU welcome email", () => {
       { emails: { send: skipped } },
     );
     expect(skipped).not.toHaveBeenCalled();
+
+    const failed = vi.fn(async () => ({ data: null, error: { message: "template unpublished" } }));
+    await expect(sendFractaluWelcome(
+      { to: "ada@example.com" },
+      { RESEND_API_KEY: "re_test" },
+      { emails: { send: failed } },
+    )).rejects.toThrow("template unpublished");
   });
 });
 
