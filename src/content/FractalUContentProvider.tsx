@@ -4,6 +4,10 @@ import { getSanityPublicConfig, type SanityPublicConfig } from "@/sanity/env";
 
 const FractalUContentContext = createContext<FractalUCatalog>(FRACTALU_CATALOG);
 
+export type FractalUContentStatus = "loading" | "ready";
+
+const FractalUContentStatusContext = createContext<FractalUContentStatus>("ready");
+
 interface FractalUContentProviderProps {
   children: ReactNode;
   initialCatalog?: FractalUCatalog;
@@ -18,6 +22,8 @@ export function FractalUContentProvider({
   loadCatalog,
 }: FractalUContentProviderProps) {
   const [catalog, setCatalog] = useState(initialCatalog);
+  const sanityConfigured = Boolean(getSanityPublicConfig(env).config);
+  const [status, setStatus] = useState<FractalUContentStatus>(sanityConfigured ? "loading" : "ready");
 
   useEffect(() => {
     let active = true;
@@ -26,9 +32,11 @@ export function FractalUContentProvider({
       if (envResult.reason && import.meta.env.DEV) {
         console.warn(`[fractalu] ${envResult.reason}`);
       }
+      setStatus("ready");
       return () => { active = false; };
     }
 
+    setStatus("loading");
     const loader = loadCatalog ?? (async (config: SanityPublicConfig) => {
       const { loadPublishedFractalUCatalog } = await import("@/sanity/load-fractalu");
       return loadPublishedFractalUCatalog(config);
@@ -47,6 +55,9 @@ export function FractalUContentProvider({
           const detail = error instanceof Error ? error.message : "unknown error";
           console.warn(`[fractalu] Published catalog unavailable; using the local snapshot (${detail}).`);
         }
+      })
+      .finally(() => {
+        if (active) setStatus("ready");
       });
 
     return () => { active = false; };
@@ -54,11 +65,18 @@ export function FractalUContentProvider({
 
   return (
     <FractalUContentContext.Provider value={catalog}>
-      {children}
+      <FractalUContentStatusContext.Provider value={status}>
+        {children}
+      </FractalUContentStatusContext.Provider>
     </FractalUContentContext.Provider>
   );
 }
 
 export function useFractalUContent(): FractalUCatalog {
   return useContext(FractalUContentContext);
+}
+
+/** `loading` while a configured Sanity read is still in flight. Snapshot-only renders are `ready` immediately. */
+export function useFractalUContentStatus(): FractalUContentStatus {
+  return useContext(FractalUContentStatusContext);
 }

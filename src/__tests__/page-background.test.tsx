@@ -30,6 +30,9 @@ vi.mock("@/pages/PeoplePage", () => ({
 vi.mock("@/pages/EducationPage", () => ({
   EducationPage: () => <main data-testid="page-education" />,
 }));
+vi.mock("@/pages/ApplyPage", () => ({
+  ApplyPage: () => <main data-testid="page-apply" />,
+}));
 vi.mock("@/pages/MembersPage", () => ({
   MembersPage: () => <main data-testid="page-members" />,
 }));
@@ -51,6 +54,7 @@ const CANONICAL_ROUTE_BACKGROUNDS = [
   ["/campus", "var(--color-house-campus-light)"],
   ["/events", "var(--color-house-events-light)"],
   ["/education", "var(--color-house-education-deep)"],
+  ["/apply/mission-driven-money", "var(--color-house-education-deep)"],
   ["/political-club", "var(--color-house-political-club-deep)"],
   ["/library", "var(--color-house-library-light)"],
   ["/members", CREAM],
