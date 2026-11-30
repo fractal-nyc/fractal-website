@@ -120,7 +120,7 @@ Each course's Apply button on `/education` goes to `/apply/<id>`, where `<id>` i
 
 The page asks for an email, sends one welcome note, stores the signup, then sends the student to that course's `applicationUrl` (the teacher's form). Students are not added to a mailing list.
 
-- **Welcome email** — edited in the Resend dashboard, template alias `fractalu-welcome`: https://resend.com/templates/8bf66c60-da7e-4e12-b491-362446827976. Re-publish after edits. The site sends that published template and does not store the copy. Optional env `FRACTALU_WELCOME_TEMPLATE_ID` overrides the alias.
+- **Welcome email** — edited in the Resend dashboard, template alias `fractalu-welcome`: https://resend.com/templates/8bf66c60-da7e-4e12-b491-362446827976. Re-publish after edits. A student receives it once. Later applications still store a signup, and the address is saved as a Resend contact with `unsubscribed: true` and no topics, so it is not added to a broadcast. `FRACTALU_RESEND_AUDIENCE_ID` is optional; the Contacts API does not require a segment.
 - **Signup records** — one private JSON object per signup under `fractalu-signups/` in Vercel Blob (timestamp, email, class slug, class title).
 - **Env vars** — `RESEND_API_KEY` (required for the note to actually send), `FRACTALU_FROM_EMAIL` (optional; default `Priya Rose <priya@fractalnyc.com>`, and reply-to follows that address, otherwise `priya@fractalnyc.com`), `BLOB_READ_WRITE_TOKEN` (already configured; records the signup). The fractalnyc.com domain must be verified in Resend or the send is skipped and the student still continues to the teacher's form.
 

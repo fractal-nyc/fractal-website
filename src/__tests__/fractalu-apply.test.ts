@@ -7,7 +7,11 @@ import {
   DEFAULT_FRACTALU_FROM_EMAIL,
   DEFAULT_FRACTALU_WELCOME_TEMPLATE_ID,
   fractaluFromAddress,
+  isExistingContactError,
+  lookupWelcomeContact,
+  rememberWelcomedContact,
   sendFractaluWelcome,
+  type WelcomeContacts,
 } from "@/apply/send-fractalu-welcome";
 import { storeFractaluSignup } from "@/apply/store-fractalu-signup";
 import fractaluApplyFunction from "../../api/fractalu-apply";
@@ -66,6 +70,48 @@ describe("FractalU apply function", () => {
       classSlug: "mission-driven-money",
       classTitle: course.title,
     });
+  });
+
+  it("sends the welcome once for a new contact and records every later application", async () => {
+    const first = harness();
+    const rememberContact = vi.fn(async () => undefined);
+    const firstResponse = await handleFractaluApply(post({
+      email: "Ada@Example.com",
+      slug: "mission-driven-money",
+    }), { ...first.deps, lookupContact: async () => "new", rememberContact });
+    expect(firstResponse.status).toBe(200);
+    expect(first.sendEmail).toHaveBeenCalledTimes(1);
+    expect(rememberContact).toHaveBeenCalledWith("ada@example.com");
+    expect(first.storeSignup).toHaveBeenCalledTimes(1);
+
+    const repeat = harness();
+    const repeatRemember = vi.fn(async () => undefined);
+    const repeatResponse = await handleFractaluApply(post({
+      email: "ada@example.com",
+      slug: "drum-circle-101",
+    }), { ...repeat.deps, lookupContact: async () => "existing", rememberContact: repeatRemember });
+    expect(repeatResponse.status).toBe(200);
+    expect(repeat.sendEmail).not.toHaveBeenCalled();
+    expect(repeatRemember).not.toHaveBeenCalled();
+    expect(repeat.storeSignup).toHaveBeenCalledWith(expect.objectContaining({
+      email: "ada@example.com",
+      classSlug: "drum-circle-101",
+    }));
+  });
+
+  it("still redirects and sends when the contact lookup fails", async () => {
+    const { deps, sendEmail, storeSignup } = harness();
+    const response = await handleFractaluApply(post({
+      email: "ada@example.com",
+      slug: "mission-driven-money",
+    }), {
+      ...deps,
+      lookupContact: async () => { throw new Error("contacts down"); },
+      rememberContact: vi.fn(),
+    });
+    expect(response.status).toBe(200);
+    expect(sendEmail).toHaveBeenCalledTimes(1);
+    expect(storeSignup).toHaveBeenCalledTimes(1);
   });
 
   it("still returns the form when the email or the signup record fails", async () => {
@@ -188,6 +234,41 @@ describe("FractalU welcome email", () => {
       { RESEND_API_KEY: "re_test" },
       { emails: { send: failed } },
     )).rejects.toThrow("template unpublished");
+  });
+
+  it("treats a found contact as existing and a missing contact as new", async () => {
+    const contacts = {
+      get: vi.fn<WelcomeContacts["get"]>(async () => ({ data: { id: "contact_1" }, error: null })),
+      create: vi.fn(),
+    };
+    await expect(lookupWelcomeContact("ada@example.com", { RESEND_API_KEY: "re_test" }, contacts)).resolves.toBe("existing");
+
+    contacts.get.mockResolvedValueOnce({
+      data: null,
+      error: { message: "Not found", name: "not_found", statusCode: 404 },
+    });
+    await expect(lookupWelcomeContact("ada@example.com", { RESEND_API_KEY: "re_test" }, contacts)).resolves.toBe("new");
+  });
+
+  it("records a new contact as unsubscribed and without topics", async () => {
+    const contacts = {
+      get: vi.fn(),
+      create: vi.fn(async () => ({ data: { id: "contact_1" }, error: null })),
+    };
+    await rememberWelcomedContact("ada@example.com", {
+      RESEND_API_KEY: "re_test",
+      FRACTALU_RESEND_AUDIENCE_ID: "seg_applicants",
+    }, contacts);
+    expect(contacts.create).toHaveBeenCalledWith({
+      email: "ada@example.com",
+      unsubscribed: true,
+      segments: [{ id: "seg_applicants" }],
+    });
+    expect(isExistingContactError({
+      message: "Contact already exists",
+      name: "validation_error",
+      statusCode: 409,
+    })).toBe(true);
   });
 });
 

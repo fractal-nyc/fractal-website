@@ -2,7 +2,7 @@ import type { FractalUCatalog } from "../data/fractalu";
 import { isSafeFractalUUrl } from "../content/normalize-fractalu";
 import { APPLY_BODY_MAX, validateApplyInput } from "./validate-apply-input";
 import { resolveFractalUCatalog } from "./resolve-fractalu-catalog";
-import { sendFractaluWelcome, type WelcomeSend } from "./send-fractalu-welcome";
+import { lookupWelcomeContact, rememberWelcomedContact, sendFractaluWelcome, type WelcomeContactState, type WelcomeSend } from "./send-fractalu-welcome";
 import { storeFractaluSignup, type FractalUSignupRecord } from "./store-fractalu-signup";
 
 const STEP_TIMEOUT_MS = 5_000;
@@ -12,6 +12,8 @@ export interface ApplyHandlerDeps {
   now?: () => Date;
   loadCatalog?: (env: Record<string, string | boolean | undefined>) => Promise<FractalUCatalog>;
   sendEmail?: (message: WelcomeSend) => Promise<void>;
+  lookupContact?: (email: string) => Promise<WelcomeContactState>;
+  rememberContact?: (email: string) => Promise<void>;
   storeSignup?: (record: FractalUSignupRecord) => Promise<void>;
 }
 
@@ -79,13 +81,24 @@ export async function handleFractaluApply(
     };
     const sendEmail = deps.sendEmail
       ?? ((message: WelcomeSend) => sendFractaluWelcome(message, env));
+    const lookupContact = deps.lookupContact
+      ?? ((email: string) => lookupWelcomeContact(email, env));
+    const rememberContact = deps.rememberContact
+      ?? ((email: string) => rememberWelcomedContact(email, env));
     const storeSignup = deps.storeSignup
       ?? ((entry: FractalUSignupRecord) => storeFractaluSignup(entry, { token: env.BLOB_READ_WRITE_TOKEN }));
+    let contactState: WelcomeContactState = "unknown";
+    try {
+      contactState = await lookupContact(parsed.value.email);
+    } catch (error) {
+      console.error("[fractalu-apply] contact lookup failed", error);
+    }
     await Promise.all([
-      bestEffort(
-        sendEmail({ to: parsed.value.email }),
-        "welcome email",
-      ),
+      bestEffort((async () => {
+        if (contactState === "existing") return;
+        await sendEmail({ to: parsed.value.email });
+        if (contactState === "new") await rememberContact(parsed.value.email);
+      })(), "welcome email"),
       bestEffort(storeSignup(record), "signup record"),
     ]);
   }
