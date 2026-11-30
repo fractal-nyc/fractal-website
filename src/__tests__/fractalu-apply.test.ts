@@ -250,7 +250,7 @@ describe("FractalU welcome email", () => {
     await expect(lookupWelcomeContact("ada@example.com", { RESEND_API_KEY: "re_test" }, contacts)).resolves.toBe("new");
   });
 
-  it("records a new contact as unsubscribed and without topics", async () => {
+  it("records a new contact as subscribed-false, with no topics and no segment", async () => {
     const contacts = {
       get: vi.fn(),
       create: vi.fn(async () => ({ data: { id: "contact_1" }, error: null })),
@@ -261,8 +261,7 @@ describe("FractalU welcome email", () => {
     }, contacts);
     expect(contacts.create).toHaveBeenCalledWith({
       email: "ada@example.com",
-      unsubscribed: true,
-      segments: [{ id: "seg_applicants" }],
+      unsubscribed: false,
     });
     expect(isExistingContactError({
       message: "Contact already exists",

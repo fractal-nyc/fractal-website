@@ -24,8 +24,7 @@ export interface WelcomeContacts {
   }>;
   create: (payload: {
     email: string;
-    unsubscribed: true;
-    segments?: { id: string }[];
+    unsubscribed: false;
   }) => Promise<{
     data: { id: string } | null;
     error: { message: string; name: string; statusCode: number | null } | null;
@@ -73,9 +72,10 @@ export function fractaluWelcomeTemplateId(env: Record<string, string | undefined
 }
 
 /**
- * Record that this address has been welcomed. `unsubscribed: true` and no
- * topics keep the contact off broadcasts. A segment is attached only when
- * FRACTALU_RESEND_AUDIENCE_ID is set; the Contacts API does not require one.
+ * Record that this address has been welcomed. `unsubscribed` stays false
+ * because Resend has no subscription history, so that flag is only a real
+ * opt-out. No topics and no segment: broadcasts go only to segments, so
+ * this contact receives nothing beyond the welcome email.
  */
 export async function rememberWelcomedContact(
   email: string,
@@ -83,11 +83,9 @@ export async function rememberWelcomedContact(
   client?: WelcomeContacts,
 ): Promise<void> {
   const contacts = client ?? new Resend(env.RESEND_API_KEY ?? "").contacts;
-  const segmentId = env.FRACTALU_RESEND_AUDIENCE_ID?.trim();
   const { error } = await contacts.create({
     email,
-    unsubscribed: true,
-    ...(segmentId ? { segments: [{ id: segmentId }] } : {}),
+    unsubscribed: false,
   });
   if (error && !isExistingContactError(error)) throw new Error(error.message);
 }
