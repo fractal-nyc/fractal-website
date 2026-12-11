@@ -27,8 +27,8 @@ const HOUSE_LOCATIONS: House[] = [
   { name: "Commonwell", area: "Chinatown", lat: 40.7158, lng: -73.997, side: "top", url: "https://www.commonwell.nyc/" },
   { name: "Canopy", area: "FiDi", lat: 40.7075, lng: -74.0113, side: "bottom" },
   { name: "Lighthouse", area: "Williamsburg", lat: 40.718215, lng: -73.948206, side: "top", url: "https://lighthouse.nyc/" },
-  { name: "Moon House", area: "Williamsburg", lat: 40.7118, lng: -73.944, side: "top" },
-  { name: "The McKibbin Lofts", area: "East Williamsburg", lat: 40.706, lng: -73.9337, side: "right" },
+  { name: "Moon House", area: "Williamsburg", lat: 40.7118, lng: -73.944, side: "bottom" },
+  { name: "The McKibbin Lofts", area: "East Williamsburg", lat: 40.706, lng: -73.9337, side: "right", url: "https://merlins.place/" },
   { name: "Bebop", area: "Fort Greene", lat: 40.6893, lng: -73.974, side: "right", url: "https://youtu.be/e79kOV_Qgvw?si=R1_J8vlXz46zlJYh" },
   { name: "Bergen House", area: "Boerum Hill", lat: 40.6845, lng: -73.984, side: "left" },
   { name: "Penelope House", area: "Park Slope", lat: 40.679916, lng: -73.977322, side: "right" },
@@ -42,7 +42,7 @@ const NARROW_BREAKPOINT = 500;
 
 function chipHtml(h: House): string {
   return (
-    `<div style="background:var(--color-background);border:1.5px solid ${HOUSE_COLOR};border-radius:12px;padding:4px 12px;box-shadow:0 3px 0 rgba(23,23,23,0.15);white-space:nowrap;text-align:center;">` +
+    `<div style="pointer-events:auto;background:var(--color-background);border:1.5px solid ${HOUSE_COLOR};border-radius:12px;padding:4px 12px;box-shadow:0 3px 0 rgba(23,23,23,0.15);white-space:nowrap;text-align:center;">` +
     `<div style="font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.04em;color:var(--color-foreground);">${h.name}</div>` +
     `<div style="font-family:'Fraunces',serif;font-style:italic;font-size:12px;color:${HOUSE_COLOR};">${h.area}</div>` +
     `</div>`
@@ -50,7 +50,7 @@ function chipHtml(h: House): string {
 }
 
 function dotHtml(): string {
-  return `<div style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--color-background);border:1.5px solid ${HOUSE_COLOR};box-shadow:0 2px 5px rgba(23,23,23,0.25);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;">&#127968;</div>`;
+  return `<div style="pointer-events:auto;flex:none;width:32px;height:32px;border-radius:50%;background:var(--color-background);border:1.5px solid ${HOUSE_COLOR};box-shadow:0 2px 5px rgba(23,23,23,0.25);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;">&#127968;</div>`;
 }
 
 // Wide-layout marker: a dot with the label chip laid out on the house's `side`,
@@ -58,20 +58,19 @@ function dotHtml(): string {
 function markerHtml(h: House): string {
   const chip = chipHtml(h);
   const dot = dotHtml();
-  let html: string;
-  if (h.side === "left") {
-    html = `<div style="width:max-content;display:flex;align-items:center;gap:6px;transform:translate(calc(-100% + 16px),-16px);">${chip}${dot}</div>`;
-  } else if (h.side === "right") {
-    html = `<div style="width:max-content;display:flex;align-items:center;gap:6px;transform:translate(-16px,-16px);">${dot}${chip}</div>`;
-  } else if (h.side === "top") {
-    html = `<div style="width:max-content;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,calc(-100% + 16px));">${chip}${dot}</div>`;
-  } else {
-    html = `<div style="width:max-content;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-16px);">${dot}${chip}</div>`;
-  }
-  if (h.url) {
-    html = `<a href="${h.url}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;cursor:pointer;">${html}</a>`;
-  }
-  return html;
+  const horizontal = h.side === "left" || h.side === "right";
+  const transforms: Record<Side, string> = {
+    left: "translate(calc(-100% + 16px),-16px)",
+    right: "translate(-16px,-16px)",
+    top: "translate(-50%,calc(-100% + 16px))",
+    bottom: "translate(-50%,-16px)",
+  };
+  // Only the visible chip and dot receive clicks. Gaps between them let the map handle input.
+  const style = `pointer-events:none;width:max-content;display:flex;align-items:center;flex-direction:${horizontal ? "row" : "column"};gap:${horizontal ? 6 : 4}px;transform:${transforms[h.side]};`;
+  const contents = h.side === "left" || h.side === "top" ? chip + dot : dot + chip;
+  return h.url
+    ? `<a href="${h.url}" target="_blank" rel="noopener noreferrer" style="${style}text-decoration:none;cursor:pointer;">${contents}</a>`
+    : `<div style="${style}cursor:default;">${contents}</div>`;
 }
 
 /**
@@ -137,6 +136,7 @@ export function HousingMap() {
             L.marker([h.lat, h.lng], {
               icon: L.divIcon({ className: "", html: markerHtml(h), iconSize: [0, 0], iconAnchor: [0, 0] }),
               interactive: !!h.url,
+              keyboard: false, // Linked chips already expose a focusable anchor.
             }),
           );
         }
