@@ -24,7 +24,7 @@ function ContributorEntry({ person }: { person: Contributor }) {
   const links = contributorLinks(person);
   return (
     <li className="border-t border-foreground-faint py-5 md:py-6">
-      <h2 className="text-subtitle text-foreground">{person.name}</h2>
+      <h3 className="text-subtitle text-foreground">{person.name}</h3>
       <p className="text-aside text-foreground-muted mt-1">{person.role}</p>
       {links.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
@@ -59,21 +59,22 @@ export function PeoplePage() {
           <section className="w-full max-w-5xl">
             <div className="page-gutter">
               <SectorHeader
-                letter="C"
-                name="Contributors"
+                letter="P"
+                name="People"
                 color="var(--color-section-people)"
               />
               <FadeIn delay={0.1}>
                 <div className="text-center">
-                  <h1 className="text-display text-foreground mb-6">
-                    Contributors
+                  <h1 className="text-display text-foreground mb-12 md:mb-16">
+                    People
                   </h1>
+                  <h2 className="text-title text-foreground mb-6">Contributors</h2>
                   <p className="text-body-lead text-foreground">
                     Here are some of Fractal&apos;s many contributors...
                   </p>
                 </div>
               </FadeIn>
-              <ul className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 md:gap-x-12 xl:gap-x-16">
+              <ul className="mx-auto mt-12 flex w-full max-w-3xl flex-col md:mt-16">
                 {CONTRIBUTORS.map((person) => (
                   <ContributorEntry key={person.name} person={person} />
                 ))}

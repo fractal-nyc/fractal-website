@@ -17,16 +17,21 @@ function renderPeoplePage() {
 describe("contributors data", () => {
   it("lists 91 contributors, including the Fractal Brunch hosts", () => {
     expect(CONTRIBUTORS).toHaveLength(91);
-    expect(CONTRIBUTORS.map((person) => person.name)).toEqual(
-      expect.arrayContaining(["Aaron Williams", "Ulysse Pence"]),
+    const names = CONTRIBUTORS.map((person) => person.name);
+    expect(names).toEqual(
+      [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
     );
-    expect(CONTRIBUTORS.at(-2)).toMatchObject({
-      name: "Aaron Williams",
+    expect(names[0]).toBe("Aaron Williams");
+    expect(names.at(-1)).toBe("Zachary Stephens");
+    expect(names.indexOf("Cece")).toBeLessThan(names.indexOf("Chandiran"));
+    expect(names.indexOf("Chandiran")).toBeLessThan(names.indexOf("Chris Kroenke"));
+    expect(names.indexOf("Ulysses Chuang")).toBeLessThan(names.indexOf("Vangeline"));
+    expect(names.indexOf("Vangeline")).toBeLessThan(names.indexOf("Zachary Stamp"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Aaron Williams")).toMatchObject({
       role: "Host, Fractal Brunch",
       twitter: "https://x.com/aaaronwill",
     });
-    expect(CONTRIBUTORS.at(-1)).toMatchObject({
-      name: "Ulysse Pence",
+    expect(CONTRIBUTORS.find((person) => person.name === "Ulysse Pence")).toMatchObject({
       role: "Host, Fractal Brunch",
       twitter: "https://x.com/ulyssepence",
       website: "https://ulyssepence.com",
@@ -43,7 +48,8 @@ describe("contributors data", () => {
       expect(person.role.trim()).not.toBe("");
     }
 
-    expect(contributorLinks(CONTRIBUTORS[0]!)).toEqual([
+    const mason = CONTRIBUTORS.find((person) => person.name === "Mason Melead")!;
+    expect(contributorLinks(mason)).toEqual([
       { label: "X", href: "https://x.com/wigglybone" },
       { label: "Website", href: "https://masonmelead.com/" },
       { label: "github.com", href: "https://github.com/mjm517" },
@@ -77,11 +83,13 @@ describe("Contributors page", () => {
   it("shows the headline, intro, every contributor, and the Cuties close", () => {
     renderPeoplePage();
 
-    expect(screen.getByRole("heading", { level: 1, name: "Contributors" })).toBeTruthy();
-    expect(screen.getByText("Here are some of Fractal's many contributors...")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "People" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 1, name: "Contributors" })).toBeNull();
+    const contributors = screen.getByRole("heading", { level: 2, name: "Contributors" });
+    expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's many contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
     for (const person of CONTRIBUTORS) {
-      const heading = screen.getByRole("heading", { level: 2, name: person.name });
+      const heading = screen.getByRole("heading", { level: 3, name: person.name });
       expect(heading.parentElement).toHaveTextContent(person.role);
     }
 
@@ -108,8 +116,10 @@ describe("Contributors page", () => {
     );
     expect(screen.getByRole("link", { name: /Cuties/ })).toHaveAttribute("href", "https://cuties.app");
 
-    const list = screen.getByRole("heading", { level: 2, name: "Mark Estefanos" }).closest("ul")!;
-    const names = Array.from(list.querySelectorAll(":scope > li h2")).map((node) => node.textContent);
-    expect(names.slice(-2)).toEqual(["Aaron Williams", "Ulysse Pence"]);
+    const list = screen.getByRole("heading", { level: 3, name: "Aaron Williams" }).closest("ul")!;
+    expect(list.className).not.toContain("grid-cols-2");
+    expect(list).toHaveClass("flex-col");
+    const names = Array.from(list.querySelectorAll(":scope > li h3")).map((node) => node.textContent);
+    expect(names).toEqual(CONTRIBUTORS.map((person) => person.name));
   });
 });

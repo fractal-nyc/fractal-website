@@ -17,7 +17,7 @@ const sections = [
   // sourced from SECTIONS.story.accent. Its old deep-gold accent was dropped
   // when the page moved off the gold flood; this test just feeds the
   // SectorHeader a color prop and asserts it renders, so it reads from the
-  // canonical source like the Contributors row below.
+  // canonical source like the People row below.
   { letter: "S", name: "Story", color: SECTIONS.story.accent },
   { letter: "C", name: "Campus", color: "#1A3A2E" },
   // Content port: Visit → Co-Living (monogram "CL"), Publications →
@@ -27,7 +27,7 @@ const sections = [
   { letter: "E", name: "Education", color: HOUSES.find(({ id }) => id === "school")!.palette.light },
   { letter: "PC", name: "Political Club", color: "#82AFA2" },
   { letter: "L", name: "Library", color: "#A33E6F" },
-  { letter: "C", name: "Contributors", color: SECTIONS.people.accent },
+  { letter: "P", name: "People", color: SECTIONS.people.accent },
 ] as const;
 
 describe("SectorHeader", () => {

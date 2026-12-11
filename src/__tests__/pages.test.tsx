@@ -152,7 +152,7 @@ describe("Route paths match expected URLs", () => {
     { path: "/education", label: "Education" },
     { path: "/political-club", label: "Political Club" },
     { path: "/library", label: "Library" },
-    { path: "/people", label: "Contributors" },
+    { path: "/people", label: "People" },
     { path: "/the-protocol", label: "Protocol" },
     { path: "/members", label: "Members" },
   ];
