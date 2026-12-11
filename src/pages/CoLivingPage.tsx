@@ -68,8 +68,7 @@ export function CoLivingPage() {
               <FadeIn delay={0.15}>
                 <p className="text-subtitle text-foreground max-w-2xl mx-auto">
                   Fractal is an extended network of friends living in shared homes
-                  across NYC. Fractal homes often host FractalU classes,
-                  gatherings, and serve as social hubs for our community.
+                  across NYC. Fractal homes often host FractalU classes and serve as social hubs.
                 </p>
               </FadeIn>
             </div>
