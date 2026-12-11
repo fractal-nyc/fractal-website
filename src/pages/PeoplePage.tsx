@@ -13,6 +13,7 @@ import { SECTIONS } from "@/data/houses";
 import {
   CONTRIBUTORS,
   contributorLinks,
+  contributorRoleParts,
   type Contributor,
 } from "@/data/contributors";
 
@@ -58,7 +59,15 @@ function ContributorEntry({ person }: { person: Contributor }) {
         )}
       </div>
       <p className="font-sans text-sm italic leading-snug text-foreground/80 [overflow-wrap:anywhere]">
-        {person.role}
+        {contributorRoleParts(person.role).map((part, index) =>
+          part.href ? (
+            <OutboundLink key={index} href={part.href} variant="inline">
+              {part.text}
+            </OutboundLink>
+          ) : (
+            part.text
+          ),
+        )}
       </p>
     </li>
   );

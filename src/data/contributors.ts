@@ -3,7 +3,9 @@
  *
  * Edit this module to add or update someone, and keep entries A–Z by
  * display name (case-insensitive). `role` is the single
- * public headline (the source `website_role`). Link fields are optional
+ * public headline (the source `website_role`). A role may link some of its
+ * words with `[words](https://…)`, as in `Founder, [Cuties](https://…)`;
+ * `contributorRoleParts` splits it for rendering. Link fields are optional
  * absolute URLs. `other` holds any extra links, one URL per entry.
  * Internal tracking (every role, classes, notes, semesters) is not stored.
  */
@@ -16,6 +18,34 @@ export interface Contributor {
   website?: string;
   instagram?: string;
   other?: readonly string[];
+}
+
+export interface ContributorRolePart {
+  text: string;
+  /** Present when this part of the role is a link. */
+  href?: string;
+}
+
+const ROLE_LINK = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+
+/** Split a role into plain and linked parts, in reading order. */
+export function contributorRoleParts(role: string): ContributorRolePart[] {
+  const parts: ContributorRolePart[] = [];
+  let cursor = 0;
+  for (const match of role.matchAll(ROLE_LINK)) {
+    if (match.index > cursor) parts.push({ text: role.slice(cursor, match.index) });
+    parts.push({ text: match[1], href: match[2] });
+    cursor = match.index + match[0].length;
+  }
+  if (cursor < role.length) parts.push({ text: role.slice(cursor) });
+  return parts;
+}
+
+/** The role as plain text, with link markup removed. */
+export function contributorRoleText(role: string): string {
+  return contributorRoleParts(role)
+    .map((part) => part.text)
+    .join("");
 }
 
 /** Which logo a link renders with on /people. */
@@ -206,6 +236,11 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Unconscious Mind Journey; Drum Circle",
     website: "https://theactualizedalien.com/drum-circle-101",
     other: ["https://theactualizedalien.com/journey-group"],
+  },
+  {
+    name: "Christine Shiba",
+    role: "Founder, [Cuties](https://cuties.app/community/fractal)",
+    twitter: "https://x.com/christineist",
   },
   {
     name: "Clara Wiest",
@@ -555,7 +590,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Ulysses Chuang",
-    role: "FractalU instructor, Exploring Bodywork",
+    role: "Co-founder, [Merlin’s Place](https://supernuclear.substack.com/p/case-study-merlins-place)",
     twitter: "https://x.com/mirrorsarefun",
     substack: "https://ulyart.substack.com/",
     website: "http://www.ulysseschuang.com/",

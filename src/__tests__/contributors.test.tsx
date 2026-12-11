@@ -3,7 +3,12 @@ import { describe, expect, it } from "vitest";
 import { Router as WouterRouter } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
 import { PeoplePage } from "@/pages/PeoplePage";
-import { CONTRIBUTORS, contributorLinks } from "@/data/contributors";
+import {
+  CONTRIBUTORS,
+  contributorLinks,
+  contributorRoleParts,
+  contributorRoleText,
+} from "@/data/contributors";
 
 function renderPeoplePage() {
   const { hook } = memoryLocation({ path: "/people", static: true });
@@ -15,8 +20,8 @@ function renderPeoplePage() {
 }
 
 describe("contributors data", () => {
-  it("lists 89 contributors, including the Fractal Brunch hosts", () => {
-    expect(CONTRIBUTORS).toHaveLength(89);
+  it("lists 90 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(90);
     const names = CONTRIBUTORS.map((person) => person.name);
     expect(names).toEqual(
       [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
@@ -105,6 +110,57 @@ function linkNamed(prefix: string): HTMLAnchorElement {
   return link;
 }
 
+describe("linked roles", () => {
+  it("splits a role into plain and linked parts", () => {
+    expect(contributorRoleParts("Host, Fractal Brunch")).toEqual([{ text: "Host, Fractal Brunch" }]);
+    expect(contributorRoleParts("Founder, [Cuties](https://cuties.app/community/fractal)")).toEqual([
+      { text: "Founder, " },
+      { text: "Cuties", href: "https://cuties.app/community/fractal" },
+    ]);
+    expect(contributorRoleText("Co-founder, [A](https://a.example) and [B](https://b.example)!")).toBe(
+      "Co-founder, A and B!",
+    );
+  });
+
+  it("lists Christine Shiba and Ulysses Chuang with linked roles", () => {
+    const names = CONTRIBUTORS.map((person) => person.name);
+    expect(names.indexOf("Christian Mortensen")).toBeLessThan(names.indexOf("Christine Shiba"));
+    expect(names.indexOf("Christine Shiba")).toBeLessThan(names.indexOf("Clara Wiest"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Christine Shiba")).toEqual({
+      name: "Christine Shiba",
+      role: "Founder, [Cuties](https://cuties.app/community/fractal)",
+      twitter: "https://x.com/christineist",
+    });
+    expect(
+      contributorRoleParts(CONTRIBUTORS.find((person) => person.name === "Ulysses Chuang")!.role),
+    ).toEqual([
+      { text: "Co-founder, " },
+      {
+        text: "Merlin’s Place",
+        href: "https://supernuclear.substack.com/p/case-study-merlins-place",
+      },
+    ]);
+  });
+
+  it("renders the linked words as links inside the role", () => {
+    renderPeoplePage();
+    const entry = (name: string) =>
+      Array.from(document.querySelectorAll("[data-contributor]")).find(
+        (item) => item.querySelector("h3")?.textContent === name,
+      )!;
+    const cuties = entry("Christine Shiba").querySelector("p a")!;
+    expect(cuties).toHaveTextContent("Cuties");
+    expect(cuties).toHaveAttribute("href", "https://cuties.app/community/fractal");
+    expect(entry("Christine Shiba").querySelector("p")).toHaveTextContent("Founder, Cuties");
+    const merlins = entry("Ulysses Chuang").querySelector("p a")!;
+    expect(merlins).toHaveTextContent("Merlin’s Place");
+    expect(merlins).toHaveAttribute(
+      "href",
+      "https://supernuclear.substack.com/p/case-study-merlins-place",
+    );
+  });
+});
+
 describe("Contributors page", () => {
   it("shows the headline, intro, every contributor, and the Cuties close", () => {
     renderPeoplePage();
@@ -124,7 +180,7 @@ describe("Contributors page", () => {
     entries.forEach((entry, index) => {
       const person = CONTRIBUTORS[index];
       expect(entry.querySelector("h3")?.textContent).toBe(person.name);
-      expect(entry.querySelector("p")?.textContent).toBe(person.role);
+      expect(entry.querySelector("p")?.textContent).toBe(contributorRoleText(person.role));
     });
 
     expect(screen.queryByText(/Founding Debate Reading Group/)).toBeNull();
