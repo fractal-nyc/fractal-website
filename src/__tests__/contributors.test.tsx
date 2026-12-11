@@ -115,7 +115,7 @@ describe("Contributors page", () => {
     expect(document.querySelector(".text-display")).toBeNull();
     expect(screen.queryByRole("heading", { level: 1, name: "Contributors" })).toBeNull();
     const contributors = screen.getByRole("heading", { level: 2, name: "Contributors" });
-    expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's many contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
     // Plain DOM lookups: 91 role queries are slow enough in jsdom to time out
     // when the whole suite runs in parallel.

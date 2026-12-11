@@ -115,7 +115,7 @@ export function PeoplePage() {
                 <h1 className="sr-only">People</h1>
                 <h2 className="text-title text-foreground mb-3">Contributors</h2>
                 <p className="text-body-lead text-foreground">
-                  Here are some of Fractal&apos;s many contributors...
+                  Here are some of Fractal&apos;s contributors...
                 </p>
               </div>
             </FadeIn>
