@@ -1,21 +1,50 @@
-import { DISCORD_URL } from "@/data/member-links";
 import type { CSSProperties } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SectorHeader } from "@/components/layout/SectorHeader";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { FractalPattern } from "@/components/ui/FractalPattern";
-import { Button } from "@/components/ui/button";
+import { OutboundLink } from "@/components/content/OutboundLink";
 import { SECTIONS } from "@/data/houses";
+import {
+  CONTRIBUTORS,
+  contributorLinks,
+  type Contributor,
+} from "@/data/contributors";
 
-// People accent color — the single identity accent for this cream section.
-// Mirrors the Story page: People is a CREAM page (bg-background), with its
-// accent used only as decoration (FractalPattern, the
-// SectorHeader letter, and the CTA button fill via `--accent`). ALL text on the
-// page stays charcoal (text-foreground) so it reads against the cream surface.
-// FRAC-206: SVG stroke/fill needs a literal hex (var() doesn't resolve in SVG
-// presentation attributes); sourced from the canonical SECTIONS.people.accent.
+// People accent — the single identity accent for this cream section.
+// Mirrors Story: cream background, charcoal text, gold only as decoration
+// (FractalPattern and the SectorHeader letter). FRAC-206: SVG stroke/fill
+// needs a literal hex because var() does not resolve in presentation attributes.
 const PEOPLE_COLOR = SECTIONS.people.accent;
+
+const CUTIES_URL = "https://cuties.app";
+
+function ContributorEntry({ person }: { person: Contributor }) {
+  const links = contributorLinks(person);
+  return (
+    <li className="border-t border-foreground-faint py-5 md:py-6">
+      <h2 className="text-subtitle text-foreground">{person.name}</h2>
+      <p className="text-aside text-foreground-muted mt-1">{person.role}</p>
+      {links.length > 0 && (
+        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          {links.map((link) => (
+            <li key={link.href}>
+              <OutboundLink
+                href={link.href}
+                variant="inline"
+                className="text-label inline-flex min-h-11 items-center"
+                accessibleName={`${person.name}, ${link.label}`}
+              >
+                {link.label}
+              </OutboundLink>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
 
 export function PeoplePage() {
   return (
@@ -25,34 +54,50 @@ export function PeoplePage() {
     >
       <FractalPattern color={PEOPLE_COLOR} />
       <div className="relative z-10">
-      <Navbar />
-      <div className="min-h-screen flex flex-col items-center justify-start pt-16 md:pt-24 pb-32 md:pb-48 w-full">
-        <section className="w-full">
-          <div className="page-gutter">
-            <SectorHeader letter="P" name="People" color="var(--color-section-people)" />
-            <FadeIn delay={0.2}>
-              <div className="text-center">
-                <p className="text-display text-foreground mb-6 text-center">
-                  A Fractal Is a Friendship Infrastructure
-                </p>
-                <Button asChild className="max-w-xs w-full mb-8 text-center whitespace-normal">
-                  <a
-                    href={DISCORD_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Join Discord
-                  </a>
-                </Button>
-                <p className="text-body font-light text-foreground">
-                  Look forward to the Fractal Network Portal available to Fractal Members soon...
-                </p>
-              </div>
-            </FadeIn>
-          </div>
-        </section>
-      </div>
-      <Footer />
+        <Navbar />
+        <div className="flex flex-col items-center justify-start pt-16 md:pt-24 pb-24 md:pb-32 w-full">
+          <section className="w-full max-w-5xl">
+            <div className="page-gutter">
+              <SectorHeader
+                letter="C"
+                name="Contributors"
+                color="var(--color-section-people)"
+              />
+              <FadeIn delay={0.1}>
+                <div className="text-center">
+                  <h1 className="text-display text-foreground mb-6">
+                    Contributors
+                  </h1>
+                  <p className="text-body-lead text-foreground">
+                    Here are some of Fractal&apos;s many contributors...
+                  </p>
+                </div>
+              </FadeIn>
+              <ul className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 md:gap-x-12 xl:gap-x-16">
+                {CONTRIBUTORS.map((person) => (
+                  <ContributorEntry key={person.name} person={person} />
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className="w-full max-w-3xl page-gutter mt-16 md:mt-24 text-center">
+            <h2 className="text-title text-foreground mb-6">Cuties</h2>
+            <p className="text-body text-foreground">
+              Fractal has an opt-in directory at{" "}
+              <OutboundLink
+                href={CUTIES_URL}
+                variant="inline"
+                accessibleName="Cuties"
+              >
+                Cuties
+              </OutboundLink>
+              . If you would like to make friends, date, or find collaborators,
+              this is a good place to do that.
+            </p>
+          </section>
+        </div>
+        <Footer />
       </div>
     </main>
   );

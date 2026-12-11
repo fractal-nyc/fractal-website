@@ -122,9 +122,10 @@ describe("Inner page navbar", () => {
     }
   });
 
-  it("should NOT render Political Club, People, or Members in nav (FRAC-161)", () => {
+  it("should NOT render Political Club, Contributors, or Members in nav (FRAC-161)", () => {
     expect(screen.queryByText("Political Club")).toBeNull();
     expect(screen.queryByText("People")).toBeNull();
+    expect(screen.queryByText("Contributors")).toBeNull();
     expect(screen.queryByText("Member Home")).toBeNull();
     expect(screen.queryByText("Members")).toBeNull();
   });

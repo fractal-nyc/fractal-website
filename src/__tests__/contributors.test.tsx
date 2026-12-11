@@ -1,0 +1,115 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { Router as WouterRouter } from "wouter";
+import { memoryLocation } from "wouter/memory-location";
+import { PeoplePage } from "@/pages/PeoplePage";
+import { CONTRIBUTORS, contributorLinks } from "@/data/contributors";
+
+function renderPeoplePage() {
+  const { hook } = memoryLocation({ path: "/people", static: true });
+  return render(
+    <WouterRouter hook={hook}>
+      <PeoplePage />
+    </WouterRouter>,
+  );
+}
+
+describe("contributors data", () => {
+  it("lists 91 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(91);
+    expect(CONTRIBUTORS.map((person) => person.name)).toEqual(
+      expect.arrayContaining(["Aaron Williams", "Ulysse Pence"]),
+    );
+    expect(CONTRIBUTORS.at(-2)).toMatchObject({
+      name: "Aaron Williams",
+      role: "Host, Fractal Brunch",
+      twitter: "https://x.com/aaaronwill",
+    });
+    expect(CONTRIBUTORS.at(-1)).toMatchObject({
+      name: "Ulysse Pence",
+      role: "Host, Fractal Brunch",
+      twitter: "https://x.com/ulyssepence",
+      website: "https://ulyssepence.com",
+    });
+  });
+
+  it("keeps only the public role and links", () => {
+    for (const person of CONTRIBUTORS) {
+      expect(person).not.toHaveProperty("all_roles");
+      expect(person).not.toHaveProperty("classes");
+      expect(person).not.toHaveProperty("notes");
+      expect(person).not.toHaveProperty("semesters");
+      expect(person.name.trim()).not.toBe("");
+      expect(person.role.trim()).not.toBe("");
+    }
+
+    expect(contributorLinks(CONTRIBUTORS[0]!)).toEqual([
+      { label: "X", href: "https://x.com/wigglybone" },
+      { label: "Website", href: "https://masonmelead.com/" },
+      { label: "github.com", href: "https://github.com/mjm517" },
+    ]);
+
+    const tyler = CONTRIBUTORS.find((person) => person.name === "Tyler Alterman")!;
+    expect(contributorLinks(tyler).map((link) => link.label)).toEqual([
+      "X",
+      "fractalnyc.notion.site",
+      "tyleralterman.notion.site",
+    ]);
+
+    const arnav = CONTRIBUTORS.find((person) => person.name === "Arnav Sood")!;
+    const arnavLabels = contributorLinks(arnav).map((link) => link.label);
+    expect(new Set(arnavLabels).size).toBe(arnavLabels.length);
+    expect(arnavLabels).toContain("github.com/FractalU-Poker");
+
+    expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Aaron Williams")!)).toEqual([
+      { label: "X", href: "https://x.com/aaaronwill" },
+      { label: "linkedin.com", href: "https://linkedin.com/in/aaron-williams-91429a1a6" },
+    ]);
+    expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Ulysse Pence")!)).toEqual([
+      { label: "X", href: "https://x.com/ulyssepence" },
+      { label: "Website", href: "https://ulyssepence.com" },
+      { label: "linkedin.com", href: "https://linkedin.com/in/ulyssepence" },
+    ]);
+  });
+});
+
+describe("Contributors page", () => {
+  it("shows the headline, intro, every contributor, and the Cuties close", () => {
+    renderPeoplePage();
+
+    expect(screen.getByRole("heading", { level: 1, name: "Contributors" })).toBeTruthy();
+    expect(screen.getByText("Here are some of Fractal's many contributors...")).toBeTruthy();
+
+    for (const person of CONTRIBUTORS) {
+      const heading = screen.getByRole("heading", { level: 2, name: person.name });
+      expect(heading.parentElement).toHaveTextContent(person.role);
+    }
+
+    expect(screen.queryByText(/Founding Debate Reading Group/)).toBeNull();
+    expect(screen.queryByText(/Partiful events/)).toBeNull();
+    expect(screen.queryByText("A Fractal Is a Friendship Infrastructure")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Join Discord" })).toBeNull();
+
+    const aaron = screen.getByRole("link", { name: /Aaron Williams, X/ });
+    expect(aaron).toHaveAttribute("href", "https://x.com/aaaronwill");
+    expect(screen.getByRole("link", { name: /Aaron Williams, linkedin.com/ })).toHaveAttribute(
+      "href",
+      "https://linkedin.com/in/aaron-williams-91429a1a6",
+    );
+    expect(screen.getByRole("link", { name: /Ulysse Pence, Website/ })).toHaveAttribute(
+      "href",
+      "https://ulyssepence.com",
+    );
+
+    const cuties = screen.getByRole("heading", { level: 2, name: "Cuties" });
+    const section = cuties.closest("section")!;
+    expect(section.textContent).toContain(
+      "Fractal has an opt-in directory at Cuties. If you would like to make friends, date, or find collaborators, this is a good place to do that.",
+    );
+    expect(screen.getByRole("link", { name: /Cuties/ })).toHaveAttribute("href", "https://cuties.app");
+
+    const list = screen.getByRole("heading", { level: 2, name: "Mark Estefanos" }).closest("ul")!;
+    const names = Array.from(list.querySelectorAll(":scope > li h2")).map((node) => node.textContent);
+    expect(names.slice(-2)).toEqual(["Aaron Williams", "Ulysse Pence"]);
+  });
+});

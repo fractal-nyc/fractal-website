@@ -36,7 +36,7 @@ const sectionLinks: SectionLink[] = [
   { name: "Events",         href: "/events",            color: houseColor("/events"),                    colorDeep: houseColor("/events", "deep") },
   { name: "Political Club", href: "/political-club",    color: houseColor("/political-club", "deep"),    colorDeep: houseColor("/political-club", "deep") },
   { name: "Library",        href: "/library",           color: houseColor("/library"),                   colorDeep: houseColor("/library", "deep") },
-  { name: "People",         href: "/people",            color: SECTIONS.people.accent,                   colorDeep: SECTIONS.people.accent },
+  { name: "Contributors",   href: "/people",            color: SECTIONS.people.accent,                   colorDeep: SECTIONS.people.accent },
 ];
 
 function SectionAnchor({
@@ -82,8 +82,8 @@ function SectionAnchor({
 }
 
 // FRAC-32: Hide routes from every nav variant by deriving from the House data
-// model (`hideFromNavbar`). Non-house section links (e.g. "People", which has
-// a route but no House entry) are hidden via the explicit set below.
+// model (`hideFromNavbar`). Non-house section links (e.g. "Contributors", which
+// has a route but no House entry) are hidden via the explicit set below.
 // To restore a house, flip its `hideFromNavbar` flag in src/data/houses.ts.
 // To restore a non-house link, remove its href from EXTRA_HIDDEN_HREFS.
 const EXTRA_HIDDEN_HREFS = new Set<string>(["/people"]);
@@ -114,7 +114,7 @@ const innerPageHiddenLinks = new Set([
   "Events",
   "Political Club",
   "Library",
-  "People",
+  "Contributors",
 ]);
 const innerPageSectionLinks = visibleSectionLinks.filter(
   (link) => !innerPageHiddenLinks.has(link.name)

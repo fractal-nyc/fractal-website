@@ -1,0 +1,538 @@
+/**
+ * Fractal contributors shown on /people.
+ *
+ * Edit this module to add or update someone. `role` is the single
+ * public headline (the source `website_role`). Link fields are optional
+ * absolute URLs. `other` holds any extra links, one URL per entry.
+ * Internal tracking (every role, classes, notes, semesters) is not stored.
+ */
+
+export interface Contributor {
+  name: string;
+  role: string;
+  twitter?: string;
+  substack?: string;
+  website?: string;
+  instagram?: string;
+  other?: readonly string[];
+}
+
+export interface ContributorLink {
+  label: string;
+  href: string;
+}
+
+const NAMED_LINKS = [
+  ["twitter", "X"],
+  ["substack", "Substack"],
+  ["website", "Website"],
+  ["instagram", "Instagram"],
+] as const;
+
+function hostLabel(href: string): string {
+  try {
+    return new URL(href).hostname.replace(/^www\./, "");
+  } catch {
+    return "Link";
+  }
+}
+
+function otherLabel(href: string, used: Set<string>): string {
+  let label = hostLabel(href);
+  if (used.has(label)) {
+    try {
+      const slug = new URL(href).pathname.split("/").filter(Boolean).pop();
+      if (slug) label = `${label}/${decodeURIComponent(slug)}`;
+    } catch {
+      // Keep the hostname when the URL cannot be parsed.
+    }
+  }
+  used.add(label);
+  return label;
+}
+
+/** Public links for one contributor, in column order, skipping blanks. */
+export function contributorLinks(person: Contributor): ContributorLink[] {
+  const links: ContributorLink[] = [];
+  const used = new Set<string>();
+  for (const [key, label] of NAMED_LINKS) {
+    const href = person[key];
+    if (!href) continue;
+    links.push({ label, href });
+    used.add(label);
+  }
+  for (const href of person.other ?? []) {
+    links.push({ label: otherLabel(href, used), href });
+  }
+  return links;
+}
+
+export const CONTRIBUTORS: readonly Contributor[] = [
+  {
+    name: "Mason Melead",
+    role: "2026 FractalU steward",
+    twitter: "https://x.com/wigglybone",
+    website: "https://masonmelead.com/",
+    other: ["https://github.com/mjm517"],
+  },
+  {
+    name: "Tyler Alterman",
+    role: "Co-founder, FractalU",
+    twitter: "https://x.com/TylerAlterman",
+    other: ["https://fractalnyc.notion.site/Welcome-to-Tyler-Alterman-s-homepage-5947cf206a9d4d3c86be637d29f6eeba", "https://tyleralterman.notion.site/Tyler-s-guide-to-falling-in-love-with-NYC-dc371f0f0f284f0bab2ca74b671c80e4"],
+  },
+  {
+    name: "Layla Al Ammari",
+    role: "FractalU instructor, Sketchbook Basics",
+  },
+  {
+    name: "Roger’s Bacon",
+    role: "FractalU instructor, Science Lab 101",
+  },
+  {
+    name: "Eric Bayless-Hall",
+    role: "FractalU instructor, Introduction to Philosophy",
+  },
+  {
+    name: "Andrew Blevins",
+    role: "FractalU instructor, Writing Fiction; Play Studies; Vajrayana",
+    twitter: "https://x.com/andrew0blevins",
+    substack: "https://andrewblevins.substack.com/",
+    website: "https://andrewshadeblevins.com/vajrayana-course/",
+  },
+  {
+    name: "Allie Leilani Boenig",
+    role: "FractalU instructor, At Play with Poetry; Identity-play",
+  },
+  {
+    name: "Alicia Botero",
+    role: "Co-founder, FractalU",
+    other: ["https://www.linkedin.com/in/alicia-botero-0182b3179/"],
+  },
+  {
+    name: "Mel Brand",
+    role: "FractalU instructor, Making a Lamp; How to Make a Planter",
+  },
+  {
+    name: "Bridget",
+    role: "FractalU instructor, History of Patronage",
+    twitter: "https://x.com/Vrazumikhin",
+  },
+  {
+    name: "Shubham Chandel",
+    role: "FractalU instructor, Frontier Language Models",
+  },
+  {
+    name: "Ulysses Chuang",
+    role: "FractalU instructor, Exploring Bodywork",
+    twitter: "https://x.com/mirrorsarefun",
+    substack: "https://ulyart.substack.com/",
+    website: "http://www.ulysseschuang.com/",
+    other: ["https://ulyart.notion.site/Days-into-Gold-3cd29d498c838007b6f8df5d4ab4ff38"],
+  },
+  {
+    name: "Laeo Crnkovic-Rubsamen",
+    role: "FractalU instructor, Constitutional Law",
+    twitter: "https://x.com/laeo_cr",
+    website: "https://laeo.net",
+    instagram: "https://www.instagram.com/ll.a.e.o/",
+    other: ["https://www.linkedin.com/in/laeo-crnkovic-rubsamen"],
+  },
+  {
+    name: "Sara Cunningham",
+    role: "FractalU instructor, Flash Fiction",
+    website: "https://sarakaplancunningham.com/",
+  },
+  {
+    name: "Brendan Donovan",
+    role: "FractalU instructor, Music Producers’ Workshop",
+  },
+  {
+    name: "Crystal Duan",
+    role: "FractalU instructor, Improv Editing Lab; Improv Writing Lab; Jungian Writing Lab",
+    twitter: "https://x.com/crystalxduan",
+    substack: "https://crystalxduan.substack.com/",
+    website: "https://www.crystal-duan.com/",
+  },
+  {
+    name: "Liam Duffy",
+    role: "Co-founder, Fractal Accelerator",
+  },
+  {
+    name: "Jesse Evers",
+    role: "FractalU instructor, Motorcycle Repair",
+  },
+  {
+    name: "Bea F",
+    role: "FractalU instructor, Intro to Montessori",
+  },
+  {
+    name: "Regan Ferrell",
+    role: "FractalU instructor, Mission-Driven Money",
+    twitter: "https://x.com/actualwebutante",
+  },
+  {
+    name: "Ian Fisher",
+    role: "FractalU instructor, Systems Programming",
+  },
+  {
+    name: "Brooks Flannery",
+    role: "FractalU instructor, Brazilian Jiu Jitsu",
+  },
+  {
+    name: "Ms. G",
+    role: "FractalU instructor, Radio Production",
+    twitter: "https://x.com/pragueyerrr",
+  },
+  {
+    name: "Daniel Golliher",
+    role: "Founder, Maximum New York",
+    twitter: "https://x.com/danielgolliher",
+    website: "https://danielgolliher.com/",
+    instagram: "https://www.instagram.com/danielgolliher/",
+    other: ["https://www.maximumnewyork.com/"],
+  },
+  {
+    name: "Anna Gregor",
+    role: "FractalU instructor, Introduction to Painting",
+    website: "https://www.atgregor.com/",
+    instagram: "https://www.instagram.com/a_t_gregor/",
+  },
+  {
+    name: "Sarah Guan",
+    role: "FractalU instructor, Worldbuilding",
+    twitter: "https://x.com/Sarah_Guan",
+    instagram: "https://www.instagram.com/a_cloud_poet/",
+    other: ["https://www.erewhonbooks.com/the-erewhon-team"],
+  },
+  {
+    name: "Han",
+    role: "FractalU instructor, Generative Poetry",
+  },
+  {
+    name: "Robert Hart",
+    role: "FractalU instructor, Singing from Shy to Fly; TeachLab",
+    twitter: "https://x.com/puheenix",
+    website: "https://linktr.ee/phoenixhart",
+  },
+  {
+    name: "Jeff Horal",
+    role: "FractalU instructor, Blender and 3D Printing",
+  },
+  {
+    name: "Ian Howe",
+    role: "FractalU instructor, Get Actualized!",
+    website: "https://ihowe.com",
+    instagram: "https://instagram.com/defnotacactus",
+    other: ["https://linkedin.com/in/ian-howe-softeng"],
+  },
+  {
+    name: "James Hunt",
+    role: "FractalU instructor, Urban Gardening",
+  },
+  {
+    name: "Swarnim Kalbande",
+    role: "FractalU instructor, Mathematical Thinking",
+  },
+  {
+    name: "Brian Kateman",
+    role: "FractalU instructor, How to Make Things Happen",
+  },
+  {
+    name: "Kez Knopp",
+    role: "FractalU instructor, Relational Repair",
+  },
+  {
+    name: "Chris Kroenke",
+    role: "FractalU instructor, LLMs in Practice",
+    twitter: "https://x.com/enzokro_",
+    website: "https://enzokro.dev/",
+  },
+  {
+    name: "Kshitij Lauria",
+    role: "FractalU instructor, Indian Improvisational Cooking",
+    twitter: "https://x.com/keeshlauria",
+    substack: "https://indiancooking.substack.com/",
+  },
+  {
+    name: "Eric Lee",
+    role: "FractalU instructor, Freestyle Cooking",
+  },
+  {
+    name: "JY Lee",
+    role: "FractalU instructor, Creative Vibecoding",
+  },
+  {
+    name: "Julianne Lefelhocz",
+    role: "FractalU instructor, Making a Lamp; How to Make a Planter",
+    website: "https://www.juliannemakes.com/",
+    instagram: "https://www.instagram.com/julianne_makes/",
+  },
+  {
+    name: "Sasha Manu",
+    role: "FractalU instructor, Buddhist Theory and Practice",
+    substack: "https://apsis.substack.com/",
+    website: "https://www.sashamanu.com/",
+  },
+  {
+    name: "Dagny Miller",
+    role: "FractalU instructor, Tango",
+    other: ["https://www.gothamtango.com/dagnyeran"],
+  },
+  {
+    name: "Paris Mitton",
+    role: "Instructor, Fractal Bootcamp",
+  },
+  {
+    name: "Christian Mortensen",
+    role: "FractalU instructor, Unconscious Mind Journey; Drum Circle",
+    website: "https://theactualizedalien.com/drum-circle-101",
+    other: ["https://theactualizedalien.com/journey-group"],
+  },
+  {
+    name: "Elena Navarrete",
+    role: "FractalU instructor, Literature",
+    other: ["https://closereadingnyc.notion.site/"],
+  },
+  {
+    name: "Leo O’Brien",
+    role: "FractalU instructor, How to Write a Novel",
+  },
+  {
+    name: "Alex Petralia",
+    role: "FractalU instructor, SQL",
+  },
+  {
+    name: "Alex Pinheiro",
+    role: "FractalU instructor, Poker Strategy",
+  },
+  {
+    name: "Eran Polat",
+    role: "FractalU instructor, Tango",
+    website: "http://www.eranpolat.com/",
+    other: ["https://www.gothamtango.com/dagnyeran"],
+  },
+  {
+    name: "Surya Raghavendran",
+    role: "FractalU instructor, Mathematics of Music",
+  },
+  {
+    name: "Andrew Rose",
+    role: "Co-founder, Fractal",
+    twitter: "https://x.com/__drewface",
+    substack: "https://andrewjrose.substack.com/",
+  },
+  {
+    name: "Priya Rose",
+    role: "Co-founder, Fractal",
+    twitter: "https://x.com/Prigoose",
+    substack: "https://prigoose.substack.com/",
+    website: "https://fractalnyc.com/",
+  },
+  {
+    name: "Anthony Rusignuolo",
+    role: "FractalU instructor, Land Is a Big Deal",
+  },
+  {
+    name: "Sai (Taco)",
+    role: "FractalU instructor, TeachLab; Communication, Conflict, and Reality",
+    twitter: "https://x.com/animalologist",
+  },
+  {
+    name: "Mike Saint-Antoine",
+    role: "FractalU instructor, Computational Biology",
+    substack: "https://www.mikesblog.net/",
+    website: "http://mikesaint-antoine.com/",
+  },
+  {
+    name: "Mercer Shavelson",
+    role: "FractalU instructor, Relational Mindfulness",
+  },
+  {
+    name: "David Shimel",
+    role: "Instructor, Fractal Bootcamp",
+    twitter: "https://x.com/davidshimel",
+    website: "http://davidshimel.com",
+    instagram: "https://instagram.com/davidshimel",
+    other: ["https://www.youtube.com/davidshimel", "https://soundcloud.com/fvn-stvff", "https://open.spotify.com/artist/6RD5KbCKJe6q1eZnsozWWl", "https://linktr.ee/bastionmusic"],
+  },
+  {
+    name: "Shanthi Soans",
+    role: "FractalU instructor, Design an Agrarian Industrial Commune",
+  },
+  {
+    name: "Arnav Sood",
+    role: "FractalU instructor, Computational and Behavioral Economics; Build a Poker AI Bot",
+    website: "https://arnavsood.com",
+    other: ["https://github.com/arnavs/FractalU", "https://github.com/arnavs/FractalU-Poker"],
+  },
+  {
+    name: "Madhu Sriram",
+    role: "Co-founder, FractalU",
+    twitter: "https://x.com/madhu___s",
+    substack: "https://madhuu.substack.com/",
+  },
+  {
+    name: "Zachary Stamp",
+    role: "FractalU instructor, Bardic Arts",
+  },
+  {
+    name: "Devlin Stark",
+    role: "FractalU instructor, Rooftop Yoga",
+  },
+  {
+    name: "Zachary Stephens",
+    role: "FractalU instructor, Intelligent Partner Training",
+    website: "https://moveintune.com/partner-training",
+  },
+  {
+    name: "Olivia Tai",
+    role: "FractalU instructor, Play Studies",
+  },
+  {
+    name: "Stephen Thomas",
+    role: "FractalU instructor, Rewrite Your Personal Narrative; Social Climbers",
+    substack: "https://substack.com/@stephenthomaswriter",
+    website: "https://stephenthomaswriter.com/",
+  },
+  {
+    name: "Michael Tong",
+    role: "FractalU instructor, Dhamma Dance",
+    website: "https://michael.gift/dhammadanceclub/",
+  },
+  {
+    name: "Ron Turetzky",
+    role: "FractalU instructor, Design an Agrarian Industrial Commune",
+  },
+  {
+    name: "Vangeline",
+    role: "FractalU instructor, Butoh",
+    website: "https://www.vangeline.com/",
+  },
+  {
+    name: "Exa Viera",
+    role: "FractalU instructor, How to Write a Novel",
+  },
+  {
+    name: "Jessica Wang",
+    role: "FractalU instructor, Street Dance",
+    other: ["https://jwangdance.fillout.com/intro-street-dance"],
+  },
+  {
+    name: "Michael Weston",
+    role: "FractalU instructor, Learning Martial Architecture; Applied Taijiquan",
+  },
+  {
+    name: "Clara Wiest",
+    role: "FractalU instructor, Intuitive Movement",
+    website: "https://www.clarawiest.com/",
+    instagram: "https://www.instagram.com/clarawiest/",
+  },
+  {
+    name: "John Williams",
+    role: "FractalU instructor, Bouldering",
+  },
+  {
+    name: "Daniel Wu",
+    role: "FractalU instructor, AI Research Lab",
+    other: ["https://www.linkedin.com/in/daniel-j-wu/", "https://scholar.google.com/citations?user=xG9IFH8AAAAJ&hl=en"],
+  },
+  {
+    name: "Andrew Xu",
+    role: "FractalU instructor, Introduction to AI",
+  },
+  {
+    name: "Jake Zegil",
+    role: "Co-founder, Fractal Bootcamp",
+    twitter: "https://x.com/JakeZegil",
+    other: ["https://www.linkedin.com/in/jake-zegil"],
+  },
+  {
+    name: "Jianing Zhao",
+    role: "FractalU instructor, Parkour",
+  },
+  {
+    name: "Jina Zhao",
+    role: "FractalU instructor, Intro to Filmmaking",
+  },
+  {
+    name: "Samson Zhilyaev",
+    role: "FractalU instructor, Exploring Bodywork",
+  },
+  {
+    name: "Ryan Zhuo",
+    role: "FractalU instructor, Urban Cycling",
+  },
+  {
+    name: "Liam Rosen",
+    role: "Head of Operations, Fractal Campus, 2024",
+  },
+  {
+    name: "Anthony Castrio",
+    role: "Host, Gardening on the Roof",
+    twitter: "https://x.com/AnthonyCastrio",
+    website: "https://castrio.com",
+    other: ["https://www.linkedin.com/in/AntCas"],
+  },
+  {
+    name: "Chandiran",
+    role: "Host, SideQuest IRL",
+    twitter: "https://x.com/patxnoir",
+    instagram: "https://www.instagram.com/chandiran.dmc/",
+    other: ["https://www.linkedin.com/in/chandiran-dmc"],
+  },
+  {
+    name: "Dorothy Ren",
+    role: "Host, Lovelace Labs",
+    other: ["https://www.linkedin.com/in/dorothyxren"],
+  },
+  {
+    name: "Kai Geffen",
+    role: "Host, Celestial Card Game Tournament",
+    twitter: "https://x.com/kai_geffen",
+    website: "https://kaigeffen.com",
+    other: ["https://www.linkedin.com/in/kai-geffen"],
+  },
+  {
+    name: "Atin Woodard",
+    role: "Host, Context Engineering Guild of NYC",
+    twitter: "https://x.com/___atin___",
+    website: "https://stage11.ai",
+    other: ["https://www.linkedin.com/in/atin-woodard-a95130247"],
+  },
+  {
+    name: "Tina He",
+    role: "Host, SideQuest IRL",
+    website: "https://tina-he.com",
+    other: ["https://www.linkedin.com/in/tinahenyc"],
+  },
+  {
+    name: "Julianna Roberts",
+    role: "Built fractalnyc.com",
+    website: "https://juliannaroberts.com",
+    other: ["https://linkedin.com/in/julianna-roberts-1118m", "https://github.com/jannar18"],
+  },
+  {
+    name: "Cece",
+    role: "Photographer, 2024",
+  },
+  {
+    name: "Mark Estefanos",
+    role: "Videographer",
+    twitter: "https://x.com/MarkEstefanos",
+    website: "https://markestefanos.com/",
+  },
+  {
+    name: "Aaron Williams",
+    role: "Host, Fractal Brunch",
+    twitter: "https://x.com/aaaronwill",
+    other: ["https://linkedin.com/in/aaron-williams-91429a1a6"],
+  },
+  {
+    name: "Ulysse Pence",
+    role: "Host, Fractal Brunch",
+    twitter: "https://x.com/ulyssepence",
+    website: "https://ulyssepence.com",
+    other: ["https://linkedin.com/in/ulyssepence"],
+  },
+];
