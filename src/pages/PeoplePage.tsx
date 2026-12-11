@@ -31,13 +31,16 @@ const CUTIES_URL = "https://cuties.app";
 function ContributorEntry({ person }: { person: Contributor }) {
   const links = contributorLinks(person);
   return (
-    <li className="border-b border-foreground/20 py-2" data-contributor>
-      <div className="flex flex-wrap items-center gap-x-2">
-        <h3 className="text-lg leading-7 tracking-[0.02em] text-foreground">
+    <li className="min-w-0 border-b border-foreground/20 py-2" data-contributor>
+      {/* `ml-auto` on the icons keeps them from wrapping and widens the page
+          at 200% text on a phone. Let the name and the logo row wrap inside
+          the column instead. */}
+      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+        <h3 className="min-w-0 text-lg leading-7 tracking-[0.02em] text-foreground [overflow-wrap:anywhere]">
           {person.name}
         </h3>
         {links.length > 0 && (
-          <ul className="-mr-2 ml-auto flex shrink-0 items-center">
+          <ul className="flex max-w-full flex-wrap items-center">
             {links.map((link) => (
               <li key={link.href} className="flex">
                 <OutboundLink
