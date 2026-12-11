@@ -7,12 +7,14 @@ import { CoLivingBannerSVG } from "@/components/house/CoLivingBannerSVG";
 import { EducationBannerSVG } from "@/components/house/EducationBannerSVG";
 import { EventsBannerSVG } from "@/components/house/EventsBannerSVG";
 import { LibraryBannerSVG } from "@/components/house/LibraryBannerSVG";
+import { PeopleBannerSVG } from "@/components/house/PeopleBannerSVG";
 import { PoliticalClubBannerSVG } from "@/components/house/PoliticalClubBannerSVG";
 import {
   PAINTED_RELIC_PRESET,
   PAINTED_RELIC_TEXTURES,
   PaintedRelicBanner,
 } from "@/components/house/PaintedRelicBanner";
+import { SECTIONS } from "@/data/houses";
 
 const BANNER_ROOT = path.resolve(process.cwd(), "public/images/banners");
 const TEXTURE_ROOT = path.resolve(
@@ -105,13 +107,15 @@ const banners = [
 ] as const;
 
 describe("canonical house banner artwork", () => {
-  it("ships exactly six canonical assets with no legacy filenames", () => {
+  it("ships exactly six house assets plus the People section pennant", () => {
     expect(
       fs
         .readdirSync(BANNER_ROOT)
         .filter((name) => name.endsWith("-banner.svg"))
         .sort(),
-    ).toEqual(banners.map(({ name }) => `${name}-banner.svg`).sort());
+    ).toEqual(
+      [...banners.map(({ name }) => `${name}-banner.svg`), "people-banner.svg"].sort(),
+    );
   });
 
   it("keeps the Events label on its approved upward arc", () => {
@@ -225,6 +229,65 @@ describe("canonical house banner artwork", () => {
       ).toBeTruthy();
     });
   }
+});
+
+describe("People section pennant", () => {
+  const source = fs.readFileSync(
+    path.join(BANNER_ROOT, "people-banner.svg"),
+    "utf8",
+  );
+  const document = new DOMParser().parseFromString(source, "image/svg+xml");
+
+  it("shares the house pennant shell in the People gold-on-bronze pair", () => {
+    const inset = document.querySelector('[data-role="inset-outline"]');
+    const label = document.querySelector('[data-role="banner-label"]');
+    const monogram = document.querySelector('[data-role="monogram"]');
+
+    expect(document.documentElement.getAttribute("viewBox")).toBe(
+      "0 0 122.72 368.16",
+    );
+    expect(
+      document.querySelector('[data-role="foundation"]')?.getAttribute("fill"),
+    ).toBe(SECTIONS.people.deep);
+    expect(
+      document.querySelector('[data-role="section-motif"]')?.getAttribute("stroke"),
+    ).toBe(SECTIONS.people.accent);
+    expect(inset?.getAttribute("stroke")).toBe(SECTIONS.story.accent);
+    expect(inset?.getAttribute("d")).toContain("L61.36 323.70");
+    expect(source.match(/#D4BA58/gi)).toHaveLength(1);
+    expect(label?.getAttribute("fill")).toBe(SECTIONS.people.accent);
+    expect(label?.textContent).toBe("people");
+    expect(monogram?.getAttribute("fill")).toBe(SECTIONS.people.accent);
+    expect(monogram?.textContent).toBe("P");
+  });
+
+  it("embeds a Jacquard face for every letter it displays", () => {
+    // Two existing subsets joined by unicode-range: P, l, o, p and e.
+    const ranges = [...source.matchAll(/unicode-range:([^;}]+)/g)].flatMap(
+      ([, list]) => list.split(",").map((code) => code.trim().toUpperCase()),
+    );
+    expect(source.match(/data:font\/ttf;base64,/g)).toHaveLength(2);
+    for (const letter of new Set("peopleP")) {
+      const code = `U+${letter.codePointAt(0)!.toString(16).toUpperCase()}`;
+      expect(ranges, `no embedded face covers "${letter}"`).toContain(code);
+    }
+  });
+
+  it("wrapper uses the shared Painted Relic material on the deep token", () => {
+    const { container } = render(<PeopleBannerSVG className="test-banner" />);
+    const wrapper = container.firstElementChild;
+
+    expect(wrapper?.getAttribute("data-banner-material")).toBe("painted-relic");
+    expect(wrapper?.getAttribute("data-banner-house")).toBe("people");
+    expect(wrapper?.getAttribute("aria-hidden")).toBe("true");
+    expect(wrapper?.className).toContain("test-banner");
+    expect(wrapper?.getAttribute("style")).toContain(
+      "--painted-relic-foundation: var(--color-section-people-deep)",
+    );
+    expect(container.querySelector("img")?.getAttribute("src")).toBe(
+      "/images/banners/people-banner.svg",
+    );
+  });
 });
 
 describe("shared Painted Relic renderer", () => {

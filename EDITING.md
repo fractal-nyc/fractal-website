@@ -137,7 +137,7 @@ Every course requires an ordered `instructors` array of exact `{ name, bio }` so
 
 ### Contributors (`/people` — `src/pages/PeoplePage.tsx`)
 
-- Page header stays *"People"* (letter P, display headline). Below that, the *"Contributors"* section, the intro *"Here are some of Fractal's many contributors..."*, and the closing *"Cuties"* section (the word Cuties links to cuties.app). The directory — name, one headline role, and optional links — lives in `src/data/contributors.ts`, kept A–Z by display name and shown as a single column. Hidden from the navbar.
+- Page header stays *"People"* (letter P, display headline). Below that, the *"Contributors"* section, the intro *"Here are some of Fractal's many contributors..."*, and the closing *"Cuties"* section (the word Cuties links to cuties.app). The directory — name, one headline role, and optional links — lives in `src/data/contributors.ts`, kept A–Z by display name and shown as a compact index (one column on phones, two or three on wider screens). Each link shows as a small logo — X, Substack, LinkedIn, Instagram, GitHub, or a globe for any other site — picked automatically from the link. Hidden from the navbar.
 
 ### Campus Accelerator Archive (`/cap` — `src/pages/CapPage.tsx`)
 

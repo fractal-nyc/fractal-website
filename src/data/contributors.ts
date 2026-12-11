@@ -18,52 +18,76 @@ export interface Contributor {
   other?: readonly string[];
 }
 
+/** Which logo a link renders with on /people. */
+export type ContributorLinkKind =
+  | "x"
+  | "substack"
+  | "linkedin"
+  | "instagram"
+  | "github"
+  | "website";
+
 export interface ContributorLink {
+  /** Accessible name and tooltip; the visible mark is the `kind` logo. */
   label: string;
   href: string;
+  kind: ContributorLinkKind;
 }
 
 const NAMED_LINKS = [
-  ["twitter", "X"],
-  ["substack", "Substack"],
-  ["website", "Website"],
-  ["instagram", "Instagram"],
+  ["twitter", "X", "x"],
+  ["substack", "Substack", "substack"],
+  ["website", "Website", "website"],
+  ["instagram", "Instagram", "instagram"],
 ] as const;
 
-function hostLabel(href: string): string {
+/** Hosts in `other` that have their own logo; everything else is a website. */
+const KNOWN_HOSTS: ReadonlyArray<
+  readonly [RegExp, ContributorLinkKind, string]
+> = [
+  [/(^|\.)(x|twitter)\.com$/, "x", "X"],
+  [/(^|\.)substack\.com$/, "substack", "Substack"],
+  [/(^|\.)linkedin\.com$/, "linkedin", "LinkedIn"],
+  [/(^|\.)instagram\.com$/, "instagram", "Instagram"],
+  [/(^|\.)github\.com$/, "github", "GitHub"],
+];
+
+function hostName(href: string): string | null {
   try {
     return new URL(href).hostname.replace(/^www\./, "");
   } catch {
-    return "Link";
+    return null;
   }
 }
 
-function otherLabel(href: string, used: Set<string>): string {
-  let label = hostLabel(href);
+function otherLink(href: string, used: Set<string>): ContributorLink {
+  const host = hostName(href);
+  const known = host ? KNOWN_HOSTS.find(([pattern]) => pattern.test(host)) : undefined;
+  let label = known ? known[2] : host ?? "Link";
   if (used.has(label)) {
     try {
       const slug = new URL(href).pathname.split("/").filter(Boolean).pop();
       if (slug) label = `${label}/${decodeURIComponent(slug)}`;
     } catch {
-      // Keep the hostname when the URL cannot be parsed.
+      // Keep the plain label when the URL cannot be parsed.
     }
   }
   used.add(label);
-  return label;
+  return { label, href, kind: known ? known[1] : "website" };
 }
 
 /** Public links for one contributor, in column order, skipping blanks. */
 export function contributorLinks(person: Contributor): ContributorLink[] {
   const links: ContributorLink[] = [];
   const used = new Set<string>();
-  for (const [key, label] of NAMED_LINKS) {
+  for (const [key, label, kind] of NAMED_LINKS) {
     const href = person[key];
     if (!href) continue;
-    links.push({ label, href });
+    links.push({ label, href, kind });
     used.add(label);
   }
   for (const href of person.other ?? []) {
-    links.push({ label: otherLabel(href, used), href });
+    links.push(otherLink(href, used));
   }
   return links;
 }

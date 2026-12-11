@@ -44,9 +44,11 @@
   --color-house-political-club-light: #82AFA2;
   --color-house-political-club-deep: #084247;
 
-  /* Story and People are cream non-house sections with one accent each.
+  /* Non-house sections. Story is cream with one accent; the People page is
+     flooded with its gold accent and pairs it with a deep bronze.
      Mirrors SECTIONS in houses.ts; section-tokens-sync keeps them aligned. */
   --color-section-people: #C49040;
+  --color-section-people-deep: #452A06;
   --color-section-story: #D4BA58;
 
   --radius-sm: 0.25rem;

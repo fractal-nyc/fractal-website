@@ -21,7 +21,7 @@ const DEFAULT_PAGE_BACKGROUND = "var(--color-background)";
 const PAGE_BACKGROUND_BY_ROUTE: Record<string, string> = {
   "/": DEFAULT_PAGE_BACKGROUND,
   "/the-protocol": DEFAULT_PAGE_BACKGROUND,
-  "/people": DEFAULT_PAGE_BACKGROUND,
+  "/people": "var(--color-section-people)",
   "/accelerator": "var(--color-house-education-deep)",
   "/education": "var(--color-house-education-deep)",
   "/new-liberal-arts": "var(--color-house-education-deep)",

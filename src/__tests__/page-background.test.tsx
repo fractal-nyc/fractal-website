@@ -48,7 +48,7 @@ const CREAM = "var(--color-background)";
 const CANONICAL_ROUTE_BACKGROUNDS = [
   ["/", CREAM],
   ["/the-protocol", CREAM],
-  ["/people", CREAM],
+  ["/people", "var(--color-section-people)"],
   ["/does-not-exist", CREAM],
   ["/co-living", "var(--color-house-co-living-light)"],
   ["/campus", "var(--color-house-campus-light)"],

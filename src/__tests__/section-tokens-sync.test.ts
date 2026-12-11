@@ -14,9 +14,11 @@ import { SECTIONS } from "@/data/houses";
 // tokens instead of hardcoding hex. These two sources can silently diverge.
 // This test asserts they stay in lockstep, exactly like the house-token check.
 //
-// Story and People are both cream sections with one `{ accent }`, mirrored by
-// `--color-section-<slug>` (no variant suffix). This test derives the expected
-// token set from SECTIONS, asserts exact values, and rejects orphan variants.
+// Story is a cream section with one `{ accent }`, mirrored by
+// `--color-section-<slug>` (no variant suffix). People floods its page with its
+// `accent` and adds a `deep` partner, mirrored by `--color-section-people-deep`.
+// This test derives the expected token set from SECTIONS, asserts exact values,
+// and rejects orphan variants.
 // ═══════════════════════════════════════════════════════════════════════════
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -65,13 +67,13 @@ const allExpected: Array<[string, string]> = sectionKeys.flatMap((key) =>
 );
 
 describe("section token sync (houses.ts SECTIONS ↔ index.css)", () => {
-  it("defines exactly the Story and People single accents", () => {
+  it("defines exactly the Story accent and the People accent/deep pair", () => {
     expect(SECTIONS).toEqual({
-      people: { accent: "#C49040" },
+      people: { accent: "#C49040", deep: "#452A06" },
       story: { accent: "#D4BA58" },
     });
-    expect(allExpected).toHaveLength(2);
-    expect(tokens.size).toBe(2);
+    expect(allExpected).toHaveLength(3);
+    expect(tokens.size).toBe(3);
   });
 
   for (const key of sectionKeys) {
