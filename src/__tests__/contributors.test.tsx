@@ -162,15 +162,14 @@ describe("linked roles", () => {
 });
 
 describe("contributor note", () => {
-  it("closes the list with a note on how the list was seeded and how to be added", () => {
+  it("closes the list with an untitled, unlinked note on how to be added", () => {
     renderPeoplePage();
     const note = document.querySelector("[data-contributor-note]")!;
-    expect(note).toHaveTextContent(
+    expect(note.textContent?.replace(/\s+/g, " ").trim()).toBe(
       "If you are a Fractal contributor and want to be added to the list, message Priya.",
     );
-    expect(note).toHaveTextContent("FractalU teachers, as well as hosts with more than 10 events");
-    expect(note).toHaveTextContent("If your name isn't here, consider it an oversight!");
-    expect(note.querySelector("a")).toHaveAttribute("href", "https://x.com/Prigoose");
+    expect(note.querySelector("a")).toBeNull();
+    expect(note.parentElement?.parentElement?.querySelector(".text-label")).toBeNull();
     const list = document.querySelector("[data-contributor-list]")!;
     expect(list.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -237,7 +236,7 @@ describe("Contributors page", () => {
     expect(section.textContent).toContain(
       "Fractal has an opt-in directory at Cuties. If you would like to make friends, date, or find collaborators, this is a good place to do that.",
     );
-    expect(linkNamed("Cuties")).toHaveAttribute("href", "https://cuties.app");
+    expect(linkNamed("Cuties")).toHaveAttribute("href", "https://cuties.app/community/fractal");
 
     // Compact index: one column on phones, more columns as the viewport widens,
     // always in A–Z source order.

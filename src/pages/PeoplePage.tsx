@@ -24,8 +24,7 @@ import {
 // in presentation attributes.
 const PEOPLE_DEEP = SECTIONS.people.deep;
 
-const CUTIES_URL = "https://cuties.app";
-const PRIYA_URL = "https://x.com/Prigoose";
+const CUTIES_URL = "https://cuties.app/community/fractal";
 
 /**
  * One contributor as a compact index entry: name with logo links on the first
@@ -138,18 +137,10 @@ export function PeoplePage() {
                 <ContributorEntry key={person.name} person={person} />
               ))}
             </ul>
-            <CalloutCard label="A note from Priya" className="mt-10 md:mt-12">
-              <p data-contributor-note>
+            <CalloutCard className="mt-10 md:mt-12">
+              <p className="text-center" data-contributor-note>
                 If you are a Fractal contributor and want to be added to the
-                list,{" "}
-                <OutboundLink href={PRIYA_URL} variant="inline">
-                  message Priya
-                </OutboundLink>
-                . To make it easy on myself, I seeded the list by asking my
-                agent to pull all FractalU teachers, as well as hosts with more
-                than 10 events. There are so many wonderful people who make
-                Fractal better. If your name isn&apos;t here, consider it an
-                oversight!
+                list, message Priya.
               </p>
             </CalloutCard>
             </div>
