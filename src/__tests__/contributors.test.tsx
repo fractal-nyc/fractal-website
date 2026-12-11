@@ -20,16 +20,27 @@ function renderPeoplePage() {
 }
 
 describe("contributors data", () => {
-  it("lists 90 contributors, including the Fractal Brunch hosts", () => {
-    expect(CONTRIBUTORS).toHaveLength(90);
+  it("lists 91 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(91);
     const names = CONTRIBUTORS.map((person) => person.name);
     expect(names).toEqual(
       [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
     );
     expect(names[0]).toBe("Aaron Williams");
     expect(names.at(-1)).toBe("Zachary Stephens");
-    expect(names.indexOf("Cece")).toBeLessThan(names.indexOf("Chandiran"));
-    expect(names.indexOf("Chandiran")).toBeLessThan(names.indexOf("Chris Kroenke"));
+    expect(names.indexOf("Cece")).toBeLessThan(names.indexOf("Chandiran Dhukkaram"));
+    expect(names.indexOf("Chandiran Dhukkaram")).toBeLessThan(names.indexOf("Chris Kroenke"));
+    expect(names).not.toContain("Chandiran");
+    expect(CONTRIBUTORS.find((person) => person.name === "Chandiran Dhukkaram")).toMatchObject({
+      role: "Host, SideQuest IRL",
+      twitter: "https://x.com/patxnoir",
+    });
+    expect(names.indexOf("Exa Viera")).toBeLessThan(names.indexOf("Francisco Carvalho (Xiq)"));
+    expect(names.indexOf("Francisco Carvalho (Xiq)")).toBeLessThan(names.indexOf("Han"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Francisco Carvalho (Xiq)")).toMatchObject({
+      role: "Host, AI for Collective Sensemaking Unconference; Community Archive Hackathon",
+      twitter: "https://x.com/exgenesis",
+    });
     expect(names.indexOf("Ulysses Chuang")).toBeLessThan(names.indexOf("Vangeline"));
     expect(names.indexOf("Vangeline")).toBeLessThan(names.indexOf("Zachary Stamp"));
     expect(CONTRIBUTORS.find((person) => person.name === "Aaron Williams")).toMatchObject({

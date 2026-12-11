@@ -216,7 +216,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "Photographer, 2024",
   },
   {
-    name: "Chandiran",
+    name: "Chandiran Dhukkaram",
     role: "Host, SideQuest IRL",
     twitter: "https://x.com/patxnoir",
   },
@@ -306,6 +306,11 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Exa Viera",
     role: "FractalU instructor, How to Write a Novel",
+  },
+  {
+    name: "Francisco Carvalho (Xiq)",
+    role: "Host, AI for Collective Sensemaking Unconference; Community Archive Hackathon",
+    twitter: "https://x.com/exgenesis",
   },
   {
     name: "Han",
