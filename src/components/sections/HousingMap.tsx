@@ -41,9 +41,12 @@ const HOUSE_LOCATIONS: House[] = [
 const NARROW_BREAKPOINT = 500;
 
 function chipHtml(h: House): string {
+  const name = h.url
+    ? `<span style="text-decoration:underline;text-underline-offset:2px;">${h.name}</span>&nbsp;<span aria-hidden="true">↗</span>`
+    : h.name;
   return (
     `<div style="pointer-events:auto;background:var(--color-background);border:1.5px solid ${HOUSE_COLOR};border-radius:12px;padding:4px 12px;box-shadow:0 3px 0 rgba(23,23,23,0.15);white-space:nowrap;text-align:center;">` +
-    `<div style="font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.04em;color:var(--color-foreground);">${h.name}</div>` +
+    `<div style="font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;letter-spacing:0.04em;color:var(--color-foreground);">${name}</div>` +
     `<div style="font-family:'Fraunces',serif;font-style:italic;font-size:12px;color:${HOUSE_COLOR};">${h.area}</div>` +
     `</div>`
   );
@@ -124,6 +127,7 @@ export function HousingMap() {
         if (narrow) {
           // Phone width: dot-only markers with tap-to-open popups.
           const marker = L.marker([h.lat, h.lng], {
+            title: h.name,
             icon: L.divIcon({ className: "", html: dotHtml(), iconSize: [32, 32], iconAnchor: [16, 16] }),
           });
           const popupChip = h.url
