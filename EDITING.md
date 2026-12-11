@@ -135,9 +135,9 @@ Every course requires an ordered `instructors` array of exact `{ name, bio }` so
 
 - Headline *"Maximum New York — A New Civics School"* and the CTA button. The page is intentionally hidden from the navbar (flags in `houses.ts`); the route stays live.
 
-### People (`/people` — `src/pages/PeoplePage.tsx`)
+### Contributors (`/people` — `src/pages/PeoplePage.tsx`)
 
-- Headline *"A Fractal Is a Friendship Infrastructure"*, Discord button, and the members-portal teaser. Hidden from the navbar.
+- Page header is the gold-page *"P / People"* mark only (no display headline; a visually hidden "People" heading remains for screen readers). Below that, the *"Contributors"* section, the intro *"Here are some of Fractal's contributors..."*, an untitled cream note card under the list (how to be added and how the list was seeded; no link), and the closing *"Cuties"* section (the word Cuties links to cuties.app/community/fractal). The directory — name, one headline role, and optional links — lives in `src/data/contributors.ts`. To link words inside a role, write them as `[words](https://…)`, e.g. `Founder, [Cuties](https://cuties.app/community/fractal)`. The list is kept A–Z by display name and shown as a compact index (one column on phones, two or three on wider screens). Each link shows as a small logo — X, Substack, Instagram, YouTube, SoundCloud, Spotify, or a globe for any other site (LinkedIn and GitHub links are not shown, so leave them out) — picked automatically from the link. Hidden from the navbar.
 
 ### Campus Accelerator Archive (`/cap` — `src/pages/CapPage.tsx`)
 

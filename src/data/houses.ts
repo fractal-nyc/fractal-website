@@ -332,14 +332,17 @@ export const HOUSES: House[] = [
 // ---------------------------------------------------------------------------
 // Non-house section colors (FRAC-204)
 // ---------------------------------------------------------------------------
-// Story and People are cream, non-house sections with one identity accent each.
+// Story is a cream, non-house section with one identity accent. People is a
+// non-house section too, but its page is color-flooded like a house page: the
+// gold `accent` is the page surface and `deep` (bronze) is the on-gold accent
+// for the SectorHeader, pattern, and pennant fill.
 // This is the ONE place their real hex values live; `--color-section-*` tokens
 // in index.css mirror them, and the section-token sync test keeps both sources
 // in lockstep. Consumers that need literal colors (three.js and inline SVG
 // presentation attributes) read from here instead of duplicating hex values.
 // People remains deferred from launch but tokenized and route-ready.
 export const SECTIONS = {
-  people: { accent: "#C49040" },
+  people: { accent: "#C49040", deep: "#452A06" },
   story: { accent: "#D4BA58" },
 } as const;
 

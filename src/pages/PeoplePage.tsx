@@ -1,58 +1,188 @@
-import { DISCORD_URL } from "@/data/member-links";
 import type { CSSProperties } from "react";
+import { useRef } from "react";
+import { useBannerAboveFooter } from "@/hooks/useBannerAboveFooter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SectorHeader } from "@/components/layout/SectorHeader";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { FractalPattern } from "@/components/ui/FractalPattern";
-import { Button } from "@/components/ui/button";
+import { CalloutCard } from "@/components/content/CalloutCard";
+import { OutboundLink } from "@/components/content/OutboundLink";
+import { SocialIcon } from "@/components/content/SocialIcon";
+import { PeopleBannerSVG } from "@/components/house/PeopleBannerSVG";
 import { SECTIONS } from "@/data/houses";
+import {
+  CONTRIBUTORS,
+  contributorLinks,
+  contributorRoleParts,
+  type Contributor,
+} from "@/data/contributors";
 
-// People accent color — the single identity accent for this cream section.
-// Mirrors the Story page: People is a CREAM page (bg-background), with its
-// accent used only as decoration (FractalPattern, the
-// SectorHeader letter, and the CTA button fill via `--accent`). ALL text on the
-// page stays charcoal (text-foreground) so it reads against the cream surface.
-// FRAC-206: SVG stroke/fill needs a literal hex (var() doesn't resolve in SVG
-// presentation attributes); sourced from the canonical SECTIONS.people.accent.
-const PEOPLE_COLOR = SECTIONS.people.accent;
+// People is flooded with its gold accent, like a house page: gold surface,
+// charcoal text, deep bronze for the SectorHeader, pattern, and pennants.
+// FRAC-206: SVG stroke/fill needs a literal hex because var() does not resolve
+// in presentation attributes.
+const PEOPLE_DEEP = SECTIONS.people.deep;
+
+const CUTIES_URL = "https://cuties.app/community/fractal";
+
+/**
+ * One contributor as a compact index entry: name with logo links on the first
+ * line, role beneath. Sized so a screenful shows many people at once.
+ */
+function ContributorEntry({ person }: { person: Contributor }) {
+  const links = contributorLinks(person);
+  return (
+    <li className="min-w-0 border-b border-foreground/20 py-2" data-contributor>
+      {/* `ml-auto` on the icons keeps them from wrapping and widens the page
+          at 200% text on a phone. Let the name and the logo row wrap inside
+          the column instead. */}
+      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+        <h3 className="min-w-0 text-lg leading-7 tracking-[0.02em] text-foreground [overflow-wrap:anywhere]">
+          {person.name}
+        </h3>
+        {links.length > 0 && (
+          <ul className="flex max-w-full flex-wrap items-center">
+            {links.map((link) => (
+              <li key={link.href} className="flex">
+                <OutboundLink
+                  href={link.href}
+                  variant="inline"
+                  title={link.label}
+                  accessibleName={`${person.name}, ${link.label}`}
+                  className="inline-flex size-8 items-center justify-center no-underline opacity-80 hover:opacity-100 focus-visible:opacity-100 motion-safe:transition-opacity"
+                >
+                  <SocialIcon kind={link.kind} />
+                </OutboundLink>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <p className="font-sans text-sm italic leading-snug text-foreground/80 [overflow-wrap:anywhere]">
+        {contributorRoleParts(person.role).map((part, index) =>
+          part.href ? (
+            <OutboundLink key={index} href={part.href} variant="inline">
+              {part.text}
+            </OutboundLink>
+          ) : (
+            part.text
+          ),
+        )}
+      </p>
+    </li>
+  );
+}
 
 export function PeoplePage() {
+  const bannerRef = useRef<HTMLDivElement>(null);
+  useBannerAboveFooter(bannerRef);
+
   return (
     <main
-      className="relative min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background"
-      style={{ "--accent": "var(--color-section-people)" } as CSSProperties}
+      className="relative min-h-screen bg-section-people text-foreground selection:bg-foreground selection:text-background"
+      style={
+        {
+          "--accent": "var(--color-section-people-deep)",
+          "--component-focus": "var(--color-foreground)",
+        } as CSSProperties
+      }
     >
-      <FractalPattern color={PEOPLE_COLOR} />
+      <FractalPattern color={PEOPLE_DEEP} />
       <div className="relative z-10">
-      <Navbar />
-      <div className="min-h-screen flex flex-col items-center justify-start pt-16 md:pt-24 pb-32 md:pb-48 w-full">
-        <section className="w-full">
-          <div className="page-gutter">
-            <SectorHeader letter="P" name="People" color="var(--color-section-people)" />
-            <FadeIn delay={0.2}>
+        <Navbar />
+        {/* Flanking pennants, pinned while the list scrolls — decorative only.
+            Shown from `lg` up, where the centered column (capped per breakpoint
+            below) leaves clear room on both sides. */}
+        <div
+          ref={bannerRef}
+          aria-hidden="true"
+          data-pinned-pennants
+          className="pointer-events-none fixed inset-x-4 sm:inset-x-8 md:inset-x-12 lg:inset-x-16 top-28 lg:top-36 z-0 hidden lg:flex justify-between"
+          style={{ height: "min(72vh, 660px)" }}
+        >
+          <div className="pointer-events-auto h-full w-[24%] md:w-[16%] max-w-[210px]">
+            <PeopleBannerSVG />
+          </div>
+          <div className="pointer-events-auto h-full w-[24%] md:w-[16%] max-w-[210px]">
+            <PeopleBannerSVG />
+          </div>
+        </div>
+        <div className="relative z-10 flex w-full flex-col items-center justify-start pt-16 pb-16 md:pt-24 md:pb-24">
+          {/* Column width steps with the breakpoint so it never runs under the
+              fixed pennants: 2 columns from `sm`, 3 from `2xl`. */}
+          <section className="page-gutter w-full">
+            <div className="mx-auto w-full max-w-2xl lg:max-w-[34rem] xl:max-w-2xl 2xl:max-w-4xl">
+            <SectorHeader
+              letter="P"
+              name="People"
+              color="var(--color-section-people-deep)"
+            />
+            <FadeIn delay={0.1}>
               <div className="text-center">
-                <p className="text-display text-foreground mb-6 text-center">
-                  A Fractal Is a Friendship Infrastructure
-                </p>
-                <Button asChild className="max-w-xs w-full mb-8 text-center whitespace-normal">
-                  <a
-                    href={DISCORD_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Join Discord
-                  </a>
-                </Button>
-                <p className="text-body font-light text-foreground">
-                  Look forward to the Fractal Network Portal available to Fractal Members soon...
+                {/* The SectorHeader's "P / People" already names the page
+                    visually; the h1 stays for the document outline only. */}
+                <h1 className="sr-only">People</h1>
+                <h2 className="text-title text-foreground mb-3">Contributors</h2>
+                <p className="text-body-lead text-foreground">
+                  Here are some of Fractal&apos;s contributors...
                 </p>
               </div>
             </FadeIn>
+            <ul
+              className="mt-8 grid grid-cols-1 gap-x-8 border-t border-foreground/20 sm:grid-cols-2 md:mt-10 2xl:grid-cols-3"
+              data-contributor-list
+            >
+              {CONTRIBUTORS.map((person) => (
+                <ContributorEntry key={person.name} person={person} />
+              ))}
+            </ul>
+            <CalloutCard className="mt-10 md:mt-12">
+              <p data-contributor-note>
+                If you are a Fractal contributor and want to be added to the
+                list, message Priya. There are literally hundreds of you, so I
+                just started by having my AI agent gather the most legible
+                contributors — instructors, and hosts with &gt;10 events.
+              </p>
+            </CalloutCard>
+            </div>
+          </section>
+
+          <section className="page-gutter mt-14 w-full text-center md:mt-20">
+            <div className="mx-auto w-full max-w-2xl lg:max-w-[34rem] xl:max-w-2xl">
+            <h2 className="text-title text-foreground mb-4">Cuties</h2>
+            <p className="text-body text-foreground">
+              Fractal has an opt-in directory at{" "}
+              <OutboundLink
+                href={CUTIES_URL}
+                variant="inline"
+                accessibleName="Cuties"
+              >
+                Cuties
+              </OutboundLink>
+              . If you would like to make friends, date, or find collaborators,
+              this is a good place to do that.
+            </p>
+            </div>
+          </section>
+        </div>
+        {/* Mobile-only flanking pennants — bold moment before the footer.
+            Desktop uses the fixed `hidden lg:flex` layer above; this block is
+            `flex lg:hidden` and sits in normal flow. Each pennant gets an
+            explicit aspect-ratio (SVG viewBox ~123:368) so `h-full w-full` on
+            the inner <img> resolves without a fixed-height ancestor. */}
+        <div
+          aria-hidden="true"
+          className="flex lg:hidden items-end justify-center gap-3 px-3 pt-8 pb-12"
+        >
+          <div className="w-[45%] max-w-[210px] aspect-[123/368]">
+            <PeopleBannerSVG />
           </div>
-        </section>
-      </div>
-      <Footer />
+          <div className="w-[45%] max-w-[210px] aspect-[123/368]">
+            <PeopleBannerSVG />
+          </div>
+        </div>
+        <Footer />
       </div>
     </main>
   );

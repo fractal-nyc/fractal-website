@@ -36,7 +36,7 @@ const PAGES: PageEntry[] = [
   { name: "Education", href: "/education", keywords: ["education", "school", "fractal u", "fractalu", "fractal university", "university", "accelerator", "fractal accelerator", "ai", "programs", "courses", "classes"] },
   { name: "Political Club", href: "/political-club", keywords: ["maximum new york", "maximum nyc", "civic", "government", "forum", "manhattan institute"] },
   { name: "Publications", href: "/publications", keywords: ["lab", "research", "writing", "publishing", "fractal labs"] },
-  { name: "People", href: "/people", keywords: ["team", "members", "network", "who"] },
+  { name: "People", href: "/people", keywords: ["people", "contributors", "team", "members", "network", "who", "cuties"] },
   { name: "The Protocol", href: "/the-protocol", keywords: ["golden age", "golden age protocol", "strategy"] },
 ];
 

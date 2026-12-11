@@ -1,0 +1,281 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { Router as WouterRouter } from "wouter";
+import { memoryLocation } from "wouter/memory-location";
+import { PeoplePage } from "@/pages/PeoplePage";
+import {
+  CONTRIBUTORS,
+  contributorLinks,
+  contributorRoleParts,
+  contributorRoleText,
+} from "@/data/contributors";
+
+function renderPeoplePage() {
+  const { hook } = memoryLocation({ path: "/people", static: true });
+  return render(
+    <WouterRouter hook={hook}>
+      <PeoplePage />
+    </WouterRouter>,
+  );
+}
+
+describe("contributors data", () => {
+  it("lists 90 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(90);
+    const names = CONTRIBUTORS.map((person) => person.name);
+    expect(names).toEqual(
+      [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
+    );
+    expect(names[0]).toBe("Aaron Williams");
+    expect(names.at(-1)).toBe("Zachary Stephens");
+    expect(names.indexOf("Cece")).toBeLessThan(names.indexOf("Chandiran"));
+    expect(names.indexOf("Chandiran")).toBeLessThan(names.indexOf("Chris Kroenke"));
+    expect(names.indexOf("Ulysses Chuang")).toBeLessThan(names.indexOf("Vangeline"));
+    expect(names.indexOf("Vangeline")).toBeLessThan(names.indexOf("Zachary Stamp"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Aaron Williams")).toMatchObject({
+      role: "Host, Fractal Brunch",
+      twitter: "https://x.com/aaaronwill",
+    });
+    expect(CONTRIBUTORS.find((person) => person.name === "Ulysse Pence")).toMatchObject({
+      role: "Host, Fractal Brunch",
+      twitter: "https://x.com/ulyssepence",
+      website: "https://ulyssepence.com",
+    });
+    expect(names).not.toContain("Devlin Stark");
+    expect(names).not.toContain("John Williams");
+    expect(CONTRIBUTORS.find((person) => person.name === "Bridget")?.role).toBe(
+      "FractalU instructor, Poetry Through Persona",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Julianna Roberts")?.role).toBe(
+      "Designer, FractalNYC.com",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Mason Melead")?.role).toBe(
+      "FractalU steward, 2026",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Robert Hart")?.role).toBe(
+      "FractalU instructor, Singing from Shy to Fly",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Taco Belle")?.role).toBe(
+      "FractalU instructor, Communication, Conflict, and Reality",
+    );
+  });
+
+  it("keeps only the public role and links", () => {
+    for (const person of CONTRIBUTORS) {
+      expect(person).not.toHaveProperty("all_roles");
+      expect(person).not.toHaveProperty("classes");
+      expect(person).not.toHaveProperty("notes");
+      expect(person).not.toHaveProperty("semesters");
+      expect(person.name.trim()).not.toBe("");
+      expect(person.role.trim()).not.toBe("");
+    }
+
+    const mason = CONTRIBUTORS.find((person) => person.name === "Mason Melead")!;
+    expect(contributorLinks(mason)).toEqual([
+      { label: "X", href: "https://x.com/wigglybone", kind: "x" },
+      { label: "Website", href: "https://masonmelead.com/", kind: "website" },
+    ]);
+
+    // Music and video hosts in `other` get their own logo.
+    const david = CONTRIBUTORS.find((person) => person.name === "David Shimel")!;
+    expect(contributorLinks(david).map((link) => [link.label, link.kind])).toEqual([
+      ["X", "x"],
+      ["Website", "website"],
+      ["Instagram", "instagram"],
+      ["YouTube", "youtube"],
+      ["SoundCloud", "soundcloud"],
+      ["Spotify", "spotify"],
+    ]);
+    const christine = CONTRIBUTORS.find((person) => person.name === "Christine Shiba")!;
+    expect(contributorLinks(christine).map((link) => [link.label, link.kind])).toEqual([
+      ["X", "x"],
+      ["Substack", "substack"],
+      ["Website", "website"],
+      ["YouTube", "youtube"],
+    ]);
+
+    expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Ulysse Pence")!)).toEqual([
+      { label: "X", href: "https://x.com/ulyssepence", kind: "x" },
+      { label: "Website", href: "https://ulyssepence.com", kind: "website" },
+    ]);
+  });
+
+  it("shows no LinkedIn or GitHub links", () => {
+    for (const person of CONTRIBUTORS) {
+      for (const link of contributorLinks(person)) {
+        expect(new URL(link.href).hostname).not.toMatch(/(^|\.)(linkedin|github)\.com$/);
+      }
+    }
+  });
+
+  it("gives every link label within one person a unique name", () => {
+    for (const person of CONTRIBUTORS) {
+      const labels = contributorLinks(person).map((link) => link.label);
+      expect(new Set(labels).size).toBe(labels.length);
+    }
+  });
+});
+
+// Role queries walk the whole accessibility tree; with ~90 entries that is slow
+// enough to time out when the full suite runs in parallel, so link lookups go
+// straight to the accessible name the page sets.
+function linkNamed(prefix: string): HTMLAnchorElement {
+  const link = document.querySelector<HTMLAnchorElement>(`a[aria-label^="${prefix}"]`);
+  if (!link) throw new Error(`No link whose accessible name starts with "${prefix}"`);
+  return link;
+}
+
+describe("linked roles", () => {
+  it("splits a role into plain and linked parts", () => {
+    expect(contributorRoleParts("Host, Fractal Brunch")).toEqual([{ text: "Host, Fractal Brunch" }]);
+    expect(contributorRoleParts("Founder, [Cuties](https://cuties.app/community/fractal)")).toEqual([
+      { text: "Founder, " },
+      { text: "Cuties", href: "https://cuties.app/community/fractal" },
+    ]);
+    expect(contributorRoleText("Co-founder, [A](https://a.example) and [B](https://b.example)!")).toBe(
+      "Co-founder, A and B!",
+    );
+  });
+
+  it("lists Christine Shiba and Ulysses Chuang with linked roles", () => {
+    const names = CONTRIBUTORS.map((person) => person.name);
+    expect(names.indexOf("Christian Mortensen")).toBeLessThan(names.indexOf("Christine Shiba"));
+    expect(names.indexOf("Christine Shiba")).toBeLessThan(names.indexOf("Clara Wiest"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Christine Shiba")).toEqual({
+      name: "Christine Shiba",
+      role: "Founder, [Cuties](https://cuties.app/community/fractal)",
+      twitter: "https://x.com/christineist",
+      substack: "https://christineist.substack.com/p/my-talking-points",
+      website:
+        "https://docs.google.com/document/d/1zl33fxKigWN4Hd1AWOxopuvzQZfPpMUwGTLbB07dXzU/edit?usp=sharing",
+      other: ["https://www.youtube.com/@christineist/"],
+    });
+    expect(
+      contributorRoleParts(CONTRIBUTORS.find((person) => person.name === "Ulysses Chuang")!.role),
+    ).toEqual([
+      { text: "Co-founder, " },
+      {
+        text: "Merlin’s Place",
+        href: "https://supernuclear.substack.com/p/case-study-merlins-place",
+      },
+    ]);
+  });
+
+  it("renders the linked words as links inside the role", () => {
+    renderPeoplePage();
+    const entry = (name: string) =>
+      Array.from(document.querySelectorAll("[data-contributor]")).find(
+        (item) => item.querySelector("h3")?.textContent === name,
+      )!;
+    const cuties = entry("Christine Shiba").querySelector("p a")!;
+    expect(cuties).toHaveTextContent("Cuties");
+    expect(cuties).toHaveAttribute("href", "https://cuties.app/community/fractal");
+    expect(entry("Christine Shiba").querySelector("p")).toHaveTextContent("Founder, Cuties");
+    const merlins = entry("Ulysses Chuang").querySelector("p a")!;
+    expect(merlins).toHaveTextContent("Merlin’s Place");
+    expect(merlins).toHaveAttribute(
+      "href",
+      "https://supernuclear.substack.com/p/case-study-merlins-place",
+    );
+  });
+});
+
+describe("contributor note", () => {
+  it("closes the list with an untitled, unlinked note on how to be added", () => {
+    renderPeoplePage();
+    const note = document.querySelector("[data-contributor-note]")!;
+    expect(note.textContent?.replace(/\s+/g, " ").trim()).toBe(
+      "If you are a Fractal contributor and want to be added to the list, message Priya. There are literally hundreds of you, so I just started by having my AI agent gather the most legible contributors — instructors, and hosts with >10 events.",
+    );
+    expect(note.querySelector("a")).toBeNull();
+    expect(note.parentElement?.parentElement?.querySelector(".text-label")).toBeNull();
+    const list = document.querySelector("[data-contributor-list]")!;
+    expect(list.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe("Contributors page", () => {
+  it("shows the headline, intro, every contributor, and the Cuties close", () => {
+    renderPeoplePage();
+
+    // No display headline: the SectorHeader names the page, so the h1 is
+    // kept for the outline but visually hidden.
+    expect(screen.getByRole("heading", { level: 1, name: "People" })).toHaveClass("sr-only");
+    expect(document.querySelector(".text-display")).toBeNull();
+    expect(screen.queryByRole("heading", { level: 1, name: "Contributors" })).toBeNull();
+    const contributors = screen.getByRole("heading", { level: 2, name: "Contributors" });
+    expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    // Plain DOM lookups: 91 role queries are slow enough in jsdom to time out
+    // when the whole suite runs in parallel.
+    const entries = Array.from(document.querySelectorAll("[data-contributor]"));
+    expect(entries).toHaveLength(CONTRIBUTORS.length);
+    entries.forEach((entry, index) => {
+      const person = CONTRIBUTORS[index];
+      expect(entry.querySelector("h3")?.textContent).toBe(person.name);
+      expect(entry.querySelector("p")?.textContent).toBe(contributorRoleText(person.role));
+    });
+
+    expect(screen.queryByText(/Founding Debate Reading Group/)).toBeNull();
+    expect(screen.queryByText(/Partiful events/)).toBeNull();
+    expect(screen.queryByText("A Fractal Is a Friendship Infrastructure")).toBeNull();
+    expect(
+      Array.from(document.querySelectorAll("a")).some(
+        (link) => (link.getAttribute("aria-label") ?? link.textContent ?? "").trim() === "Join Discord",
+      ),
+    ).toBe(false);
+
+    // Links render as logos; the name lives on the link, not in visible text.
+    const aaron = linkNamed("Aaron Williams, X");
+    expect(aaron).toHaveAttribute("href", "https://x.com/aaaronwill");
+    expect(aaron).toHaveAttribute("title", "X");
+    expect(aaron.textContent).toBe("");
+    expect(aaron.querySelector('svg[data-social-icon="x"]')).toBeTruthy();
+    expect(document.querySelector('a[aria-label^="Aaron Williams, LinkedIn"]')).toBeNull();
+    expect(
+      linkNamed("David Shimel, YouTube").querySelector('svg[data-social-icon="youtube"]'),
+    ).toBeTruthy();
+    expect(
+      linkNamed("David Shimel, SoundCloud").querySelector('svg[data-social-icon="soundcloud"]'),
+    ).toBeTruthy();
+    expect(
+      linkNamed("David Shimel, Spotify").querySelector('svg[data-social-icon="spotify"]'),
+    ).toBeTruthy();
+    expect(
+      linkNamed("Andrew Rose, Substack")
+        .querySelector('svg[data-social-icon="substack"]'),
+    ).toBeTruthy();
+    expect(
+      linkNamed("Ulysse Pence, Website")
+        .querySelector('svg[data-social-icon="website"]'),
+    ).toBeTruthy();
+    expect(linkNamed("Ulysse Pence, Website")).toHaveAttribute(
+      "href",
+      "https://ulyssepence.com",
+    );
+
+    const cuties = screen.getByRole("heading", { level: 2, name: "Cuties" });
+    const section = cuties.closest("section")!;
+    expect(section.textContent).toContain(
+      "Fractal has an opt-in directory at Cuties. If you would like to make friends, date, or find collaborators, this is a good place to do that.",
+    );
+    expect(linkNamed("Cuties")).toHaveAttribute("href", "https://cuties.app/community/fractal");
+
+    // Compact index: one column on phones, more columns as the viewport widens,
+    // always in A–Z source order.
+    const list = document.querySelector<HTMLElement>("[data-contributor-list]")!;
+    expect(list.tagName).toBe("UL");
+    expect(list).toHaveClass("grid", "grid-cols-1", "sm:grid-cols-2");
+    const names = Array.from(list.querySelectorAll(":scope > li h3")).map((node) => node.textContent);
+    expect(names).toEqual(CONTRIBUTORS.map((person) => person.name));
+
+    // Gold flood with a pinned pennant pair on desktop and an in-flow pair on phones.
+    const main = screen.getByRole("main");
+    expect(main).toHaveClass("bg-section-people", "text-foreground");
+    expect(main.querySelectorAll('[data-banner-house="people"]')).toHaveLength(4);
+    const pinned = main.querySelector("[data-pinned-pennants]")!;
+    expect(pinned).toHaveClass("fixed");
+    expect(pinned).toHaveClass("hidden", "lg:flex");
+    expect(pinned.querySelectorAll('[data-banner-house="people"]')).toHaveLength(2);
+  });
+});
