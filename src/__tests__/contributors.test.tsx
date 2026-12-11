@@ -161,6 +161,21 @@ describe("linked roles", () => {
   });
 });
 
+describe("contributor note", () => {
+  it("closes the list with a note on how the list was seeded and how to be added", () => {
+    renderPeoplePage();
+    const note = document.querySelector("[data-contributor-note]")!;
+    expect(note).toHaveTextContent(
+      "If you are a Fractal contributor and want to be added to the list, message Priya.",
+    );
+    expect(note).toHaveTextContent("FractalU teachers, as well as hosts with more than 10 events");
+    expect(note).toHaveTextContent("If your name isn't here, consider it an oversight!");
+    expect(note.querySelector("a")).toHaveAttribute("href", "https://x.com/Prigoose");
+    const list = document.querySelector("[data-contributor-list]")!;
+    expect(list.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
 describe("Contributors page", () => {
   it("shows the headline, intro, every contributor, and the Cuties close", () => {
     renderPeoplePage();

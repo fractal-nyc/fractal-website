@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SectorHeader } from "@/components/layout/SectorHeader";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { FractalPattern } from "@/components/ui/FractalPattern";
+import { CalloutCard } from "@/components/content/CalloutCard";
 import { OutboundLink } from "@/components/content/OutboundLink";
 import { SocialIcon } from "@/components/content/SocialIcon";
 import { PeopleBannerSVG } from "@/components/house/PeopleBannerSVG";
@@ -24,6 +25,7 @@ import {
 const PEOPLE_DEEP = SECTIONS.people.deep;
 
 const CUTIES_URL = "https://cuties.app";
+const PRIYA_URL = "https://x.com/Prigoose";
 
 /**
  * One contributor as a compact index entry: name with logo links on the first
@@ -136,6 +138,20 @@ export function PeoplePage() {
                 <ContributorEntry key={person.name} person={person} />
               ))}
             </ul>
+            <CalloutCard label="A note from Priya" className="mt-10 md:mt-12">
+              <p data-contributor-note>
+                If you are a Fractal contributor and want to be added to the
+                list,{" "}
+                <OutboundLink href={PRIYA_URL} variant="inline">
+                  message Priya
+                </OutboundLink>
+                . To make it easy on myself, I seeded the list by asking my
+                agent to pull all FractalU teachers, as well as hosts with more
+                than 10 events. There are so many wonderful people who make
+                Fractal better. If your name isn&apos;t here, consider it an
+                oversight!
+              </p>
+            </CalloutCard>
             </div>
           </section>
 
