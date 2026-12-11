@@ -15,8 +15,8 @@ function renderPeoplePage() {
 }
 
 describe("contributors data", () => {
-  it("lists 91 contributors, including the Fractal Brunch hosts", () => {
-    expect(CONTRIBUTORS).toHaveLength(91);
+  it("lists 89 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(89);
     const names = CONTRIBUTORS.map((person) => person.name);
     expect(names).toEqual(
       [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
@@ -36,6 +36,23 @@ describe("contributors data", () => {
       twitter: "https://x.com/ulyssepence",
       website: "https://ulyssepence.com",
     });
+    expect(names).not.toContain("Devlin Stark");
+    expect(names).not.toContain("John Williams");
+    expect(CONTRIBUTORS.find((person) => person.name === "Bridget")?.role).toBe(
+      "FractalU instructor, Poetry Through Persona",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Julianna Roberts")?.role).toBe(
+      "Designer, FractalNYC.com",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Mason Melead")?.role).toBe(
+      "FractalU steward, 2026",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Robert Hart")?.role).toBe(
+      "FractalU instructor, Singing from Shy to Fly",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Sai (Taco)")?.role).toBe(
+      "FractalU instructor, Communication, Conflict, and Reality",
+    );
   });
 
   it("keeps only the public role and links", () => {

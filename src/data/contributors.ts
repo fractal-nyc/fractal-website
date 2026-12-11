@@ -177,7 +177,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Bridget",
-    role: "FractalU instructor, History of Patronage",
+    role: "FractalU instructor, Poetry Through Persona",
     twitter: "https://x.com/Vrazumikhin",
   },
   {
@@ -245,10 +245,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "http://davidshimel.com",
     instagram: "https://instagram.com/davidshimel",
     other: ["https://www.youtube.com/davidshimel", "https://soundcloud.com/fvn-stvff", "https://open.spotify.com/artist/6RD5KbCKJe6q1eZnsozWWl", "https://linktr.ee/bastionmusic"],
-  },
-  {
-    name: "Devlin Stark",
-    role: "FractalU instructor, Rooftop Yoga",
   },
   {
     name: "Dorothy Ren",
@@ -325,12 +321,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Intro to Filmmaking",
   },
   {
-    name: "John Williams",
-    role: "FractalU instructor, Bouldering",
-  },
-  {
     name: "Julianna Roberts",
-    role: "Built fractalnyc.com",
+    role: "Designer, FractalNYC.com",
     website: "https://juliannaroberts.com",
     other: ["https://linkedin.com/in/julianna-roberts-1118m", "https://github.com/jannar18"],
   },
@@ -399,7 +391,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Mason Melead",
-    role: "2026 FractalU steward",
+    role: "FractalU steward, 2026",
     twitter: "https://x.com/wigglybone",
     website: "https://masonmelead.com/",
     other: ["https://github.com/mjm517"],
@@ -454,7 +446,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Robert Hart",
-    role: "FractalU instructor, Singing from Shy to Fly; TeachLab",
+    role: "FractalU instructor, Singing from Shy to Fly",
     twitter: "https://x.com/puheenix",
     website: "https://linktr.ee/phoenixhart",
   },
@@ -472,7 +464,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Sai (Taco)",
-    role: "FractalU instructor, TeachLab; Communication, Conflict, and Reality",
+    role: "FractalU instructor, Communication, Conflict, and Reality",
     twitter: "https://x.com/animalologist",
   },
   {
