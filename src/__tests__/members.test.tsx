@@ -36,10 +36,10 @@ function setViewport(width: number) {
 }
 
 describe("member destination config", () => {
-  it("reuses the public Luma calendar and the main Fractal Discord invite", () => {
+  it("reuses the public Luma calendar and the Campus Discord invite", () => {
     expect(MEMBER_LINKS.events).toBe(LUMA_EVENTS_URL);
     expect(MEMBER_LINKS.events).toBe("https://lu.ma/nyc-tech");
-    expect(MEMBER_LINKS.discord).toBe(DISCORD_URL);
+    expect(MEMBER_LINKS.discord).toBe("https://discord.gg/ksYhaEZcJ8");
     expect(DISCORD_URL).toBe("https://discord.gg/xxPHyVq5yW");
   });
 
@@ -170,7 +170,7 @@ describe("MembersPage", () => {
     expect(screen.queryByText(/cancel or change your membership/i)).toBeNull();
   });
 
-  it("links Luma, the main Fractal Discord, and Cuties as text, not cards", () => {
+  it("links Luma, the Campus Discord, and Cuties as text, not cards", () => {
     renderAt(MembersPage, "/members");
     const lumaLinks = screen.getAllByRole("link", { name: /luma/i });
     expect(lumaLinks.length).toBeGreaterThanOrEqual(1);
@@ -179,7 +179,7 @@ describe("MembersPage", () => {
     }
     expect(screen.getByRole("link", { name: "Discord" })).toHaveAttribute(
       "href",
-      DISCORD_URL,
+      MEMBER_LINKS.discord,
     );
     expect(screen.getByRole("link", { name: "Cuties" })).toHaveAttribute(
       "href",
