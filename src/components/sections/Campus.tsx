@@ -420,7 +420,7 @@ export function Campus() {
             </div>
             <div>
               <PrimaryButton href={MEMBER_LINKS.discord}>Fractal Campus Discord</PrimaryButton>
-              <p className="mt-3 text-body text-background">For co-working, and happenings at our Williamsburg space.</p>
+              <p className="mt-3 text-body text-background">For co-working, jobs, career advice, and Campus updates.</p>
             </div>
           </div>
         </FadeIn>
