@@ -249,6 +249,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Dorothy Ren",
     role: "Host, Lovelace Labs",
+    twitter: "https://x.com/dorothyxren",
+    website: "https://www.dorothyren.com/",
     other: ["https://www.linkedin.com/in/dorothyxren"],
   },
   {
@@ -306,6 +308,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Jesse Evers",
     role: "FractalU instructor, Motorcycle Repair",
+    twitter: "https://x.com/_jlevers",
+    website: "https://www.jesseevers.com/",
   },
   {
     name: "Jessica Wang",
@@ -319,10 +323,13 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Jina Zhao",
     role: "FractalU instructor, Intro to Filmmaking",
+    twitter: "https://x.com/beana_tweets",
+    website: "https://jinazhao.com/",
   },
   {
     name: "Julianna Roberts",
     role: "Designer, FractalNYC.com",
+    twitter: "https://x.com/jannaaar",
     website: "https://juliannaroberts.com",
     other: ["https://linkedin.com/in/julianna-roberts-1118m", "https://github.com/jannar18"],
   },
@@ -335,6 +342,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "JY Lee",
     role: "FractalU instructor, Creative Vibecoding",
+    twitter: "https://x.com/JyleeRahman",
+    website: "https://www.jeongyoon.com/",
   },
   {
     name: "Kai Geffen",
@@ -372,10 +381,13 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Liam Duffy",
     role: "Co-founder, Fractal Accelerator",
+    twitter: "https://x.com/liamdanielduffy",
   },
   {
     name: "Liam Rosen",
     role: "Head of Operations, Fractal Campus, 2024",
+    twitter: "https://x.com/Liface",
+    website: "https://liamrosen.com/",
   },
   {
     name: "Madhu Sriram",
@@ -416,8 +428,10 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Mike Saint-Antoine",
     role: "FractalU instructor, Computational Biology",
+    twitter: "https://x.com/mike20731",
     substack: "https://www.mikesblog.net/",
     website: "http://mikesaint-antoine.com/",
+    other: ["https://www.youtube.com/c/mikesaint-antoine"],
   },
   {
     name: "Ms. G",
@@ -427,6 +441,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Olivia Tai",
     role: "FractalU instructor, Play Studies",
+    twitter: "https://x.com/olivewithatie",
+    website: "https://oliviatai.com/",
   },
   {
     name: "Paris Mitton",
@@ -453,10 +469,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Roger’s Bacon",
     role: "FractalU instructor, Science Lab 101",
+    twitter: "https://x.com/RogersBacon1",
+    substack: "https://www.secretorum.life/",
   },
   {
     name: "Ron Turetzky",
     role: "FractalU instructor, Design an Agrarian Industrial Commune",
+    twitter: "https://x.com/RonTuretzky",
+    website: "https://www.communet.xyz/",
   },
   {
     name: "Ryan Zhuo",
@@ -492,10 +512,13 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Shanthi Soans",
     role: "FractalU instructor, Design an Agrarian Industrial Commune",
+    twitter: "https://x.com/evodevotee",
   },
   {
     name: "Shubham Chandel",
     role: "FractalU instructor, Frontier Language Models",
+    twitter: "https://x.com/sksq96",
+    website: "https://shubham.lol/",
   },
   {
     name: "Stephen Thomas",
