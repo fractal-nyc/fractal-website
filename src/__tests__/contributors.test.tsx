@@ -96,11 +96,23 @@ describe("contributors data", () => {
   });
 });
 
+// Role queries walk the whole accessibility tree; with ~90 entries that is slow
+// enough to time out when the full suite runs in parallel, so link lookups go
+// straight to the accessible name the page sets.
+function linkNamed(prefix: string): HTMLAnchorElement {
+  const link = document.querySelector<HTMLAnchorElement>(`a[aria-label^="${prefix}"]`);
+  if (!link) throw new Error(`No link whose accessible name starts with "${prefix}"`);
+  return link;
+}
+
 describe("Contributors page", () => {
   it("shows the headline, intro, every contributor, and the Cuties close", () => {
     renderPeoplePage();
 
-    expect(screen.getByRole("heading", { level: 1, name: "People" })).toBeTruthy();
+    // No display headline: the SectorHeader names the page, so the h1 is
+    // kept for the outline but visually hidden.
+    expect(screen.getByRole("heading", { level: 1, name: "People" })).toHaveClass("sr-only");
+    expect(document.querySelector(".text-display")).toBeNull();
     expect(screen.queryByRole("heading", { level: 1, name: "Contributors" })).toBeNull();
     const contributors = screen.getByRole("heading", { level: 2, name: "Contributors" });
     expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's many contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -118,31 +130,33 @@ describe("Contributors page", () => {
     expect(screen.queryByText(/Founding Debate Reading Group/)).toBeNull();
     expect(screen.queryByText(/Partiful events/)).toBeNull();
     expect(screen.queryByText("A Fractal Is a Friendship Infrastructure")).toBeNull();
-    expect(screen.queryByRole("link", { name: "Join Discord" })).toBeNull();
+    expect(
+      Array.from(document.querySelectorAll("a")).some(
+        (link) => (link.getAttribute("aria-label") ?? link.textContent ?? "").trim() === "Join Discord",
+      ),
+    ).toBe(false);
 
     // Links render as logos; the name lives on the link, not in visible text.
-    const aaron = screen.getByRole("link", { name: /Aaron Williams, X/ });
+    const aaron = linkNamed("Aaron Williams, X");
     expect(aaron).toHaveAttribute("href", "https://x.com/aaaronwill");
     expect(aaron).toHaveAttribute("title", "X");
     expect(aaron.textContent).toBe("");
     expect(aaron.querySelector('svg[data-social-icon="x"]')).toBeTruthy();
-    const aaronLinkedIn = screen.getByRole("link", { name: /Aaron Williams, LinkedIn/ });
+    const aaronLinkedIn = linkNamed("Aaron Williams, LinkedIn");
     expect(aaronLinkedIn).toHaveAttribute(
       "href",
       "https://linkedin.com/in/aaron-williams-91429a1a6",
     );
     expect(aaronLinkedIn.querySelector('svg[data-social-icon="linkedin"]')).toBeTruthy();
     expect(
-      screen
-        .getByRole("link", { name: /Andrew Rose, Substack/ })
+      linkNamed("Andrew Rose, Substack")
         .querySelector('svg[data-social-icon="substack"]'),
     ).toBeTruthy();
     expect(
-      screen
-        .getByRole("link", { name: /Ulysse Pence, Website/ })
+      linkNamed("Ulysse Pence, Website")
         .querySelector('svg[data-social-icon="website"]'),
     ).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Ulysse Pence, Website/ })).toHaveAttribute(
+    expect(linkNamed("Ulysse Pence, Website")).toHaveAttribute(
       "href",
       "https://ulyssepence.com",
     );
@@ -152,11 +166,12 @@ describe("Contributors page", () => {
     expect(section.textContent).toContain(
       "Fractal has an opt-in directory at Cuties. If you would like to make friends, date, or find collaborators, this is a good place to do that.",
     );
-    expect(screen.getByRole("link", { name: /Cuties/ })).toHaveAttribute("href", "https://cuties.app");
+    expect(linkNamed("Cuties")).toHaveAttribute("href", "https://cuties.app");
 
     // Compact index: one column on phones, more columns as the viewport widens,
     // always in A–Z source order.
-    const list = screen.getByRole("heading", { level: 3, name: "Aaron Williams" }).closest("ul")!;
+    const list = document.querySelector<HTMLElement>("[data-contributor-list]")!;
+    expect(list.tagName).toBe("UL");
     expect(list).toHaveClass("grid", "grid-cols-1", "sm:grid-cols-2");
     const names = Array.from(list.querySelectorAll(":scope > li h3")).map((node) => node.textContent);
     expect(names).toEqual(CONTRIBUTORS.map((person) => person.name));

@@ -110,9 +110,9 @@ export function PeoplePage() {
             />
             <FadeIn delay={0.1}>
               <div className="text-center">
-                <h1 className="text-display text-foreground mb-6 md:mb-10">
-                  People
-                </h1>
+                {/* The SectorHeader's "P / People" already names the page
+                    visually; the h1 stays for the document outline only. */}
+                <h1 className="sr-only">People</h1>
                 <h2 className="text-title text-foreground mb-3">Contributors</h2>
                 <p className="text-body-lead text-foreground">
                   Here are some of Fractal&apos;s many contributors...
