@@ -293,7 +293,7 @@ const COMPONENT_REGISTRY_BASE: ComponentRegistryEntry[] = [
     internalReason: "The production-prepared light wrapper remains an internal reference; the grouped gallery preview deliberately renders the existing deep Political Club asset.",
   },
   reference("people-banner", "People Section Pennant", "PeopleBannerSVG", "Brand & complex composites", "src/components/house/PeopleBannerSVG.tsx", "Renders the People section identity through Painted Relic Banner on the gold People page."),
-  reference("social-icon", "Social Link Icon", "SocialIcon", "Media & decoration", "src/components/content/SocialIcon.tsx", "Small X, Substack, LinkedIn, Instagram, GitHub, or generic website logo for a profile link whose accessible name lives on the link."),
+  reference("social-icon", "Social Link Icon", "SocialIcon", "Media & decoration", "src/components/content/SocialIcon.tsx", "Small X, Substack, Instagram, YouTube, SoundCloud, Spotify, or generic website logo for a profile link whose accessible name lives on the link."),
   reference("painted-relic-banner", "House Pennant Renderer", "PaintedRelicBanner", "Brand & complex composites", "src/components/house/PaintedRelicBanner.tsx", "Shared renderer for all six painted house pennants."),
   reference("campus-section", "Campus Section", "Campus", "Brand & complex composites", "src/components/sections/Campus.tsx", "Composes the full Campus story, actions, audience highlights, quote, amenities, and carousel."),
   defineSpecimen({

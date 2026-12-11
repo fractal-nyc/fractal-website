@@ -138,9 +138,11 @@ export function PeoplePage() {
               ))}
             </ul>
             <CalloutCard className="mt-10 md:mt-12">
-              <p className="text-center" data-contributor-note>
+              <p data-contributor-note>
                 If you are a Fractal contributor and want to be added to the
-                list, message Priya.
+                list, message Priya. There are literally hundreds of you, so I
+                just started by having my AI agent gather the most legible
+                contributors — instructors, and hosts with &gt;10 events.
               </p>
             </CalloutCard>
             </div>

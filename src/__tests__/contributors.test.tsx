@@ -55,7 +55,7 @@ describe("contributors data", () => {
     expect(CONTRIBUTORS.find((person) => person.name === "Robert Hart")?.role).toBe(
       "FractalU instructor, Singing from Shy to Fly",
     );
-    expect(CONTRIBUTORS.find((person) => person.name === "Sai (Taco)")?.role).toBe(
+    expect(CONTRIBUTORS.find((person) => person.name === "Taco Belle")?.role).toBe(
       "FractalU instructor, Communication, Conflict, and Reality",
     );
   });
@@ -74,30 +74,45 @@ describe("contributors data", () => {
     expect(contributorLinks(mason)).toEqual([
       { label: "X", href: "https://x.com/wigglybone", kind: "x" },
       { label: "Website", href: "https://masonmelead.com/", kind: "website" },
-      { label: "GitHub", href: "https://github.com/mjm517", kind: "github" },
     ]);
 
-    const tyler = CONTRIBUTORS.find((person) => person.name === "Tyler Alterman")!;
-    expect(contributorLinks(tyler).map((link) => [link.label, link.kind])).toEqual([
+    // Music and video hosts in `other` get their own logo.
+    const david = CONTRIBUTORS.find((person) => person.name === "David Shimel")!;
+    expect(contributorLinks(david).map((link) => [link.label, link.kind])).toEqual([
       ["X", "x"],
-      ["fractalnyc.notion.site", "website"],
-      ["tyleralterman.notion.site", "website"],
+      ["Website", "website"],
+      ["Instagram", "instagram"],
+      ["YouTube", "youtube"],
+      ["SoundCloud", "soundcloud"],
+      ["Spotify", "spotify"],
+    ]);
+    const christine = CONTRIBUTORS.find((person) => person.name === "Christine Shiba")!;
+    expect(contributorLinks(christine).map((link) => [link.label, link.kind])).toEqual([
+      ["X", "x"],
+      ["Substack", "substack"],
+      ["Website", "website"],
+      ["YouTube", "youtube"],
     ]);
 
-    const arnav = CONTRIBUTORS.find((person) => person.name === "Arnav Sood")!;
-    const arnavLabels = contributorLinks(arnav).map((link) => link.label);
-    expect(new Set(arnavLabels).size).toBe(arnavLabels.length);
-    expect(arnavLabels).toEqual(["Website", "GitHub", "GitHub/FractalU-Poker"]);
-
-    expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Aaron Williams")!)).toEqual([
-      { label: "X", href: "https://x.com/aaaronwill", kind: "x" },
-      { label: "LinkedIn", href: "https://linkedin.com/in/aaron-williams-91429a1a6", kind: "linkedin" },
-    ]);
     expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Ulysse Pence")!)).toEqual([
       { label: "X", href: "https://x.com/ulyssepence", kind: "x" },
       { label: "Website", href: "https://ulyssepence.com", kind: "website" },
-      { label: "LinkedIn", href: "https://linkedin.com/in/ulyssepence", kind: "linkedin" },
     ]);
+  });
+
+  it("shows no LinkedIn or GitHub links", () => {
+    for (const person of CONTRIBUTORS) {
+      for (const link of contributorLinks(person)) {
+        expect(new URL(link.href).hostname).not.toMatch(/(^|\.)(linkedin|github)\.com$/);
+      }
+    }
+  });
+
+  it("gives every link label within one person a unique name", () => {
+    for (const person of CONTRIBUTORS) {
+      const labels = contributorLinks(person).map((link) => link.label);
+      expect(new Set(labels).size).toBe(labels.length);
+    }
   });
 });
 
@@ -130,6 +145,10 @@ describe("linked roles", () => {
       name: "Christine Shiba",
       role: "Founder, [Cuties](https://cuties.app/community/fractal)",
       twitter: "https://x.com/christineist",
+      substack: "https://christineist.substack.com/p/my-talking-points",
+      website:
+        "https://docs.google.com/document/d/1zl33fxKigWN4Hd1AWOxopuvzQZfPpMUwGTLbB07dXzU/edit?usp=sharing",
+      other: ["https://www.youtube.com/@christineist/"],
     });
     expect(
       contributorRoleParts(CONTRIBUTORS.find((person) => person.name === "Ulysses Chuang")!.role),
@@ -166,7 +185,7 @@ describe("contributor note", () => {
     renderPeoplePage();
     const note = document.querySelector("[data-contributor-note]")!;
     expect(note.textContent?.replace(/\s+/g, " ").trim()).toBe(
-      "If you are a Fractal contributor and want to be added to the list, message Priya.",
+      "If you are a Fractal contributor and want to be added to the list, message Priya. There are literally hundreds of you, so I just started by having my AI agent gather the most legible contributors — instructors, and hosts with >10 events.",
     );
     expect(note.querySelector("a")).toBeNull();
     expect(note.parentElement?.parentElement?.querySelector(".text-label")).toBeNull();
@@ -212,12 +231,16 @@ describe("Contributors page", () => {
     expect(aaron).toHaveAttribute("title", "X");
     expect(aaron.textContent).toBe("");
     expect(aaron.querySelector('svg[data-social-icon="x"]')).toBeTruthy();
-    const aaronLinkedIn = linkNamed("Aaron Williams, LinkedIn");
-    expect(aaronLinkedIn).toHaveAttribute(
-      "href",
-      "https://linkedin.com/in/aaron-williams-91429a1a6",
-    );
-    expect(aaronLinkedIn.querySelector('svg[data-social-icon="linkedin"]')).toBeTruthy();
+    expect(document.querySelector('a[aria-label^="Aaron Williams, LinkedIn"]')).toBeNull();
+    expect(
+      linkNamed("David Shimel, YouTube").querySelector('svg[data-social-icon="youtube"]'),
+    ).toBeTruthy();
+    expect(
+      linkNamed("David Shimel, SoundCloud").querySelector('svg[data-social-icon="soundcloud"]'),
+    ).toBeTruthy();
+    expect(
+      linkNamed("David Shimel, Spotify").querySelector('svg[data-social-icon="spotify"]'),
+    ).toBeTruthy();
     expect(
       linkNamed("Andrew Rose, Substack")
         .querySelector('svg[data-social-icon="substack"]'),

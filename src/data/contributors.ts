@@ -6,7 +6,9 @@
  * public headline (the source `website_role`). A role may link some of its
  * words with `[words](https://…)`, as in `Founder, [Cuties](https://…)`;
  * `contributorRoleParts` splits it for rendering. Link fields are optional
- * absolute URLs. `other` holds any extra links, one URL per entry.
+ * absolute URLs. `other` holds any extra links, one URL per entry; YouTube,
+ * SoundCloud, and Spotify links there get their own logo. LinkedIn and GitHub
+ * links are not shown on the site, so do not add them here.
  * Internal tracking (every role, classes, notes, semesters) is not stored.
  */
 
@@ -52,9 +54,10 @@ export function contributorRoleText(role: string): string {
 export type ContributorLinkKind =
   | "x"
   | "substack"
-  | "linkedin"
   | "instagram"
-  | "github"
+  | "youtube"
+  | "soundcloud"
+  | "spotify"
   | "website";
 
 export interface ContributorLink {
@@ -77,9 +80,10 @@ const KNOWN_HOSTS: ReadonlyArray<
 > = [
   [/(^|\.)(x|twitter)\.com$/, "x", "X"],
   [/(^|\.)substack\.com$/, "substack", "Substack"],
-  [/(^|\.)linkedin\.com$/, "linkedin", "LinkedIn"],
   [/(^|\.)instagram\.com$/, "instagram", "Instagram"],
-  [/(^|\.)github\.com$/, "github", "GitHub"],
+  [/(^|\.)(youtube\.com|youtu\.be)$/, "youtube", "YouTube"],
+  [/(^|\.)soundcloud\.com$/, "soundcloud", "SoundCloud"],
+  [/(^|\.)spotify\.com$/, "spotify", "Spotify"],
 ];
 
 function hostName(href: string): string | null {
@@ -127,7 +131,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Aaron Williams",
     role: "Host, Fractal Brunch",
     twitter: "https://x.com/aaaronwill",
-    other: ["https://linkedin.com/in/aaron-williams-91429a1a6"],
   },
   {
     name: "Alex Petralia",
@@ -140,7 +143,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Alicia Botero",
     role: "Co-founder, FractalU",
-    other: ["https://www.linkedin.com/in/alicia-botero-0182b3179/"],
   },
   {
     name: "Allie Leilani Boenig",
@@ -151,7 +153,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Writing Fiction; Play Studies; Vajrayana",
     twitter: "https://x.com/andrew0blevins",
     substack: "https://andrewblevins.substack.com/",
-    website: "https://andrewshadeblevins.com/vajrayana-course/",
+    website: "https://andrewshadeblevins.com/",
   },
   {
     name: "Andrew Rose",
@@ -167,14 +169,11 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Anna Gregor",
     role: "FractalU instructor, Introduction to Painting",
     website: "https://www.atgregor.com/",
-    instagram: "https://www.instagram.com/a_t_gregor/",
   },
   {
     name: "Anthony Castrio",
     role: "Host, Gardening on the Roof",
     twitter: "https://x.com/AnthonyCastrio",
-    website: "https://castrio.com",
-    other: ["https://www.linkedin.com/in/AntCas"],
   },
   {
     name: "Anthony Rusignuolo",
@@ -184,18 +183,16 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Arnav Sood",
     role: "FractalU instructor, Computational and Behavioral Economics; Build a Poker AI Bot",
     website: "https://arnavsood.com",
-    other: ["https://github.com/arnavs/FractalU", "https://github.com/arnavs/FractalU-Poker"],
   },
   {
     name: "Atin Woodard",
     role: "Host, Context Engineering Guild of NYC",
     twitter: "https://x.com/___atin___",
-    website: "https://stage11.ai",
-    other: ["https://www.linkedin.com/in/atin-woodard-a95130247"],
   },
   {
-    name: "Bea F",
+    name: "Bea",
     role: "FractalU instructor, Intro to Montessori",
+    twitter: "https://x.com/babieswithb",
   },
   {
     name: "Brendan Donovan",
@@ -208,7 +205,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Bridget",
     role: "FractalU instructor, Poetry Through Persona",
-    twitter: "https://x.com/Vrazumikhin",
+    twitter: "https://x.com/personarotator",
   },
   {
     name: "Brooks Flannery",
@@ -222,25 +219,25 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Chandiran",
     role: "Host, SideQuest IRL",
     twitter: "https://x.com/patxnoir",
-    instagram: "https://www.instagram.com/chandiran.dmc/",
-    other: ["https://www.linkedin.com/in/chandiran-dmc"],
   },
   {
     name: "Chris Kroenke",
     role: "FractalU instructor, LLMs in Practice",
-    twitter: "https://x.com/enzokro_",
+    twitter: "https://x.com/chrislck_",
     website: "https://enzokro.dev/",
   },
   {
     name: "Christian Mortensen",
     role: "FractalU instructor, Unconscious Mind Journey; Drum Circle",
-    website: "https://theactualizedalien.com/drum-circle-101",
-    other: ["https://theactualizedalien.com/journey-group"],
+    website: "https://theactualizedalien.com/",
   },
   {
     name: "Christine Shiba",
     role: "Founder, [Cuties](https://cuties.app/community/fractal)",
     twitter: "https://x.com/christineist",
+    substack: "https://christineist.substack.com/p/my-talking-points",
+    website: "https://docs.google.com/document/d/1zl33fxKigWN4Hd1AWOxopuvzQZfPpMUwGTLbB07dXzU/edit?usp=sharing",
+    other: ["https://www.youtube.com/@christineist/"],
   },
   {
     name: "Clara Wiest",
@@ -253,7 +250,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Improv Editing Lab; Improv Writing Lab; Jungian Writing Lab",
     twitter: "https://x.com/crystalxduan",
     substack: "https://crystalxduan.substack.com/",
-    website: "https://www.crystal-duan.com/",
   },
   {
     name: "Dagny Miller",
@@ -271,7 +267,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Daniel Wu",
     role: "FractalU instructor, AI Research Lab",
-    other: ["https://www.linkedin.com/in/daniel-j-wu/", "https://scholar.google.com/citations?user=xG9IFH8AAAAJ&hl=en"],
+    other: ["https://scholar.google.com/citations?user=xG9IFH8AAAAJ&hl=en"],
   },
   {
     name: "David Shimel",
@@ -279,19 +275,19 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     twitter: "https://x.com/davidshimel",
     website: "http://davidshimel.com",
     instagram: "https://instagram.com/davidshimel",
-    other: ["https://www.youtube.com/davidshimel", "https://soundcloud.com/fvn-stvff", "https://open.spotify.com/artist/6RD5KbCKJe6q1eZnsozWWl", "https://linktr.ee/bastionmusic"],
+    other: ["https://www.youtube.com/davidshimel", "https://soundcloud.com/fvn-stvff", "https://open.spotify.com/artist/6RD5KbCKJe6q1eZnsozWWl"],
   },
   {
     name: "Dorothy Ren",
     role: "Host, Lovelace Labs",
     twitter: "https://x.com/dorothyxren",
     website: "https://www.dorothyren.com/",
-    other: ["https://www.linkedin.com/in/dorothyxren"],
   },
   {
     name: "Elena Navarrete",
     role: "FractalU instructor, Literature",
-    other: ["https://closereadingnyc.notion.site/"],
+    substack: "https://closereadingnyc.substack.com/",
+    website: "https://closereadingnyc.com/",
   },
   {
     name: "Eran Polat",
@@ -322,15 +318,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Ian Howe",
     role: "FractalU instructor, Get Actualized!",
+    substack: "https://ianhowe.substack.com/",
     website: "https://ihowe.com",
     instagram: "https://instagram.com/defnotacactus",
-    other: ["https://linkedin.com/in/ian-howe-softeng"],
   },
   {
     name: "Jake Zegil",
     role: "Co-founder, Fractal Bootcamp",
     twitter: "https://x.com/JakeZegil",
-    other: ["https://www.linkedin.com/in/jake-zegil"],
   },
   {
     name: "James Hunt",
@@ -349,7 +344,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Jessica Wang",
     role: "FractalU instructor, Street Dance",
-    other: ["https://jwangdance.fillout.com/intro-street-dance"],
   },
   {
     name: "Jianing Zhao",
@@ -366,7 +360,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "Designer, FractalNYC.com",
     twitter: "https://x.com/jannaaar",
     website: "https://juliannaroberts.com",
-    other: ["https://linkedin.com/in/julianna-roberts-1118m", "https://github.com/jannar18"],
   },
   {
     name: "Julianne Lefelhocz",
@@ -385,7 +378,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "Host, Celestial Card Game Tournament",
     twitter: "https://x.com/kai_geffen",
     website: "https://kaigeffen.com",
-    other: ["https://www.linkedin.com/in/kai-geffen"],
   },
   {
     name: "Kez Knopp",
@@ -402,8 +394,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Constitutional Law",
     twitter: "https://x.com/laeo_cr",
     website: "https://laeo.net",
-    instagram: "https://www.instagram.com/ll.a.e.o/",
-    other: ["https://www.linkedin.com/in/laeo-crnkovic-rubsamen"],
   },
   {
     name: "Layla Al Ammari",
@@ -441,7 +431,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU steward, 2026",
     twitter: "https://x.com/wigglybone",
     website: "https://masonmelead.com/",
-    other: ["https://github.com/mjm517"],
   },
   {
     name: "Mel Brand",
@@ -454,7 +443,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Michael Tong",
     role: "FractalU instructor, Dhamma Dance",
-    website: "https://michael.gift/dhammadanceclub/",
+    website: "https://michael.gift/",
   },
   {
     name: "Michael Weston",
@@ -476,7 +465,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Olivia Tai",
     role: "FractalU instructor, Play Studies",
-    twitter: "https://x.com/olivewithatie",
     website: "https://oliviatai.com/",
   },
   {
@@ -488,18 +476,16 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "Co-founder, Fractal",
     twitter: "https://x.com/Prigoose",
     substack: "https://prigoose.substack.com/",
-    website: "https://fractalnyc.com/",
   },
   {
     name: "Regan Ferrell",
     role: "FractalU instructor, Mission-Driven Money",
-    twitter: "https://x.com/actualwebutante",
   },
   {
     name: "Robert Hart",
     role: "FractalU instructor, Singing from Shy to Fly",
     twitter: "https://x.com/puheenix",
-    website: "https://linktr.ee/phoenixhart",
+    website: "https://hartphoenix.com/",
   },
   {
     name: "Roger’s Bacon",
@@ -518,11 +504,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Urban Cycling",
   },
   {
-    name: "Sai (Taco)",
-    role: "FractalU instructor, Communication, Conflict, and Reality",
-    twitter: "https://x.com/animalologist",
-  },
-  {
     name: "Samson Zhilyaev",
     role: "FractalU instructor, Exploring Bodywork",
   },
@@ -536,7 +517,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Worldbuilding",
     twitter: "https://x.com/Sarah_Guan",
     instagram: "https://www.instagram.com/a_cloud_poet/",
-    other: ["https://www.erewhonbooks.com/the-erewhon-team"],
   },
   {
     name: "Sasha Manu",
@@ -570,31 +550,31 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Mathematical Thinking",
   },
   {
+    name: "Taco Belle",
+    role: "FractalU instructor, Communication, Conflict, and Reality",
+    twitter: "https://x.com/animalologist",
+  },
+  {
     name: "Tina He",
     role: "Host, SideQuest IRL",
     website: "https://tina-he.com",
-    other: ["https://www.linkedin.com/in/tinahenyc"],
   },
   {
     name: "Tyler Alterman",
     role: "Co-founder, FractalU",
     twitter: "https://x.com/TylerAlterman",
-    other: ["https://fractalnyc.notion.site/Welcome-to-Tyler-Alterman-s-homepage-5947cf206a9d4d3c86be637d29f6eeba", "https://tyleralterman.notion.site/Tyler-s-guide-to-falling-in-love-with-NYC-dc371f0f0f284f0bab2ca74b671c80e4"],
   },
   {
     name: "Ulysse Pence",
     role: "Host, Fractal Brunch",
     twitter: "https://x.com/ulyssepence",
     website: "https://ulyssepence.com",
-    other: ["https://linkedin.com/in/ulyssepence"],
   },
   {
     name: "Ulysses Chuang",
     role: "Co-founder, [Merlin’s Place](https://supernuclear.substack.com/p/case-study-merlins-place)",
-    twitter: "https://x.com/mirrorsarefun",
     substack: "https://ulyart.substack.com/",
     website: "http://www.ulysseschuang.com/",
-    other: ["https://ulyart.notion.site/Days-into-Gold-3cd29d498c838007b6f8df5d4ab4ff38"],
   },
   {
     name: "Vangeline",
@@ -608,6 +588,5 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Zachary Stephens",
     role: "FractalU instructor, Intelligent Partner Training",
-    website: "https://moveintune.com/partner-training",
   },
 ];
