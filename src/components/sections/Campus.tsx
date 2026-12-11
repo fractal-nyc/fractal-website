@@ -17,7 +17,7 @@ const GOOGLE_MAPS_URL =
 const CAMPUS_MAILTO = "mailto:campus@fractalnyc.com";
 const CAMPUS_TOUR_URL =
   "https://general-fractal-corporation.cal.com/general-fractal-corporation/fractal-campus-tour";
-const DISCORD_URL = "https://discord.gg/Er974gPTXe";
+const DISCORD_URL = "https://discord.gg/ksYhaEZcJ8";
 
 function InlineLink({
   href,
