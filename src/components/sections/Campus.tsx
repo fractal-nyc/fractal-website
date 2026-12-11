@@ -413,8 +413,15 @@ export function Campus() {
       <div className="max-w-7xl mx-auto page-gutter pb-24 md:pb-40 text-center">
         <FadeIn>
           <p className="text-display text-background mb-6">Stay in the Loop</p>
-          <div className="flex justify-center">
-            <PrimaryButton href={DISCORD_URL}>Join our Discord</PrimaryButton>
+          <div className="mx-auto grid max-w-2xl gap-6 sm:grid-cols-2">
+            <div>
+              <PrimaryButton href={DISCORD_URL}>Fractal NYC Discord</PrimaryButton>
+              <p className="mt-3 text-body text-background">For shared housing, visits to NYC, and social gatherings.</p>
+            </div>
+            <div>
+              <PrimaryButton href={MEMBER_LINKS.discord}>Fractal Campus Discord</PrimaryButton>
+              <p className="mt-3 text-body text-background">For co-working, and happenings at our Williamsburg space.</p>
+            </div>
           </div>
         </FadeIn>
       </div>
