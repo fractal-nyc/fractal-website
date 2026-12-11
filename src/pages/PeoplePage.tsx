@@ -1,3 +1,4 @@
+import { DISCORD_URL } from "@/data/member-links";
 import type { CSSProperties } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -36,7 +37,7 @@ export function PeoplePage() {
                 </p>
                 <Button asChild className="max-w-xs w-full mb-8 text-center whitespace-normal">
                   <a
-                    href="https://discord.gg/Er974gPTXe"
+                    href={DISCORD_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

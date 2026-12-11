@@ -2,9 +2,7 @@
  * Canonical destinations for Fractal Campus coworking members.
  *
  * Keep member-home URLs here rather than scattering literals through UI.
- * Luma reuses the public calendar. Discord is the members-only invite
- * (distinct from the public Discord linked on Home, Campus, People,
- * and Co-Living). Manage membership uses the live Stripe Customer Portal
+ * Luma and Discord use the public destinations. Manage membership uses the live Stripe Customer Portal
  * login URL (overridable via VITE_STRIPE_CUSTOMER_PORTAL_URL).
  */
 
@@ -17,11 +15,8 @@ export const MEMBER_GUIDE_PATH = "/members/guide";
 /** Public Luma calendar already used on /events and /campus. */
 export const LUMA_EVENTS_URL = "https://lu.ma/nyc-tech";
 
-/** Public Discord invite used on Home, Campus, People, and Co-Living. */
-export const DISCORD_URL = "https://discord.gg/Er974gPTXe";
-
-/** Campus coworking members Discord (not the public-site invite). */
-export const MEMBERS_DISCORD_URL = "https://discord.gg/DaHFyPubNv";
+/** Main Fractal Discord invite shared across the site. */
+export const DISCORD_URL = "https://discord.gg/xxPHyVq5yW";
 
 /**
  * Cuties is not linked anywhere in this repo. The public Cuties site
@@ -51,7 +46,7 @@ export const MEMBER_LINKS = {
   manageMembership: stripeCustomerPortalLoginUrl(),
   events: LUMA_EVENTS_URL,
   cuties: CUTIES_URL,
-  discord: MEMBERS_DISCORD_URL,
+  discord: DISCORD_URL,
 } as const;
 
 export function membersHomePathForHost(

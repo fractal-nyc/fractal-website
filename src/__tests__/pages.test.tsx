@@ -138,7 +138,7 @@ describe("FRAC-161 visibility filters", () => {
     expect(container.querySelectorAll("a[data-outbound-link] svg")).toHaveLength(0);
     expect(screen.getByRole("link", { name: "Discord" })).toHaveAttribute(
       "href",
-      "https://discord.gg/Er974gPTXe",
+      "https://discord.gg/xxPHyVq5yW",
     );
   });
 });

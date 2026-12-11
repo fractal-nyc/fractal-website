@@ -1,3 +1,4 @@
+import { DISCORD_URL } from "@/data/member-links";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Footer } from "@/components/layout/Footer";
@@ -22,7 +23,6 @@ const STORY_COLOR = SECTIONS.story.accent;
 // contrast exception; body copy and controls retain accessible charcoal.
 const PEOPLE_COLOR = SECTIONS.people.accent;
 
-const DISCORD_URL = "https://discord.gg/Er974gPTXe";
 const IAN_CHAT_URL =
   "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0ektkyvH1NQIxPdiKXPASm0WqwG7ee6QKJCDPIarnT5mS_WvLqDLaBb8Pk_va_YlVRXz6DRwnb";
 

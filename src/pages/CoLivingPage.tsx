@@ -1,3 +1,4 @@
+import { DISCORD_URL } from "@/data/member-links";
 import type { CSSProperties } from "react";
 import { useRef } from "react";
 import { useBannerAboveFooter } from "@/hooks/useBannerAboveFooter";
@@ -138,7 +139,7 @@ export function CoLivingPage() {
                       housing interest form
                     </OutboundLink>{" "}
                     or ask in our{" "}
-                    <OutboundLink href="https://discord.gg/Er974gPTXe" variant="inline">
+                    <OutboundLink href={DISCORD_URL} variant="inline">
                       Discord
                     </OutboundLink>{" "}
                     to stay at Fractal.

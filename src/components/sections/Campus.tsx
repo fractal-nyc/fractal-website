@@ -5,7 +5,7 @@ import { MeetTheSpaceCarousel } from "@/components/sections/MeetTheSpaceCarousel
 import { HighlightBox } from "@/components/content/HighlightBox";
 import { OutboundLink } from "@/components/content/OutboundLink";
 import { cn } from "@/lib/utils";
-import { MEMBERS_HOME_PATH, MEMBER_LINKS } from "@/data/member-links";
+import { DISCORD_URL, MEMBERS_HOME_PATH, MEMBER_LINKS } from "@/data/member-links";
 
 const LUMA_EVENTS_URL = "https://lu.ma/nyc-tech";
 const FRACTAL_U_URL = "https://fractaluniversity.substack.com/";
@@ -17,7 +17,6 @@ const GOOGLE_MAPS_URL =
 const CAMPUS_MAILTO = "mailto:campus@fractalnyc.com";
 const CAMPUS_TOUR_URL =
   "https://general-fractal-corporation.cal.com/general-fractal-corporation/fractal-campus-tour";
-const DISCORD_URL = "https://discord.gg/ksYhaEZcJ8";
 
 function InlineLink({
   href,
@@ -251,7 +250,6 @@ export function Campus() {
               </p>
               <div className="flex flex-col gap-4 items-center max-w-2xl mx-auto">
                 <MembershipButtonGroup />
-                <PrimaryButton href={DISCORD_URL}>Join our Discord</PrimaryButton>
               </div>
             </div>
           </FadeIn>
