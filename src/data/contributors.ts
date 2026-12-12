@@ -261,7 +261,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Crystal Duan",
-    role: "FractalU instructor, Improv Editing Lab; Improv Writing Lab; Jungian Writing Lab",
+    role: "FractalU instructor, Improv Writing Labs",
     twitter: "https://x.com/crystalxduan",
     substack: "https://crystalxduan.substack.com/",
   },
