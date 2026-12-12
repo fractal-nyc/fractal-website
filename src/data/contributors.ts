@@ -217,7 +217,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Brazilian Jiu Jitsu",
   },
   {
-    name: "Cece",
+    name: "Cece Pizzarelli",
     role: "Photographer, 2024",
   },
   {
@@ -238,7 +238,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Christine Shiba",
-    role: "Founder, [Cuties](https://cuties.app/community/fractal)",
+    role: "Founder, [Cuties](https://cuties.app/community/fractal/directory)",
     twitter: "https://x.com/christineist",
     substack: "https://christineist.substack.com/p/my-talking-points",
     website: "https://docs.google.com/document/d/1zl33fxKigWN4Hd1AWOxopuvzQZfPpMUwGTLbB07dXzU/edit?usp=sharing",
@@ -317,7 +317,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Francisco Carvalho (Xiq)",
-    role: "Host, AI for Collective Sensemaking Unconference; [Community Archive Hackathon](https://www.community-archive.org/)",
+    role: "Host, AI for Collective Sensemaking Unconference; [Community Archive](https://www.community-archive.org/) Hackathon",
     twitter: "https://x.com/exgenesis",
     website: "https://francisco.garden/",
   },

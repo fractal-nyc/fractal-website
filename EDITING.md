@@ -57,6 +57,7 @@ If step 5 fails, tell Claude what's wrong — one round of correction is usually
   - Wordmark: *"Fractal" / "Collective"*.
   - Two corner blurbs: `LEFT_TEXT` (*"In 2021, our small group of friends…"*) and `RIGHT_TEXT` (*"we believe small groups…"*).
   - Section links are derived from `houses.ts` plus hard-coded Story and People entries.
+  - The hamburger overlay lists Campus, Co-Living, Education, Events, People, Library, and AI Accelerator. People is overlay-only; the desktop home header omits it.
 - **Footer** — `src/components/layout/Footer.tsx`
   - **No editable copy.** The visible footer (Discord CTA, wordmark, copyright) was removed. `Footer.tsx` now renders only an empty `<footer data-site-footer>` marker kept for `useBannerAboveFooter` — don't add copy here. The old *"Curious about Fractal?"* Discord + one-on-one-chat-with-Ian CTA now lives in the Homepage (`src/pages/Home.tsx`).
 - **Browser tab title & head metadata** — `index.html`. Also holds the font loading and image preloads (see [Asset swaps](#pattern-e--asset-swaps)).
@@ -137,7 +138,7 @@ Every course requires an ordered `instructors` array of exact `{ name, bio }` so
 
 ### Contributors (`/people` — `src/pages/PeoplePage.tsx`)
 
-- Page header is the gold-page *"P / People"* mark only (no display headline; a visually hidden "People" heading remains for screen readers). Below that, the *"Contributors"* section, the intro *"Here are some of Fractal's contributors..."*, an untitled cream note card under the list (how to be added and how the list was seeded; no link), and the closing *"Cuties"* section (the word Cuties links to cuties.app/community/fractal). The directory — name, one headline role, and optional links — lives in `src/data/contributors.ts`. To link words inside a role, write them as `[words](https://…)`, e.g. `Founder, [Cuties](https://cuties.app/community/fractal)`. The list is kept A–Z by display name and shown as a compact index (one column on phones, two or three on wider screens). Each link shows as a small logo — X, Substack, Instagram, YouTube, SoundCloud, Spotify, or a globe for any other site (LinkedIn and GitHub links are not shown, so leave them out) — picked automatically from the link. Hidden from the navbar.
+- Page header is the gold-page *"P / People"* mark only (no display headline; a visually hidden "People" heading remains for screen readers). Below that, the *"Contributors"* section, the intro *"Here are some of Fractal's contributors..."*, an untitled cream note card under the list (how to be added and how the list was seeded; no link), and the closing *"Cuties"* section (the word Cuties links to cuties.app/community/fractal/directory). The directory — name, one headline role, and optional links — lives in `src/data/contributors.ts`. To link words inside a role, write them as `[words](https://…)`, e.g. `Founder, [Cuties](https://cuties.app/community/fractal/directory)`. The list is kept A–Z by display name and shown as a compact index (one column on phones, two or three on wider screens). Each link shows as a small logo — X, Substack, Instagram, YouTube, SoundCloud, Spotify, or a globe for any other site (LinkedIn and GitHub links are not shown, so leave them out) — picked automatically from the link. Hidden from the navbar.
 
 ### Campus Accelerator Archive (`/cap` — `src/pages/CapPage.tsx`)
 

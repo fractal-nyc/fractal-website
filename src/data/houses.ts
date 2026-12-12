@@ -340,7 +340,8 @@ export const HOUSES: House[] = [
 // in index.css mirror them, and the section-token sync test keeps both sources
 // in lockstep. Consumers that need literal colors (three.js and inline SVG
 // presentation attributes) read from here instead of duplicating hex values.
-// People remains deferred from launch but tokenized and route-ready.
+// People is tokenized and route-ready. The hamburger overlay lists it; the
+// desktop header still omits it via EXTRA_HIDDEN_HREFS in Navbar.tsx.
 export const SECTIONS = {
   people: { accent: "#C49040", deep: "#452A06" },
   story: { accent: "#D4BA58" },
