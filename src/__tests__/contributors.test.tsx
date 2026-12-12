@@ -28,7 +28,13 @@ describe("contributors data", () => {
     );
     expect(names[0]).toBe("Aaron Williams");
     expect(names.at(-1)).toBe("Zachary Stephens");
-    expect(names.indexOf("Cece")).toBeLessThan(names.indexOf("Chandiran Dhukkaram"));
+    expect(names).not.toContain("Cece");
+    expect(names.indexOf("Cece Pizzarelli")).toBeLessThan(names.indexOf("Chandiran Dhukkaram"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Cece Pizzarelli")).toEqual({
+      name: "Cece Pizzarelli",
+      role: "Photographer, 2024",
+    });
+    expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Cece Pizzarelli")!)).toEqual([]);
     expect(names.indexOf("Chandiran Dhukkaram")).toBeLessThan(names.indexOf("Chris Kroenke"));
     expect(names).not.toContain("Chandiran");
     expect(CONTRIBUTORS.find((person) => person.name === "Chandiran Dhukkaram")).toMatchObject({
@@ -39,7 +45,7 @@ describe("contributors data", () => {
     expect(names.indexOf("Francisco Carvalho (Xiq)")).toBeLessThan(names.indexOf("Han"));
     expect(CONTRIBUTORS.find((person) => person.name === "Francisco Carvalho (Xiq)")).toEqual({
       name: "Francisco Carvalho (Xiq)",
-      role: "Host, AI for Collective Sensemaking Unconference; [Community Archive Hackathon](https://www.community-archive.org/)",
+      role: "Host, AI for Collective Sensemaking Unconference; [Community Archive](https://www.community-archive.org/) Hackathon",
       twitter: "https://x.com/exgenesis",
       website: "https://francisco.garden/",
     });
@@ -233,8 +239,9 @@ describe("linked roles", () => {
       "https://supernuclear.substack.com/p/case-study-merlins-place",
     );
     const archive = entry("Francisco Carvalho (Xiq)").querySelector("p a")!;
-    expect(archive).toHaveTextContent("Community Archive Hackathon");
+    expect(archive.textContent).toBe("Community Archive");
     expect(archive).toHaveAttribute("href", "https://www.community-archive.org/");
+    expect(archive.nextSibling?.textContent).toBe(" Hackathon");
     expect(entry("Francisco Carvalho (Xiq)").querySelector("p")).toHaveTextContent(
       "Host, AI for Collective Sensemaking Unconference; Community Archive Hackathon",
     );
