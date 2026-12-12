@@ -209,16 +209,23 @@ describe("contributors data", () => {
     expect(hrefs("Francisco Carvalho (Xiq)")).not.toContain("https://www.community-archive.org/");
     expect(hrefs("Allegra Rosenberg")).toEqual(["https://tchotchke.substack.com"]);
     expect(hrefs("Bridget MacAvoy")).toEqual(["https://x.com/personarotator"]);
-    expect(hrefs("Han Murphy")).toEqual(["https://www.instagram.com/jadis_apparently"]);
+    expect(hrefs("Han Murphy")).toEqual([]);
     expect(hrefs("Isaac Rose-Berman")).toEqual([
       "https://x.com/roundrobin42",
       "https://howgamblingworks.substack.com",
       "https://www.isaacroseberman.com",
     ]);
-    expect(hrefs("Ivy Zhang")).toEqual(["https://ivyzhang.me"]);
+    expect(hrefs("Ivy Zhang")).toEqual(["https://x.com/_ivyzhang", "https://ivyzhang.me"]);
     expect(hrefs("Jakob Wolski (Kuba)")).toEqual(["https://www.humanatplay.com"]);
-    expect(hrefs("Jocelyn Orante")).toEqual(["https://www.jocelynorante.com"]);
-    expect(hrefs("Kyle Barnes")).toEqual(["https://www.kylebarn.es"]);
+    expect(hrefs("Jocelyn Orante")).toEqual([
+      "https://joceorante.substack.com",
+      "https://www.jocelynorante.com",
+      "https://www.instagram.com/jocemakes",
+    ]);
+    expect(hrefs("Kyle Barnes")).toEqual([
+      "https://www.kylebarn.es",
+      "https://buttondown.com/moon-bulletin",
+    ]);
     expect(hrefs("Lukas Steinbock")).toEqual([
       "https://x.com/lukassteinbock",
       "https://thetakeoff.substack.com",
@@ -227,9 +234,10 @@ describe("contributors data", () => {
       "https://x.com/MadelineGris",
       "https://madelinegriswold.com",
     ]);
-    expect(hrefs("Max Chiswick")).toEqual(["https://x.com/chisness"]);
+    expect(hrefs("Max Chiswick")).toEqual([]);
     expect(hrefs("Parth Agrawal")).toEqual([
       "https://x.com/mr_samosaman",
+      "https://substack.com/@mrsamosa",
       "https://parth.ing",
     ]);
     expect(hrefs("Pavitthra Pandurangan")).toEqual([
@@ -240,20 +248,27 @@ describe("contributors data", () => {
     expect(hrefs("Ricki Heicklen")).toEqual([
       "https://x.com/tradegal_",
       "https://bayesshammai.substack.com",
-      "https://www.trading.camp",
     ]);
     expect(hrefs("Sam Andrews")).toEqual([
       "https://x.com/_samand_",
       "https://analogsam.substack.com",
       "https://samantha-andrews.com",
       "https://www.youtube.com/@SamanthaAndrews",
+      "https://buttondown.com/samantha-andrews",
     ]);
+    for (const name of ["Kyle Barnes", "Sam Andrews"]) {
+      const newsletter = contributorLinks(CONTRIBUTORS.find((person) => person.name === name)!).find((link) =>
+        link.href.includes("buttondown.com"),
+      );
+      expect(newsletter).toMatchObject({ label: "buttondown.com", kind: "website" });
+    }
     expect(hrefs("Sebastian Hodge")).toEqual([
-      "https://sebastianhodge.substack.com",
+      "https://x.com/SebasHodge",
       "https://sebastiancooperhodge.com",
+      "https://www.instagram.com/sebastianhodge",
     ]);
-    expect(hrefs("Shantanu Bala")).toEqual(["https://breadpad.com"]);
-    expect(hrefs("Sue Morrison")).toEqual(["https://canadianclowning.com"]);
+    expect(hrefs("Shantanu Bala")).toEqual([]);
+    expect(hrefs("Sue Morrison")).toEqual([]);
   });
 });
 

@@ -333,7 +333,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Han Murphy",
     role: "FractalU instructor, Generative Poetry",
-    instagram: "https://www.instagram.com/jadis_apparently",
   },
   {
     name: "Ian Fisher",
@@ -357,6 +356,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Ivy Zhang",
     role: "FractalU instructor, Intro to Evolutionary Computation",
+    twitter: "https://x.com/_ivyzhang",
     website: "https://ivyzhang.me",
   },
   {
@@ -400,7 +400,9 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Jocelyn Orante",
     role: "FractalU instructor, Transform Your Space: Interior Design Sprint",
+    substack: "https://joceorante.substack.com",
     website: "https://www.jocelynorante.com",
+    instagram: "https://www.instagram.com/jocemakes",
   },
   {
     name: "Julianna Roberts",
@@ -440,6 +442,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Kyle Barnes",
     role: "FractalU instructor, Becoming Creature",
     website: "https://www.kylebarn.es",
+    other: ["https://buttondown.com/moon-bulletin"],
   },
   {
     name: "Laeo Crnkovic-Rubsamen",
@@ -506,7 +509,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Max Chiswick",
     role: "FractalU instructor, Optimal Decision Making in Gambling and Life",
-    twitter: "https://x.com/chisness",
   },
   {
     name: "Max Nichols",
@@ -560,6 +562,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Parth Agrawal",
     role: "Host, HCI Club",
     twitter: "https://x.com/mr_samosaman",
+    substack: "https://substack.com/@mrsamosa",
     website: "https://parth.ing",
   },
   {
@@ -584,7 +587,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Quantitative Trading Bootcamp",
     twitter: "https://x.com/tradegal_",
     substack: "https://bayesshammai.substack.com",
-    website: "https://www.trading.camp",
   },
   {
     name: "Robert Hart",
@@ -610,7 +612,10 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     twitter: "https://x.com/_samand_",
     substack: "https://analogsam.substack.com",
     website: "https://samantha-andrews.com",
-    other: ["https://www.youtube.com/@SamanthaAndrews"],
+    other: [
+      "https://www.youtube.com/@SamanthaAndrews",
+      "https://buttondown.com/samantha-andrews",
+    ],
   },
   {
     name: "Samson Zhilyaev",
@@ -636,13 +641,13 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Sebastian Hodge",
     role: "FractalU instructor, Collaborative Drawing",
-    substack: "https://sebastianhodge.substack.com",
+    twitter: "https://x.com/SebasHodge",
     website: "https://sebastiancooperhodge.com",
+    instagram: "https://www.instagram.com/sebastianhodge",
   },
   {
     name: "Shantanu Bala",
     role: "FractalU instructor, Electronics 101",
-    website: "https://breadpad.com",
   },
   {
     name: "Shanthi Soans",
@@ -668,7 +673,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Sue Morrison",
     role: "FractalU instructor, Clown Through Mask",
-    website: "https://canadianclowning.com",
   },
   {
     name: "Surya Raghavendran",
