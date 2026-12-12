@@ -131,14 +131,18 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Aaron Williams",
     role: "Host, Fractal Brunch",
     twitter: "https://x.com/aaaronwill",
+    website: "https://awill.co/",
   },
   {
     name: "Alex Petralia",
     role: "FractalU instructor, SQL",
+    substack: "https://casewhenthen.substack.com/",
+    website: "https://alexpetralia.com/",
   },
   {
     name: "Alex Pinheiro",
     role: "FractalU instructor, Poker Strategy",
+    website: "https://bayesianpoker.com/about/",
   },
   {
     name: "Alicia Botero",
@@ -174,6 +178,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Anthony Castrio",
     role: "Host, Gardening on the Roof",
     twitter: "https://x.com/AnthonyCastrio",
+    website: "https://castrio.me/",
   },
   {
     name: "Anthony Rusignuolo",
@@ -254,6 +259,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Dagny Miller",
     role: "FractalU instructor, Tango",
+    website: "https://www.dagnymiller.com/",
     other: ["https://www.gothamtango.com/dagnyeran"],
   },
   {
@@ -267,6 +273,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Daniel Wu",
     role: "FractalU instructor, AI Research Lab",
+    substack: "https://danjwu.substack.com/",
+    website: "https://danjwu.com/",
     other: ["https://scholar.google.com/citations?user=xG9IFH8AAAAJ&hl=en"],
   },
   {
@@ -309,8 +317,9 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Francisco Carvalho (Xiq)",
-    role: "Host, AI for Collective Sensemaking Unconference; Community Archive Hackathon",
+    role: "Host, AI for Collective Sensemaking Unconference; [Community Archive Hackathon](https://www.community-archive.org/)",
     twitter: "https://x.com/exgenesis",
+    website: "https://francisco.garden/",
   },
   {
     name: "Han",
@@ -319,6 +328,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Ian Fisher",
     role: "FractalU instructor, Systems Programming",
+    website: "https://iafisher.com/",
   },
   {
     name: "Ian Howe",
@@ -424,6 +434,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "Co-founder, FractalU",
     twitter: "https://x.com/madhu___s",
     substack: "https://madhuu.substack.com/",
+    website: "https://madhusriram.com/",
   },
   {
     name: "Mark Estefanos",
@@ -444,6 +455,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Mercer Shavelson",
     role: "FractalU instructor, Relational Mindfulness",
+    website: "https://mercershavelson.bandcamp.com/",
   },
   {
     name: "Michael Tong",
@@ -568,6 +580,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Tyler Alterman",
     role: "Co-founder, FractalU",
     twitter: "https://x.com/TylerAlterman",
+    website: "https://tyleralterman.com/",
   },
   {
     name: "Ulysse Pence",
