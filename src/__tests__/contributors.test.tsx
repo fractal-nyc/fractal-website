@@ -20,8 +20,8 @@ function renderPeoplePage() {
 }
 
 describe("contributors data", () => {
-  it("lists 90 contributors, including the Fractal Brunch hosts", () => {
-    expect(CONTRIBUTORS).toHaveLength(90);
+  it("lists 91 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(91);
     const names = CONTRIBUTORS.map((person) => person.name);
     expect(names).toEqual(
       [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
@@ -63,6 +63,14 @@ describe("contributors data", () => {
     expect(names).not.toContain("Devlin Stark");
     expect(names).not.toContain("John Williams");
     expect(names).not.toContain("Ryan Zhuo");
+    expect(names.indexOf("Mark Estefanos")).toBeLessThan(names.indexOf("Maryann Bell"));
+    expect(names.indexOf("Maryann Bell")).toBeLessThan(names.indexOf("Mason Melead"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Maryann Bell")).toEqual({
+      name: "Maryann Bell",
+      role: "Host, Claude Squad",
+      twitter: "https://x.com/maremarebell",
+      instagram: "https://www.instagram.com/maremarebell",
+    });
     expect(CONTRIBUTORS.find((person) => person.name === "Bridget")?.role).toBe(
       "FractalU instructor, Poetry Through Persona",
     );
@@ -281,7 +289,7 @@ describe("Contributors page", () => {
     const contributors = screen.getByRole("heading", { level: 2, name: "Contributors" });
     expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    // Plain DOM lookups: 90 role queries are slow enough in jsdom to time out
+    // Plain DOM lookups: 91 role queries are slow enough in jsdom to time out
     // when the whole suite runs in parallel.
     const entries = Array.from(document.querySelectorAll("[data-contributor]"));
     expect(entries).toHaveLength(CONTRIBUTORS.length);
