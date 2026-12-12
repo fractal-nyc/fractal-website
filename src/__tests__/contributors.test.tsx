@@ -20,16 +20,29 @@ function renderPeoplePage() {
 }
 
 describe("contributors data", () => {
-  it("lists 90 contributors, including the Fractal Brunch hosts", () => {
-    expect(CONTRIBUTORS).toHaveLength(90);
+  it("lists 91 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(91);
     const names = CONTRIBUTORS.map((person) => person.name);
     expect(names).toEqual(
       [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
     );
     expect(names[0]).toBe("Aaron Williams");
     expect(names.at(-1)).toBe("Zachary Stephens");
-    expect(names.indexOf("Cece")).toBeLessThan(names.indexOf("Chandiran"));
-    expect(names.indexOf("Chandiran")).toBeLessThan(names.indexOf("Chris Kroenke"));
+    expect(names.indexOf("Cece")).toBeLessThan(names.indexOf("Chandiran Dhukkaram"));
+    expect(names.indexOf("Chandiran Dhukkaram")).toBeLessThan(names.indexOf("Chris Kroenke"));
+    expect(names).not.toContain("Chandiran");
+    expect(CONTRIBUTORS.find((person) => person.name === "Chandiran Dhukkaram")).toMatchObject({
+      role: "Host, SideQuest IRL",
+      twitter: "https://x.com/patxnoir",
+    });
+    expect(names.indexOf("Exa Viera")).toBeLessThan(names.indexOf("Francisco Carvalho (Xiq)"));
+    expect(names.indexOf("Francisco Carvalho (Xiq)")).toBeLessThan(names.indexOf("Han"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Francisco Carvalho (Xiq)")).toEqual({
+      name: "Francisco Carvalho (Xiq)",
+      role: "Host, AI for Collective Sensemaking Unconference; [Community Archive Hackathon](https://www.community-archive.org/)",
+      twitter: "https://x.com/exgenesis",
+      website: "https://francisco.garden/",
+    });
     expect(names.indexOf("Ulysses Chuang")).toBeLessThan(names.indexOf("Vangeline"));
     expect(names.indexOf("Vangeline")).toBeLessThan(names.indexOf("Zachary Stamp"));
     expect(CONTRIBUTORS.find((person) => person.name === "Aaron Williams")).toMatchObject({
@@ -114,6 +127,48 @@ describe("contributors data", () => {
       expect(new Set(labels).size).toBe(labels.length);
     }
   });
+
+  it("keeps the approved personal sites and existing public links", () => {
+    const hrefs = (name: string) =>
+      contributorLinks(CONTRIBUTORS.find((person) => person.name === name)!).map((link) => link.href);
+
+    expect(hrefs("Aaron Williams")).toEqual(["https://x.com/aaaronwill", "https://awill.co/"]);
+    expect(hrefs("Alex Petralia")).toEqual([
+      "https://casewhenthen.substack.com/",
+      "https://alexpetralia.com/",
+    ]);
+    expect(hrefs("Alex Pinheiro")).toEqual(["https://bayesianpoker.com/about/"]);
+    expect(hrefs("Anthony Castrio")).toEqual([
+      "https://x.com/AnthonyCastrio",
+      "https://castrio.me/",
+    ]);
+    expect(hrefs("Anthony Castrio").join(" ")).not.toContain("castrio.com");
+    expect(hrefs("Dagny Miller")).toEqual([
+      "https://www.dagnymiller.com/",
+      "https://www.gothamtango.com/dagnyeran",
+    ]);
+    expect(hrefs("Daniel Wu")).toEqual([
+      "https://danjwu.substack.com/",
+      "https://danjwu.com/",
+      "https://scholar.google.com/citations?user=xG9IFH8AAAAJ&hl=en",
+    ]);
+    expect(hrefs("Ian Fisher")).toEqual(["https://iafisher.com/"]);
+    expect(hrefs("Mercer Shavelson")).toEqual(["https://mercershavelson.bandcamp.com/"]);
+    expect(hrefs("Madhu Sriram")).toEqual([
+      "https://x.com/madhu___s",
+      "https://madhuu.substack.com/",
+      "https://madhusriram.com/",
+    ]);
+    expect(hrefs("Tyler Alterman")).toEqual([
+      "https://x.com/TylerAlterman",
+      "https://tyleralterman.com/",
+    ]);
+    expect(hrefs("Francisco Carvalho (Xiq)")).toEqual([
+      "https://x.com/exgenesis",
+      "https://francisco.garden/",
+    ]);
+    expect(hrefs("Francisco Carvalho (Xiq)")).not.toContain("https://www.community-archive.org/");
+  });
 });
 
 // Role queries walk the whole accessibility tree; with ~90 entries that is slow
@@ -176,6 +231,16 @@ describe("linked roles", () => {
     expect(merlins).toHaveAttribute(
       "href",
       "https://supernuclear.substack.com/p/case-study-merlins-place",
+    );
+    const archive = entry("Francisco Carvalho (Xiq)").querySelector("p a")!;
+    expect(archive).toHaveTextContent("Community Archive Hackathon");
+    expect(archive).toHaveAttribute("href", "https://www.community-archive.org/");
+    expect(entry("Francisco Carvalho (Xiq)").querySelector("p")).toHaveTextContent(
+      "Host, AI for Collective Sensemaking Unconference; Community Archive Hackathon",
+    );
+    expect(linkNamed("Francisco Carvalho (Xiq), Website")).toHaveAttribute(
+      "href",
+      "https://francisco.garden/",
     );
   });
 });
