@@ -238,7 +238,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Christine Shiba",
-    role: "Founder, [Cuties](https://cuties.app/community/fractal)",
+    role: "Founder, [Cuties](https://cuties.app/community/fractal/directory)",
     twitter: "https://x.com/christineist",
     substack: "https://christineist.substack.com/p/my-talking-points",
     website: "https://docs.google.com/document/d/1zl33fxKigWN4Hd1AWOxopuvzQZfPpMUwGTLbB07dXzU/edit?usp=sharing",

@@ -183,9 +183,9 @@ function linkNamed(prefix: string): HTMLAnchorElement {
 describe("linked roles", () => {
   it("splits a role into plain and linked parts", () => {
     expect(contributorRoleParts("Host, Fractal Brunch")).toEqual([{ text: "Host, Fractal Brunch" }]);
-    expect(contributorRoleParts("Founder, [Cuties](https://cuties.app/community/fractal)")).toEqual([
+    expect(contributorRoleParts("Founder, [Cuties](https://cuties.app/community/fractal/directory)")).toEqual([
       { text: "Founder, " },
-      { text: "Cuties", href: "https://cuties.app/community/fractal" },
+      { text: "Cuties", href: "https://cuties.app/community/fractal/directory" },
     ]);
     expect(contributorRoleText("Co-founder, [A](https://a.example) and [B](https://b.example)!")).toBe(
       "Co-founder, A and B!",
@@ -198,7 +198,7 @@ describe("linked roles", () => {
     expect(names.indexOf("Christine Shiba")).toBeLessThan(names.indexOf("Clara Wiest"));
     expect(CONTRIBUTORS.find((person) => person.name === "Christine Shiba")).toEqual({
       name: "Christine Shiba",
-      role: "Founder, [Cuties](https://cuties.app/community/fractal)",
+      role: "Founder, [Cuties](https://cuties.app/community/fractal/directory)",
       twitter: "https://x.com/christineist",
       substack: "https://christineist.substack.com/p/my-talking-points",
       website:
@@ -224,7 +224,7 @@ describe("linked roles", () => {
       )!;
     const cuties = entry("Christine Shiba").querySelector("p a")!;
     expect(cuties).toHaveTextContent("Cuties");
-    expect(cuties).toHaveAttribute("href", "https://cuties.app/community/fractal");
+    expect(cuties).toHaveAttribute("href", "https://cuties.app/community/fractal/directory");
     expect(entry("Christine Shiba").querySelector("p")).toHaveTextContent("Founder, Cuties");
     const merlins = entry("Ulysses Chuang").querySelector("p a")!;
     expect(merlins).toHaveTextContent("Merlin’s Place");
@@ -324,7 +324,7 @@ describe("Contributors page", () => {
     expect(section.textContent).toContain(
       "Fractal has an opt-in directory at Cuties. If you would like to make friends, date, or find collaborators, this is a good place to do that.",
     );
-    expect(linkNamed("Cuties")).toHaveAttribute("href", "https://cuties.app/community/fractal");
+    expect(linkNamed("Cuties")).toHaveAttribute("href", "https://cuties.app/community/fractal/directory");
 
     // Compact index: one column on phones, more columns as the viewport widens,
     // always in A–Z source order.

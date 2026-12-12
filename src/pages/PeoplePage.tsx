@@ -24,7 +24,7 @@ import {
 // in presentation attributes.
 const PEOPLE_DEEP = SECTIONS.people.deep;
 
-const CUTIES_URL = "https://cuties.app/community/fractal";
+const CUTIES_URL = "https://cuties.app/community/fractal/directory";
 
 /**
  * One contributor as a compact index entry: name with logo links on the first
