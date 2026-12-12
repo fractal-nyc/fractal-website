@@ -94,10 +94,7 @@ export function AddContributorPage() {
               />
               {sent ? (
                 <div data-contributor-form-state="sent">
-                  <h1 className="text-title text-center text-foreground">Thanks — we received it.</h1>
-                  <p className="text-body mt-4 text-center text-foreground">
-                    Priya will read this before anyone is added to the list.
-                  </p>
+                  <h1 className="text-title text-center text-foreground">Thanks for building Fractal 🚀</h1>
                   <p className="text-body mt-8 text-center">
                     <Link href="/people" className={BACK_LINK_CLASS}>Back to People</Link>
                   </p>

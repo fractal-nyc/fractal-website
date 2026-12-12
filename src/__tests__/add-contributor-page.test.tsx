@@ -94,8 +94,9 @@ describe("Add contributor page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "Thanks — we received it." })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Thanks for building Fractal 🚀" })).toBeInTheDocument();
     });
+    expect(screen.queryByText(/Priya/)).toBeNull();
     expect(screen.getByRole("link", { name: "Back to People" })).toHaveAttribute("href", "/people");
     expect(document.querySelector("[data-contributor-form-state='sent']")).toBeTruthy();
 
