@@ -443,6 +443,12 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "https://markestefanos.com/",
   },
   {
+    name: "Maryann Bell",
+    role: "Host, Claude Squad",
+    twitter: "https://x.com/maremarebell",
+    instagram: "https://www.instagram.com/maremarebell",
+  },
+  {
     name: "Mason Melead",
     role: "FractalU steward, 2026",
     twitter: "https://x.com/wigglybone",
@@ -515,10 +521,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Design an Agrarian Industrial Commune",
     twitter: "https://x.com/RonTuretzky",
     website: "https://www.communet.xyz/",
-  },
-  {
-    name: "Ryan Zhuo",
-    role: "FractalU instructor, Urban Cycling",
   },
   {
     name: "Samson Zhilyaev",

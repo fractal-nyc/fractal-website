@@ -62,6 +62,15 @@ describe("contributors data", () => {
     });
     expect(names).not.toContain("Devlin Stark");
     expect(names).not.toContain("John Williams");
+    expect(names).not.toContain("Ryan Zhuo");
+    expect(names.indexOf("Mark Estefanos")).toBeLessThan(names.indexOf("Maryann Bell"));
+    expect(names.indexOf("Maryann Bell")).toBeLessThan(names.indexOf("Mason Melead"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Maryann Bell")).toEqual({
+      name: "Maryann Bell",
+      role: "Host, Claude Squad",
+      twitter: "https://x.com/maremarebell",
+      instagram: "https://www.instagram.com/maremarebell",
+    });
     expect(CONTRIBUTORS.find((person) => person.name === "Bridget")?.role).toBe(
       "FractalU instructor, Poetry Through Persona",
     );
@@ -331,7 +340,7 @@ describe("Contributors page", () => {
     const cuties = screen.getByRole("heading", { level: 2, name: "Cuties" });
     const section = cuties.closest("section")!;
     expect(section.textContent).toContain(
-      "Fractal has an opt-in directory at Cuties. If you would like to make friends, date, or find collaborators, Cuties is a good place to do that.",
+      "Fractal has an opt-in directory on Cuties. If you would like to make friends, date, or find collaborators, Cuties is a good place to do that.",
     );
     const cutiesLinks = Array.from(section.querySelectorAll("a"));
     expect(cutiesLinks.map((link) => link.textContent)).toEqual(["Cuties", "Cuties"]);
