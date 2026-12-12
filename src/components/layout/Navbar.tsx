@@ -81,11 +81,12 @@ function SectionAnchor({
   );
 }
 
-// FRAC-32: Hide routes from every nav variant by deriving from the House data
-// model (`hideFromNavbar`). Non-house section links (e.g. "People", which has
-// a route but no House entry) are hidden via the explicit set below.
+// FRAC-32: Hide routes from the header nav variants by deriving from the House
+// data model (`hideFromNavbar`). Non-house section links (e.g. "People", which
+// has a route but no House entry) are omitted from those headers via the
+// explicit set below. People is still listed in the hamburger overlay.
 // To restore a house, flip its `hideFromNavbar` flag in src/data/houses.ts.
-// To restore a non-house link, remove its href from EXTRA_HIDDEN_HREFS.
+// To restore a non-house link in the header, remove its href from EXTRA_HIDDEN_HREFS.
 const EXTRA_HIDDEN_HREFS = new Set<string>(["/people"]);
 const visibleSectionLinks = sectionLinks.filter(
   (link) =>
@@ -103,10 +104,23 @@ const acceleratorSectionLink: SectionLink = {
   external: true,
 };
 const homeSectionLinks = [...visibleSectionLinks, acceleratorSectionLink];
-const overlaySectionLinks = homeSectionLinks;
+
+// People stays out of the desktop home header and the inner-page link row.
+// The hamburger overlay is the one nav list that includes it, directly after Events.
+const peopleSectionLink = sectionLinks.find((link) => link.href === "/people");
+if (!peopleSectionLink) {
+  throw new Error("People section link is missing from sectionLinks");
+}
+const eventsIndex = homeSectionLinks.findIndex((link) => link.href === "/events");
+const peopleInsertAt = eventsIndex === -1 ? homeSectionLinks.length : eventsIndex + 1;
+const overlaySectionLinks = [
+  ...homeSectionLinks.slice(0, peopleInsertAt),
+  peopleSectionLink,
+  ...homeSectionLinks.slice(peopleInsertAt),
+];
 
 // Inner-page navbar hides all remaining section links. The home page navbar
-// and the full-screen overlay menu still expose the visible sections.
+// exposes the visible sections. The overlay menu lists those plus People.
 const innerPageHiddenLinks = new Set([
   "Campus",
   "Co-Living",

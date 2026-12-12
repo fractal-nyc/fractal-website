@@ -14,8 +14,33 @@ vi.mock("@/components/three/FractalCityScene", () => ({
 
 import { Navbar } from "@/components/layout/Navbar";
 import { EDUCATION_ACCELERATOR } from "@/data/education";
-import { HOUSES } from "@/data/houses";
+import { HOUSES, SECTIONS } from "@/data/houses";
 import { OUTER_NAV_NODES } from "@/components/three/heroNavNodes";
+
+const HAMBURGER_LABELS = [
+  "Campus",
+  "Co-Living",
+  "Education",
+  "Events",
+  "People",
+  "Library",
+  "AI Accelerator",
+] as const;
+
+const DESKTOP_HEADER_LABELS = [
+  "Campus",
+  "Co-Living",
+  "Education",
+  "Events",
+  "Library",
+  "AI Accelerator",
+] as const;
+
+function cssColor(value: string) {
+  const probe = document.createElement("span");
+  probe.style.color = value;
+  return probe.style.color;
+}
 
 // ---------------------------------------------------------------------------
 // Helper: render the Navbar at a given route
@@ -105,10 +130,11 @@ describe("Inner page navbar", () => {
     renderNavbar("/co-living");
   });
 
-  it("should render all 5 visible section links by name (FRAC-161: Political Club + People hidden)", () => {
+  it("should render the header section names (FRAC-161: Political Club hidden; People is overlay-only)", () => {
     // Content port: Story folded into Home (no longer a nav link); Visit →
     // Co-Living, Publications → Library, and Education is the internal hub for
-    // Accelerator and FractalU.
+    // Accelerator and FractalU. People is in the hamburger overlay, not the
+    // inner-page header links.
     const expectedSections = [
       "Campus",
       "Co-Living",
@@ -122,12 +148,15 @@ describe("Inner page navbar", () => {
     }
   });
 
-  it("should NOT render Political Club, People, or Members in nav (FRAC-161)", () => {
+  it("should NOT render Political Club or Members in nav, and keeps People out of the header (FRAC-161)", () => {
     expect(screen.queryByText("Political Club")).toBeNull();
-    expect(screen.queryByText("People")).toBeNull();
     expect(screen.queryByText("Contributors")).toBeNull();
     expect(screen.queryByText("Member Home")).toBeNull();
     expect(screen.queryByText("Members")).toBeNull();
+    const header = document.querySelector("[data-site-navbar]");
+    expect(header).toBeTruthy();
+    expect(within(header as HTMLElement).queryByText("People")).toBeNull();
+    expect(screen.getByText("People")).toBeTruthy();
   });
 
   it("should NOT use Jacquard font styling on inner page nav links (FRAC-83 regression)", () => {
@@ -162,6 +191,7 @@ describe("Inner page navbar", () => {
       "Co-Living",
       "Education",
       "Events",
+      "People",
       "Library",
     ];
     const overlay = document.querySelector(".fixed.inset-0.z-40");
@@ -190,22 +220,26 @@ describe("Inner page navbar", () => {
     // addition to the navbar header's toggle button. Because the navbar header
     // sits above the overlay at z-50 and already switches its icon to X when
     // the menu is open, the overlay's extra close button produced two X's
-    // visible simultaneously. The overlay contains only the five visible
-    // section nav buttons and no additional close control.
+    // visible simultaneously. The overlay contains the six internal section
+    // nav buttons (including People) and no additional close control.
+    // AI Accelerator is an external anchor, not a button.
     const overlay = document.querySelector(".fixed.inset-0.z-40");
     expect(overlay).toBeTruthy();
     const buttons = overlay!.querySelectorAll("button");
-    expect(buttons.length).toBe(5);
+    expect(buttons.length).toBe(6);
   });
 
-  it("should expose all 5 visible sections via the overlay menu (FRAC-161)", () => {
+  it("should expose the hamburger sections via the overlay menu (FRAC-161)", () => {
     // Inner-page mobile/desktop headers delegate section navigation to the
-    // hamburger-triggered overlay. FRAC-161: overlay contains 5 buttons
-    // (Political Club + People hidden).
+    // hamburger-triggered overlay. Political Club stays hidden. People is the
+    // sixth internal button, between Events and Library.
     const overlay = document.querySelector(".fixed.inset-0.z-40");
     expect(overlay).toBeTruthy();
     const buttons = overlay!.querySelectorAll("button");
-    expect(buttons.length).toBe(5);
+    expect(buttons.length).toBe(6);
+    expect(Array.from(overlay!.querySelectorAll(".text-label"), (label) => label.textContent)).toEqual([
+      ...HAMBURGER_LABELS,
+    ]);
   });
 });
 
@@ -353,7 +387,7 @@ describe("AI Accelerator navigation", () => {
     renderNavbar("/");
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("header nav a"));
     expect(links.map((link) => link.textContent?.replace(/\s+/g, " "))).toEqual([
-      "Campus", "Co-Living", "Education", "Events", "Library", "AI Accelerator",
+      ...DESKTOP_HEADER_LABELS,
     ]);
     const accelerator = links.at(-1)!;
     expect(accelerator).toHaveAttribute("href", EDUCATION_ACCELERATOR.url);
@@ -375,7 +409,7 @@ describe("AI Accelerator navigation", () => {
       expect(toggle).toHaveAttribute("aria-expanded", "true");
       const menu = document.querySelector<HTMLElement>(".fixed.inset-0.z-40 nav")!;
       expect(Array.from(menu.children, (row) => row.querySelector(".text-label")?.textContent)).toEqual([
-        "Campus", "Co-Living", "Education", "Events", "Library", "AI Accelerator",
+        ...HAMBURGER_LABELS,
       ]);
       const accelerator = within(menu).getByRole("link", { name: /AI Accelerator/ });
       expect(accelerator).toBe(menu.lastElementChild);
@@ -390,6 +424,33 @@ describe("AI Accelerator navigation", () => {
       if (path !== "/") expect(document.querySelectorAll("header nav a")).toHaveLength(0);
     },
   );
+
+  it("lists People after Events with the People gold monogram and shared row styles", () => {
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 375 });
+    const { hook } = memoryLocation({ path: "/campus" });
+    render(<WouterRouter hook={hook}><Navbar /><LocationProbe /></WouterRouter>);
+    const mobileHeader = document.querySelector<HTMLElement>(".lg\\:hidden")!;
+    fireEvent.click(within(mobileHeader).getByRole("button", { name: "Open menu" }));
+    const menu = document.querySelector<HTMLElement>(".fixed.inset-0.z-40 nav")!;
+    const events = within(menu).getByRole("button", { name: /Events/ });
+    const people = within(menu).getByRole("button", { name: /People/ });
+    expect(people.previousElementSibling).toBe(events);
+    expect(people.nextElementSibling?.querySelector(".text-label")?.textContent).toBe("Library");
+    const monogram = people.querySelector("span");
+    expect(monogram?.textContent).toBe("P");
+    expect(monogram?.style.fontFamily).toContain("Jacquard 24");
+    expect(monogram?.style.color).toBe(cssColor(SECTIONS.people.accent));
+    expect(people.style.borderLeftColor).toBe(cssColor(SECTIONS.people.accent));
+    expect(people.style.borderLeftWidth).toBe("3px");
+    expect(people.style.borderLeftStyle).toBe("solid");
+    expect(people.className).toBe(events.className);
+    expect(people.className).toContain("hover:bg-foreground/5");
+    expect(people.className).toContain("active:bg-foreground/10");
+    expect(within(document.querySelector("[data-site-navbar]") as HTMLElement).queryByRole("link", { name: /People/ })).toBeNull();
+    fireEvent.click(people);
+    expect(screen.getByTestId("current-location")).toHaveTextContent("/people");
+    expect(screen.queryAllByRole("button", { name: "Close menu" })).toHaveLength(0);
+  });
 
   it("preserves internal menu navigation and closes the overlay", () => {
     const { hook } = memoryLocation({ path: "/" });

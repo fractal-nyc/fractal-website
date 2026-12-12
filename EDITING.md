@@ -57,6 +57,7 @@ If step 5 fails, tell Claude what's wrong — one round of correction is usually
   - Wordmark: *"Fractal" / "Collective"*.
   - Two corner blurbs: `LEFT_TEXT` (*"In 2021, our small group of friends…"*) and `RIGHT_TEXT` (*"we believe small groups…"*).
   - Section links are derived from `houses.ts` plus hard-coded Story and People entries.
+  - The hamburger overlay lists Campus, Co-Living, Education, Events, People, Library, and AI Accelerator. People is overlay-only; the desktop home header omits it.
 - **Footer** — `src/components/layout/Footer.tsx`
   - **No editable copy.** The visible footer (Discord CTA, wordmark, copyright) was removed. `Footer.tsx` now renders only an empty `<footer data-site-footer>` marker kept for `useBannerAboveFooter` — don't add copy here. The old *"Curious about Fractal?"* Discord + one-on-one-chat-with-Ian CTA now lives in the Homepage (`src/pages/Home.tsx`).
 - **Browser tab title & head metadata** — `index.html`. Also holds the font loading and image preloads (see [Asset swaps](#pattern-e--asset-swaps)).
