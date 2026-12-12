@@ -39,9 +39,9 @@ describe("Add contributor page", () => {
     expect(screen.getByLabelText("Contribution to Fractal")).toBeRequired();
     const links = screen.getByLabelText("Links (X, Twitter, Instagram, personal website etc)");
     expect(links).not.toBeRequired();
-    const email = screen.getByLabelText("Email");
-    expect(email).not.toBeRequired();
-    expect(email).toHaveAttribute("type", "email");
+    const contact = screen.getByLabelText("How can we contact you?");
+    expect(contact).not.toBeRequired();
+    expect(contact).toHaveAttribute("type", "text");
     expect(screen.getByLabelText("Anything else")).not.toBeRequired();
     expect(screen.getByRole("link", { name: "Back to People" })).toHaveAttribute("href", "/people");
     expect(document.title).toBe("Add yourself · People");
@@ -89,7 +89,7 @@ describe("Add contributor page", () => {
     fireEvent.change(screen.getByLabelText("Links (X, Twitter, Instagram, personal website etc)"), {
       target: { value: "https://ada.example" },
     });
-    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
+    fireEvent.change(screen.getByLabelText("How can we contact you?"), { target: { value: "ada@example.com" } });
     fireEvent.change(screen.getByLabelText("Anything else"), { target: { value: "Syllabus attached in spirit." } });
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
 
@@ -107,7 +107,7 @@ describe("Add contributor page", () => {
       name: " Ada Lovelace ",
       contribution: "Taught a FractalU class.",
       links: "https://ada.example",
-      email: "ada@example.com",
+      contact: "ada@example.com",
       notes: "Syllabus attached in spirit.",
       company: "",
     });

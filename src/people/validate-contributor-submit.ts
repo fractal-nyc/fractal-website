@@ -2,14 +2,14 @@ export const CONTRIBUTOR_BODY_MAX = 16_000;
 export const CONTRIBUTOR_NAME_MAX = 120;
 export const CONTRIBUTOR_CONTRIBUTION_MAX = 2_000;
 export const CONTRIBUTOR_LINKS_MAX = 500;
-export const CONTRIBUTOR_EMAIL_MAX = 200;
+export const CONTRIBUTOR_CONTACT_MAX = 200;
 export const CONTRIBUTOR_NOTES_MAX = 2_000;
 
 export interface ValidContributorInput {
   name: string;
   contribution: string;
   links: string;
-  email: string;
+  contact: string;
   notes: string;
   honeypot: boolean;
 }
@@ -33,9 +33,9 @@ export function validateContributorInput(value: unknown): ContributorInputResult
   const name = text(value.name);
   const contribution = text(value.contribution);
   const links = text(value.links);
-  const email = text(value.email);
+  const contact = text(value.contact);
   const notes = text(value.notes);
-  const parsed: ValidContributorInput = { name, contribution, links, email, notes, honeypot };
+  const parsed: ValidContributorInput = { name, contribution, links, contact, notes, honeypot };
 
   if (honeypot) return { ok: true, value: parsed };
   if (!name) return { ok: false, error: "Enter the name you want listed." };
@@ -45,7 +45,7 @@ export function validateContributorInput(value: unknown): ContributorInputResult
     return { ok: false, error: "That contribution is too long." };
   }
   if (links.length > CONTRIBUTOR_LINKS_MAX) return { ok: false, error: "That link is too long." };
-  if (email.length > CONTRIBUTOR_EMAIL_MAX) return { ok: false, error: "That email is too long." };
+  if (contact.length > CONTRIBUTOR_CONTACT_MAX) return { ok: false, error: "That contact is too long." };
   if (notes.length > CONTRIBUTOR_NOTES_MAX) return { ok: false, error: "Those notes are too long." };
   return { ok: true, value: parsed };
 }

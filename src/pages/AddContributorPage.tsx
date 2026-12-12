@@ -8,7 +8,7 @@ import { FractalPattern } from "@/components/ui/FractalPattern";
 import { SECTIONS } from "@/data/houses";
 import {
   CONTRIBUTOR_CONTRIBUTION_MAX,
-  CONTRIBUTOR_EMAIL_MAX,
+  CONTRIBUTOR_CONTACT_MAX,
   CONTRIBUTOR_LINKS_MAX,
   CONTRIBUTOR_NAME_MAX,
   CONTRIBUTOR_NOTES_MAX,
@@ -36,7 +36,7 @@ export function AddContributorPage() {
   const [name, setName] = useState("");
   const [contribution, setContribution] = useState("");
   const [links, setLinks] = useState("");
-  const [email, setEmail] = useState("");
+  const [contact, setContact] = useState("");
   const [notes, setNotes] = useState("");
   const [company, setCompany] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +49,7 @@ export function AddContributorPage() {
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const parsed = validateContributorInput({ name, contribution, links, email, notes, company });
+    const parsed = validateContributorInput({ name, contribution, links, contact, notes, company });
     if (!parsed.ok) {
       setError(parsed.error);
       return;
@@ -60,7 +60,7 @@ export function AddContributorPage() {
       const response = await fetch("/api/contributor-submit", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, contribution, links, email, notes, company }),
+        body: JSON.stringify({ name, contribution, links, contact, notes, company }),
       });
       if (response.ok) {
         setSent(true);
@@ -163,15 +163,15 @@ export function AddContributorPage() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="contributor-email" className="text-label text-foreground">Email</label>
+                      <label htmlFor="contributor-contact" className="text-label text-foreground">How can we contact you?</label>
                       <input
-                        id="contributor-email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        maxLength={CONTRIBUTOR_EMAIL_MAX}
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
+                        id="contributor-contact"
+                        name="contact"
+                        type="text"
+                        autoComplete="off"
+                        maxLength={CONTRIBUTOR_CONTACT_MAX}
+                        value={contact}
+                        onChange={(event) => setContact(event.target.value)}
                         className={FIELD_CLASS}
                       />
                     </div>
