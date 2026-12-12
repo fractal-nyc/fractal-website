@@ -1,8 +1,8 @@
-import { CONTRIBUTOR_BODY_MAX, validateContributorInput } from "./validate-contributor-submit";
+import { CONTRIBUTOR_BODY_MAX, validateContributorInput } from "./validate-contributor-submit.js";
 import {
   storeContributorSubmission,
   type ContributorSubmissionRecord,
-} from "./store-contributor-submission";
+} from "./store-contributor-submission.js";
 
 export const CONTRIBUTOR_SUBMIT_TIMEOUT_MS = 5_000;
 

@@ -51,6 +51,21 @@ describe("contributor submit function", () => {
     expect(spa?.source).toContain("api(?:/|$)");
     expect("/api/contributor-submit".match(new RegExp(`^${spa?.source}$`))).toBeNull();
 
+    // Vercel compiles these to Node ESM. Extensionless relative imports throw
+    // ERR_MODULE_NOT_FOUND at /api/contributor-submit on nodejs24.x.
+    const relativeImports = /from\s+["'](\.[^"']+)["']/g;
+    for (const file of [
+      "api/contributor-submit.ts",
+      "src/people/handle-contributor-submit.ts",
+      "src/people/store-contributor-submission.ts",
+      "src/people/validate-contributor-submit.ts",
+    ]) {
+      const source = readFileSync(resolve(process.cwd(), file), "utf8");
+      for (const match of source.matchAll(relativeImports)) {
+        expect(match[1], file).toMatch(/\.js$/);
+      }
+    }
+
     const response = await contributorSubmitFunction.fetch(post({
       company: "spam",
       name: "Bot",
