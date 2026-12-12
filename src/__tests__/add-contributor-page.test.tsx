@@ -36,7 +36,7 @@ describe("Add contributor page", () => {
     expect(document.querySelector("[data-sector-name]")?.textContent).toBe("People");
     expect(screen.getByRole("main")).toHaveClass("bg-section-people", "text-foreground");
     expect(screen.getByLabelText("Name")).toBeRequired();
-    expect(screen.getByLabelText("How you contributed to Fractal")).toBeRequired();
+    expect(screen.getByLabelText("Contribution to Fractal")).toBeRequired();
     const links = screen.getByLabelText("Links (X, Twitter, Instagram, personal website etc)");
     expect(links).not.toBeRequired();
     const email = screen.getByLabelText("Email");
@@ -58,7 +58,7 @@ describe("Add contributor page", () => {
     expect(window.innerWidth).toBe(375);
     expect(form).toHaveClass("flex-col", "w-full");
     expect(screen.getByLabelText("Name")).toHaveClass("w-full");
-    expect(screen.getByLabelText("How you contributed to Fractal")).toHaveClass("w-full");
+    expect(screen.getByLabelText("Contribution to Fractal")).toHaveClass("w-full");
     expect(screen.getByRole("button", { name: "Submit" })).toBeVisible();
   });
 
@@ -83,7 +83,7 @@ describe("Add contributor page", () => {
     renderForm();
 
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: " Ada Lovelace " } });
-    fireEvent.change(screen.getByLabelText("How you contributed to Fractal"), {
+    fireEvent.change(screen.getByLabelText("Contribution to Fractal"), {
       target: { value: "Taught a FractalU class." },
     });
     fireEvent.change(screen.getByLabelText("Links (X, Twitter, Instagram, personal website etc)"), {
@@ -119,7 +119,7 @@ describe("Add contributor page", () => {
     }, 502)));
     renderForm();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Ada Lovelace" } });
-    fireEvent.change(screen.getByLabelText("How you contributed to Fractal"), {
+    fireEvent.change(screen.getByLabelText("Contribution to Fractal"), {
       target: { value: "Taught a class." },
     });
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));

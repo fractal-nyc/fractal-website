@@ -137,7 +137,7 @@ export function AddContributorPage() {
                     </div>
                     <div>
                       <label htmlFor="contributor-contribution" className="text-label text-foreground">
-                        How you contributed to Fractal
+                        Contribution to Fractal
                       </label>
                       <textarea
                         id="contributor-contribution"
