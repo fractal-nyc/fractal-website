@@ -155,6 +155,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Allegra Rosenberg",
     role: "FractalU instructor, Intro to Genealogy",
+    substack: "https://tchotchke.substack.com",
   },
   {
     name: "Allie Leilani Boenig",
@@ -216,7 +217,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, How to Make Things Happen",
   },
   {
-    name: "Bridget",
+    name: "Bridget MacAvoy",
     role: "FractalU instructor, Poetry Through Persona",
     twitter: "https://x.com/personarotator",
   },
@@ -346,8 +347,17 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     instagram: "https://instagram.com/defnotacactus",
   },
   {
+    name: "Isaac Rose-Berman",
+    role: "FractalU instructor, Optimal Decision Making in Gambling and Life",
+    twitter: "https://x.com/roundrobin42",
+    substack: "https://howgamblingworks.substack.com",
+    website: "https://www.isaacroseberman.com",
+  },
+  {
     name: "Ivy Zhang",
     role: "FractalU instructor, Intro to Evolutionary Computation",
+    twitter: "https://x.com/_ivyzhang",
+    website: "https://ivyzhang.me",
   },
   {
     name: "Jake Zegil",
@@ -357,6 +367,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Jakob Wolski (Kuba)",
     role: "FractalU instructor, Humans at Play",
+    website: "https://www.humanatplay.com",
   },
   {
     name: "James Hunt",
@@ -389,6 +400,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Jocelyn Orante",
     role: "FractalU instructor, Transform Your Space: Interior Design Sprint",
+    substack: "https://joceorante.substack.com",
+    website: "https://www.jocelynorante.com",
   },
   {
     name: "Julianna Roberts",
@@ -427,6 +440,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Kyle Barnes",
     role: "FractalU instructor, Becoming Creature",
+    website: "https://www.kylebarn.es",
+    other: ["https://buttondown.com/moon-bulletin/archive/"],
   },
   {
     name: "Laeo Crnkovic-Rubsamen",
@@ -456,10 +471,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Lukas Steinbock",
     role: "FractalU instructor, US Health Insurance 101",
+    twitter: "https://x.com/lukassteinbock",
+    substack: "https://thetakeoff.substack.com",
   },
   {
     name: "Madeline Griswold",
     role: "FractalU instructor, Launching a Tech Product from 0 to 1",
+    twitter: "https://x.com/MadelineGris",
+    website: "https://madelinegriswold.com",
   },
   {
     name: "Madhu Sriram",
@@ -487,8 +506,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "https://masonmelead.com/",
   },
   {
-    name: "Max and Isaac",
-    role: "FractalU instructors, Optimal Decision Making in Gambling and Life",
+    name: "Max Chiswick",
+    role: "FractalU instructor, Optimal Decision Making in Gambling and Life",
   },
   {
     name: "Max Nichols",
@@ -541,11 +560,15 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Parth Agrawal",
     role: "Host, HCI Club",
+    twitter: "https://x.com/mr_samosaman",
+    substack: "https://substack.com/@mrsamosa",
+    website: "https://parth.ing",
   },
   {
     name: "Pavitthra Pandurangan",
     role: "FractalU instructor, Serious Comedy",
     twitter: "https://x.com/pav_light",
+    substack: "https://chaosophia.substack.com",
     website: "https://pavitthra.com",
   },
   {
@@ -561,6 +584,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Ricki Heicklen",
     role: "FractalU instructor, Quantitative Trading Bootcamp",
+    twitter: "https://x.com/tradegal_",
+    substack: "https://bayesshammai.substack.com",
   },
   {
     name: "Robert Hart",
@@ -584,6 +609,9 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Sam Andrews",
     role: "FractalU instructor, Transform Your Space: Interior Design Sprint",
     twitter: "https://x.com/_samand_",
+    substack: "https://analogsam.substack.com",
+    website: "https://samantha-andrews.com",
+    other: ["https://www.youtube.com/@SamanthaAndrews"],
   },
   {
     name: "Samson Zhilyaev",
@@ -609,6 +637,8 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Sebastian Hodge",
     role: "FractalU instructor, Collaborative Drawing",
+    website: "https://sebastiancooperhodge.com",
+    instagram: "https://www.instagram.com/sebastianhodge",
   },
   {
     name: "Shantanu Bala",
