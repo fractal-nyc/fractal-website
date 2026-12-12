@@ -517,10 +517,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "https://www.communet.xyz/",
   },
   {
-    name: "Ryan Zhuo",
-    role: "FractalU instructor, Urban Cycling",
-  },
-  {
     name: "Samson Zhilyaev",
     role: "FractalU instructor, Exploring Bodywork",
   },

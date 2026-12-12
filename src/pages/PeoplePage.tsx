@@ -154,7 +154,7 @@ export function PeoplePage() {
             <div className="mx-auto w-full max-w-2xl lg:max-w-[34rem] xl:max-w-2xl">
             <h2 className="text-title text-foreground mb-4">Cuties</h2>
             <p className="text-body text-foreground">
-              Fractal has an opt-in directory at{" "}
+              Fractal has an opt-in directory on{" "}
               <OutboundLink href={CUTIES_URL} variant="inline" accessibleName="Cuties">Cuties</OutboundLink>{". If you would like to make friends, date, or find collaborators, "}<OutboundLink href={CUTIES_URL} variant="inline" accessibleName="Cuties">Cuties</OutboundLink>{" is a good place to do that."}
             </p>
             </div>
