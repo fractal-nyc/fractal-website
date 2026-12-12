@@ -402,7 +402,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Transform Your Space: Interior Design Sprint",
     substack: "https://joceorante.substack.com",
     website: "https://www.jocelynorante.com",
-    instagram: "https://www.instagram.com/jocemakes",
   },
   {
     name: "Julianna Roberts",
@@ -442,7 +441,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     name: "Kyle Barnes",
     role: "FractalU instructor, Becoming Creature",
     website: "https://www.kylebarn.es",
-    other: ["https://buttondown.com/moon-bulletin"],
+    other: ["https://buttondown.com/moon-bulletin/archive/"],
   },
   {
     name: "Laeo Crnkovic-Rubsamen",
@@ -612,10 +611,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     twitter: "https://x.com/_samand_",
     substack: "https://analogsam.substack.com",
     website: "https://samantha-andrews.com",
-    other: [
-      "https://www.youtube.com/@SamanthaAndrews",
-      "https://buttondown.com/samantha-andrews",
-    ],
+    other: ["https://www.youtube.com/@SamanthaAndrews"],
   },
   {
     name: "Samson Zhilyaev",
@@ -641,7 +637,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Sebastian Hodge",
     role: "FractalU instructor, Collaborative Drawing",
-    twitter: "https://x.com/SebasHodge",
     website: "https://sebastiancooperhodge.com",
     instagram: "https://www.instagram.com/sebastianhodge",
   },

@@ -220,11 +220,10 @@ describe("contributors data", () => {
     expect(hrefs("Jocelyn Orante")).toEqual([
       "https://joceorante.substack.com",
       "https://www.jocelynorante.com",
-      "https://www.instagram.com/jocemakes",
     ]);
     expect(hrefs("Kyle Barnes")).toEqual([
       "https://www.kylebarn.es",
-      "https://buttondown.com/moon-bulletin",
+      "https://buttondown.com/moon-bulletin/archive/",
     ]);
     expect(hrefs("Lukas Steinbock")).toEqual([
       "https://x.com/lukassteinbock",
@@ -254,16 +253,17 @@ describe("contributors data", () => {
       "https://analogsam.substack.com",
       "https://samantha-andrews.com",
       "https://www.youtube.com/@SamanthaAndrews",
-      "https://buttondown.com/samantha-andrews",
     ]);
-    for (const name of ["Kyle Barnes", "Sam Andrews"]) {
-      const newsletter = contributorLinks(CONTRIBUTORS.find((person) => person.name === name)!).find((link) =>
+    expect(
+      contributorLinks(CONTRIBUTORS.find((person) => person.name === "Kyle Barnes")!).find((link) =>
         link.href.includes("buttondown.com"),
-      );
-      expect(newsletter).toMatchObject({ label: "buttondown.com", kind: "website" });
-    }
+      ),
+    ).toMatchObject({
+      href: "https://buttondown.com/moon-bulletin/archive/",
+      label: "buttondown.com",
+      kind: "website",
+    });
     expect(hrefs("Sebastian Hodge")).toEqual([
-      "https://x.com/SebasHodge",
       "https://sebastiancooperhodge.com",
       "https://www.instagram.com/sebastianhodge",
     ]);
