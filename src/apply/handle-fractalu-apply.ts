@@ -1,9 +1,9 @@
-import type { FractalUCatalog } from "../data/fractalu";
-import { isSafeFractalUUrl } from "../content/normalize-fractalu";
-import { APPLY_BODY_MAX, validateApplyInput } from "./validate-apply-input";
-import { resolveFractalUCatalog } from "./resolve-fractalu-catalog";
-import { lookupWelcomeContact, rememberWelcomedContact, sendFractaluWelcome, type WelcomeContactState, type WelcomeSend } from "./send-fractalu-welcome";
-import { storeFractaluSignup, type FractalUSignupRecord } from "./store-fractalu-signup";
+import type { FractalUCatalog } from "../data/fractalu.js";
+import { isSafeFractalUUrl } from "../content/normalize-fractalu.js";
+import { APPLY_BODY_MAX, validateApplyInput } from "./validate-apply-input.js";
+import { resolveFractalUCatalog } from "./resolve-fractalu-catalog.js";
+import { lookupWelcomeContact, rememberWelcomedContact, sendFractaluWelcome, type WelcomeContactState, type WelcomeSend } from "./send-fractalu-welcome.js";
+import { storeFractaluSignup, type FractalUSignupRecord } from "./store-fractalu-signup.js";
 
 const STEP_TIMEOUT_MS = 5_000;
 

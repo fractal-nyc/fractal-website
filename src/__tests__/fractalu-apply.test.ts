@@ -49,6 +49,25 @@ describe("FractalU apply function", () => {
     const spa = vercel.rewrites.find((rewrite) => rewrite.destination === "/index.html");
     expect(spa?.source).toContain("api(?:/|$)");
     expect("/api/fractalu-apply".match(new RegExp(`^${spa?.source}$`))).toBeNull();
+
+    // Vercel compiles this route to Node ESM. Extensionless relative imports
+    // throw ERR_MODULE_NOT_FOUND on nodejs24.x, including the catalog modules
+    // the handler loads.
+    const relativeImports = /from\s+["'](\.[^"']+)["']/g;
+    for (const file of [
+      "api/fractalu-apply.ts",
+      "src/apply/handle-fractalu-apply.ts",
+      "src/apply/resolve-fractalu-catalog.ts",
+      "src/apply/send-fractalu-welcome.ts",
+      "src/apply/store-fractalu-signup.ts",
+      "src/apply/validate-apply-input.ts",
+      "src/sanity/load-fractalu.ts",
+    ]) {
+      const source = readFileSync(resolve(process.cwd(), file), "utf8");
+      for (const match of source.matchAll(relativeImports)) {
+        expect(match[1], file).toMatch(/\.(js|json)$/);
+      }
+    }
   });
 
   it("sends one welcome email, records the signup, and returns the teacher's form", async () => {
