@@ -20,8 +20,8 @@ function renderPeoplePage() {
 }
 
 describe("contributors data", () => {
-  it("lists 91 contributors, including the Fractal Brunch hosts", () => {
-    expect(CONTRIBUTORS).toHaveLength(91);
+  it("lists 110 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(110);
     const names = CONTRIBUTORS.map((person) => person.name);
     expect(names).toEqual(
       [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
@@ -42,7 +42,10 @@ describe("contributors data", () => {
       twitter: "https://x.com/patxnoir",
     });
     expect(names.indexOf("Exa Viera")).toBeLessThan(names.indexOf("Francisco Carvalho (Xiq)"));
-    expect(names.indexOf("Francisco Carvalho (Xiq)")).toBeLessThan(names.indexOf("Han"));
+    expect(names.indexOf("Francisco Carvalho (Xiq)")).toBeLessThan(names.indexOf("Han Murphy"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Han Murphy")?.role).toBe(
+      "FractalU instructor, Generative Poetry",
+    );
     expect(CONTRIBUTORS.find((person) => person.name === "Francisco Carvalho (Xiq)")).toEqual({
       name: "Francisco Carvalho (Xiq)",
       role: "Host, AI for Collective Sensemaking Unconference; [Community Archive](https://www.community-archive.org/) Hackathon",
@@ -63,6 +66,11 @@ describe("contributors data", () => {
     expect(names).not.toContain("Devlin Stark");
     expect(names).not.toContain("John Williams");
     expect(names).not.toContain("Ryan Zhuo");
+    expect(names).not.toContain("Vie Cantara-Blake");
+    expect(names).not.toContain("Mars Holscher");
+    expect(names).not.toContain("Cawley");
+    expect(names).not.toContain("Nicole Ruiz");
+    expect(names).not.toContain("Doug Browne");
     expect(names.indexOf("Mark Estefanos")).toBeLessThan(names.indexOf("Maryann Bell"));
     expect(names.indexOf("Maryann Bell")).toBeLessThan(names.indexOf("Mason Melead"));
     expect(CONTRIBUTORS.find((person) => person.name === "Maryann Bell")).toEqual({
@@ -183,6 +191,11 @@ describe("contributors data", () => {
       "https://francisco.garden/",
     ]);
     expect(hrefs("Francisco Carvalho (Xiq)")).not.toContain("https://www.community-archive.org/");
+    expect(hrefs("Pavitthra Pandurangan")).toEqual([
+      "https://x.com/pav_light",
+      "https://pavitthra.com",
+    ]);
+    expect(hrefs("Sam Andrews")).toEqual(["https://x.com/_samand_"]);
   });
 });
 
@@ -289,7 +302,7 @@ describe("Contributors page", () => {
     const contributors = screen.getByRole("heading", { level: 2, name: "Contributors" });
     expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    // Plain DOM lookups: 91 role queries are slow enough in jsdom to time out
+    // Plain DOM lookups: 110 role queries are slow enough in jsdom to time out
     // when the whole suite runs in parallel.
     const entries = Array.from(document.querySelectorAll("[data-contributor]"));
     expect(entries).toHaveLength(CONTRIBUTORS.length);

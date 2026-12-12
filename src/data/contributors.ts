@@ -134,6 +134,10 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "https://awill.co/",
   },
   {
+    name: "Alejandro Pumarejo",
+    role: "FractalU instructor, Short Stories: Formal Possibilities",
+  },
+  {
     name: "Alex Petralia",
     role: "FractalU instructor, SQL",
     substack: "https://casewhenthen.substack.com/",
@@ -147,6 +151,10 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Alicia Botero",
     role: "Co-founder, FractalU",
+  },
+  {
+    name: "Allegra Rosenberg",
+    role: "FractalU instructor, Intro to Genealogy",
   },
   {
     name: "Allie Leilani Boenig",
@@ -322,7 +330,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "https://francisco.garden/",
   },
   {
-    name: "Han",
+    name: "Han Murphy",
     role: "FractalU instructor, Generative Poetry",
   },
   {
@@ -338,9 +346,17 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     instagram: "https://instagram.com/defnotacactus",
   },
   {
+    name: "Ivy Zhang",
+    role: "FractalU instructor, Intro to Evolutionary Computation",
+  },
+  {
     name: "Jake Zegil",
     role: "Co-founder, Fractal Bootcamp",
     twitter: "https://x.com/JakeZegil",
+  },
+  {
+    name: "Jakob Wolski (Kuba)",
+    role: "FractalU instructor, Humans at Play",
   },
   {
     name: "James Hunt",
@@ -369,6 +385,10 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Intro to Filmmaking",
     twitter: "https://x.com/beana_tweets",
     website: "https://jinazhao.com/",
+  },
+  {
+    name: "Jocelyn Orante",
+    role: "FractalU instructor, Transform Your Space: Interior Design Sprint",
   },
   {
     name: "Julianna Roberts",
@@ -405,6 +425,10 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     substack: "https://indiancooking.substack.com/",
   },
   {
+    name: "Kyle Barnes",
+    role: "FractalU instructor, Becoming Creature",
+  },
+  {
     name: "Laeo Crnkovic-Rubsamen",
     role: "FractalU instructor, Constitutional Law",
     twitter: "https://x.com/laeo_cr",
@@ -430,6 +454,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "https://liamrosen.com/",
   },
   {
+    name: "Lukas Steinbock",
+    role: "FractalU instructor, US Health Insurance 101",
+  },
+  {
+    name: "Madeline Griswold",
+    role: "FractalU instructor, Launching a Tech Product from 0 to 1",
+  },
+  {
     name: "Madhu Sriram",
     role: "Co-founder, FractalU",
     twitter: "https://x.com/madhu___s",
@@ -453,6 +485,18 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU steward, 2026",
     twitter: "https://x.com/wigglybone",
     website: "https://masonmelead.com/",
+  },
+  {
+    name: "Max and Isaac",
+    role: "FractalU instructors, Optimal Decision Making in Gambling and Life",
+  },
+  {
+    name: "Max Nichols",
+    role: "FractalU instructor, Economics of Community",
+  },
+  {
+    name: "Maya Pandurangan",
+    role: "FractalU instructor, Freeform Crochet",
   },
   {
     name: "Mel Brand",
@@ -495,6 +539,16 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "Instructor, Fractal Bootcamp",
   },
   {
+    name: "Parth Agrawal",
+    role: "Host, HCI Club",
+  },
+  {
+    name: "Pavitthra Pandurangan",
+    role: "FractalU instructor, Serious Comedy",
+    twitter: "https://x.com/pav_light",
+    website: "https://pavitthra.com",
+  },
+  {
     name: "Priya Rose",
     role: "Co-founder, Fractal",
     twitter: "https://x.com/Prigoose",
@@ -503,6 +557,10 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Regan Ferrell",
     role: "FractalU instructor, Mission-Driven Money",
+  },
+  {
+    name: "Ricki Heicklen",
+    role: "FractalU instructor, Quantitative Trading Bootcamp",
   },
   {
     name: "Robert Hart",
@@ -521,6 +579,11 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Design an Agrarian Industrial Commune",
     twitter: "https://x.com/RonTuretzky",
     website: "https://www.communet.xyz/",
+  },
+  {
+    name: "Sam Andrews",
+    role: "FractalU instructor, Transform Your Space: Interior Design Sprint",
+    twitter: "https://x.com/_samand_",
   },
   {
     name: "Samson Zhilyaev",
@@ -544,6 +607,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "https://www.sashamanu.com/",
   },
   {
+    name: "Sebastian Hodge",
+    role: "FractalU instructor, Collaborative Drawing",
+  },
+  {
+    name: "Shantanu Bala",
+    role: "FractalU instructor, Electronics 101",
+  },
+  {
     name: "Shanthi Soans",
     role: "FractalU instructor, Design an Agrarian Industrial Commune",
     twitter: "https://x.com/evodevotee",
@@ -559,6 +630,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Rewrite Your Personal Narrative; Social Climbers",
     substack: "https://substack.com/@stephenthomaswriter",
     website: "https://stephenthomaswriter.com/",
+  },
+  {
+    name: "Stephen Webster",
+    role: "Host, Bible and Classics Reading Group",
+  },
+  {
+    name: "Sue Morrison",
+    role: "FractalU instructor, Clown Through Mask",
   },
   {
     name: "Surya Raghavendran",
