@@ -685,7 +685,6 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Tina He",
     role: "Host, SideQuest IRL",
-    website: "https://tina-he.com",
   },
   {
     name: "Tyler Alterman",
