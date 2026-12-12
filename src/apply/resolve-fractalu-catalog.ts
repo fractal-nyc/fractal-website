@@ -1,7 +1,7 @@
-import type { FractalUCatalog } from "../data/fractalu";
-import { FRACTALU_CATALOG } from "../data/fractalu";
-import { getSanityPublicConfig } from "../sanity/env";
-import { loadPublishedFractalUCatalog } from "../sanity/load-fractalu";
+import type { FractalUCatalog } from "../data/fractalu.js";
+import { FRACTALU_CATALOG } from "../data/fractalu.js";
+import { getSanityPublicConfig } from "../sanity/env.js";
+import { loadPublishedFractalUCatalog } from "../sanity/load-fractalu.js";
 
 /**
  * Same lookup the Education page uses: published Sanity catalog when it is

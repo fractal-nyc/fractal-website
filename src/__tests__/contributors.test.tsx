@@ -253,13 +253,15 @@ describe("linked roles", () => {
 });
 
 describe("contributor note", () => {
-  it("closes the list with an untitled, unlinked note on how to be added", () => {
+  it("closes the list with an untitled note that links to the contributor form", () => {
     renderPeoplePage();
     const note = document.querySelector("[data-contributor-note]")!;
     expect(note.textContent?.replace(/\s+/g, " ").trim()).toBe(
-      "If you are a Fractal contributor and want to be added to the list, message Priya. There are literally hundreds of you, so I just started by having my AI agent gather the most legible contributors — instructors, and hosts with >10 events.",
+      "If you are a Fractal contributor and want to be added to the list, fill out this form. There are literally hundreds of you, so we just started by having an AI agent gather the most legible contributors — instructors, and hosts with >10 events.",
     );
-    expect(note.querySelector("a")).toBeNull();
+    const formLink = note.querySelector("a");
+    expect(formLink).toHaveAttribute("href", "/people/add");
+    expect(formLink).toHaveTextContent("fill out this form");
     expect(note.parentElement?.parentElement?.querySelector(".text-label")).toBeNull();
     const list = document.querySelector("[data-contributor-list]")!;
     expect(list.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -329,9 +331,13 @@ describe("Contributors page", () => {
     const cuties = screen.getByRole("heading", { level: 2, name: "Cuties" });
     const section = cuties.closest("section")!;
     expect(section.textContent).toContain(
-      "Fractal has an opt-in directory at Cuties. If you would like to make friends, date, or find collaborators, this is a good place to do that.",
+      "Fractal has an opt-in directory at Cuties. If you would like to make friends, date, or find collaborators, Cuties is a good place to do that.",
     );
-    expect(linkNamed("Cuties")).toHaveAttribute("href", "https://cuties.app/community/fractal/directory");
+    const cutiesLinks = Array.from(section.querySelectorAll("a"));
+    expect(cutiesLinks.map((link) => link.textContent)).toEqual(["Cuties", "Cuties"]);
+    for (const link of cutiesLinks) {
+      expect(link).toHaveAttribute("href", "https://cuties.app/community/fractal/directory");
+    }
 
     // Compact index: one column on phones, more columns as the viewport widens,
     // always in A–Z source order.

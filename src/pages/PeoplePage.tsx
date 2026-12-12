@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { useRef } from "react";
+import { Link } from "wouter";
 import { useBannerAboveFooter } from "@/hooks/useBannerAboveFooter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -25,6 +26,9 @@ import {
 const PEOPLE_DEEP = SECTIONS.people.deep;
 
 const CUTIES_URL = "https://cuties.app/community/fractal/directory";
+
+const NOTE_LINK_CLASS =
+  "rounded-sm font-sans underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--component-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /**
  * One contributor as a compact index entry: name with logo links on the first
@@ -139,10 +143,8 @@ export function PeoplePage() {
             </ul>
             <CalloutCard className="mt-10 md:mt-12">
               <p data-contributor-note>
-                If you are a Fractal contributor and want to be added to the
-                list, message Priya. There are literally hundreds of you, so I
-                just started by having my AI agent gather the most legible
-                contributors — instructors, and hosts with &gt;10 events.
+                If you are a Fractal contributor and want to be added to the list,{" "}
+                <Link href="/people/add" className={NOTE_LINK_CLASS}>fill out this form</Link>{". There are literally hundreds of you, so we just started by having an AI agent gather the most legible contributors — instructors, and hosts with >10 events."}
               </p>
             </CalloutCard>
             </div>
@@ -153,15 +155,7 @@ export function PeoplePage() {
             <h2 className="text-title text-foreground mb-4">Cuties</h2>
             <p className="text-body text-foreground">
               Fractal has an opt-in directory at{" "}
-              <OutboundLink
-                href={CUTIES_URL}
-                variant="inline"
-                accessibleName="Cuties"
-              >
-                Cuties
-              </OutboundLink>
-              . If you would like to make friends, date, or find collaborators,
-              this is a good place to do that.
+              <OutboundLink href={CUTIES_URL} variant="inline" accessibleName="Cuties">Cuties</OutboundLink>{". If you would like to make friends, date, or find collaborators, "}<OutboundLink href={CUTIES_URL} variant="inline" accessibleName="Cuties">Cuties</OutboundLink>{" is a good place to do that."}
             </p>
             </div>
           </section>
