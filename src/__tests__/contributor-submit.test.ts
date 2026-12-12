@@ -37,7 +37,7 @@ const submission = {
   name: "Ada Lovelace",
   contribution: "Taught a FractalU class on analytical engines.",
   links: "https://ada.example",
-  contact: "ada@example.com",
+  email: "ada@example.com",
   notes: "Happy to share a syllabus.",
 };
 
@@ -81,7 +81,7 @@ describe("contributor submit function", () => {
               { name: "Name", value: submission.name },
               { name: "Contribution", value: submission.contribution },
               { name: "Links", value: submission.links },
-              { name: "Contact", value: submission.contact },
+              { name: "Email", value: submission.email },
               { name: "Notes", value: submission.notes },
             ],
           },
@@ -106,7 +106,7 @@ describe("contributor submit function", () => {
       { name: "Name", value: "Ada Lovelace" },
       { name: "Contribution", value: "Hosted a series." },
       { name: "Links", value: "—" },
-      { name: "Contact", value: "—" },
+      { name: "Email", value: "—" },
       { name: "Notes", value: "—" },
     ]);
   });

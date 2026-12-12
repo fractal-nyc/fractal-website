@@ -45,7 +45,7 @@ export function contributorDiscordMessage(record: ContributorSubmissionRecord): 
           { name: "Name", value: clip(record.name) },
           { name: "Contribution", value: clip(record.contribution) },
           { name: "Links", value: clip(record.links || "—") },
-          { name: "Contact", value: clip(record.contact || "—") },
+          { name: "Email", value: clip(record.email || "—") },
           { name: "Notes", value: clip(record.notes || "—") },
         ],
       },
@@ -113,7 +113,7 @@ export async function handleContributorSubmit(
     name: parsed.value.name,
     contribution: parsed.value.contribution,
     links: parsed.value.links,
-    contact: parsed.value.contact,
+    email: parsed.value.email,
     notes: parsed.value.notes,
   };
   const storeSubmission = deps.storeSubmission

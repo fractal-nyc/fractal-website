@@ -5,7 +5,7 @@ export interface ContributorSubmissionRecord {
   name: string;
   contribution: string;
   links: string;
-  contact: string;
+  email: string;
   notes: string;
 }
 

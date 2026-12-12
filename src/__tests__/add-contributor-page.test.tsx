@@ -28,14 +28,20 @@ afterEach(() => {
 describe("Add contributor page", () => {
   it("renders the People form with accessible fields and an off-screen honeypot", () => {
     renderForm();
-    expect(screen.getByRole("heading", { level: 1, name: "Add yourself" })).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { level: 1, name: "Add yourself" });
+    expect(heading).toHaveClass("sr-only");
+    expect(document.querySelector(".text-title")).toBeNull();
+    expect(screen.queryByText(/Tell us how you contributed/)).toBeNull();
+    expect(screen.queryByText(/How you want to be listed/)).toBeNull();
     expect(document.querySelector("[data-sector-name]")?.textContent).toBe("People");
     expect(screen.getByRole("main")).toHaveClass("bg-section-people", "text-foreground");
-    expect(screen.getByText(/We link personal websites or X, not GitHub or LinkedIn/)).toBeInTheDocument();
     expect(screen.getByLabelText("Name")).toBeRequired();
     expect(screen.getByLabelText("How you contributed to Fractal")).toBeRequired();
-    expect(screen.getByLabelText("Personal website or X/Twitter")).not.toBeRequired();
-    expect(screen.getByLabelText("Contact")).not.toBeRequired();
+    const links = screen.getByLabelText("Links (X, Twitter, Instagram, personal website etc)");
+    expect(links).not.toBeRequired();
+    const email = screen.getByLabelText("Email");
+    expect(email).not.toBeRequired();
+    expect(email).toHaveAttribute("type", "email");
     expect(screen.getByLabelText("Anything else")).not.toBeRequired();
     expect(screen.getByRole("link", { name: "Back to People" })).toHaveAttribute("href", "/people");
     expect(document.title).toBe("Add yourself · People");
@@ -80,10 +86,10 @@ describe("Add contributor page", () => {
     fireEvent.change(screen.getByLabelText("How you contributed to Fractal"), {
       target: { value: "Taught a FractalU class." },
     });
-    fireEvent.change(screen.getByLabelText("Personal website or X/Twitter"), {
+    fireEvent.change(screen.getByLabelText("Links (X, Twitter, Instagram, personal website etc)"), {
       target: { value: "https://ada.example" },
     });
-    fireEvent.change(screen.getByLabelText("Contact"), { target: { value: "ada@example.com" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "ada@example.com" } });
     fireEvent.change(screen.getByLabelText("Anything else"), { target: { value: "Syllabus attached in spirit." } });
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
 
@@ -100,7 +106,7 @@ describe("Add contributor page", () => {
       name: " Ada Lovelace ",
       contribution: "Taught a FractalU class.",
       links: "https://ada.example",
-      contact: "ada@example.com",
+      email: "ada@example.com",
       notes: "Syllabus attached in spirit.",
       company: "",
     });

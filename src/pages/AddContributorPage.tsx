@@ -1,6 +1,5 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { Link } from "wouter";
-import { CalloutCard } from "@/components/content/CalloutCard";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { SectorHeader } from "@/components/layout/SectorHeader";
@@ -8,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { FractalPattern } from "@/components/ui/FractalPattern";
 import { SECTIONS } from "@/data/houses";
 import {
-  CONTRIBUTOR_CONTACT_MAX,
   CONTRIBUTOR_CONTRIBUTION_MAX,
+  CONTRIBUTOR_EMAIL_MAX,
   CONTRIBUTOR_LINKS_MAX,
   CONTRIBUTOR_NAME_MAX,
   CONTRIBUTOR_NOTES_MAX,
@@ -31,11 +30,13 @@ const BACK_LINK_CLASS =
 
 const SEND_ERROR = "We couldn't send that. Try again in a moment.";
 
+const LINKS_LABEL = "Links (X, Twitter, Instagram, personal website etc)";
+
 export function AddContributorPage() {
   const [name, setName] = useState("");
   const [contribution, setContribution] = useState("");
   const [links, setLinks] = useState("");
-  const [contact, setContact] = useState("");
+  const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [company, setCompany] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +49,7 @@ export function AddContributorPage() {
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const parsed = validateContributorInput({ name, contribution, links, contact, notes, company });
+    const parsed = validateContributorInput({ name, contribution, links, email, notes, company });
     if (!parsed.ok) {
       setError(parsed.error);
       return;
@@ -59,7 +60,7 @@ export function AddContributorPage() {
       const response = await fetch("/api/contributor-submit", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, contribution, links, contact, notes, company }),
+        body: JSON.stringify({ name, contribution, links, email, notes, company }),
       });
       if (response.ok) {
         setSent(true);
@@ -94,21 +95,18 @@ export function AddContributorPage() {
               {sent ? (
                 <div data-contributor-form-state="sent">
                   <h1 className="text-title text-center text-foreground">Thanks — we received it.</h1>
-                  <CalloutCard className="mt-8">
-                    <p>Priya will read this before anyone is added to the list.</p>
-                  </CalloutCard>
+                  <p className="text-body mt-4 text-center text-foreground">
+                    Priya will read this before anyone is added to the list.
+                  </p>
                   <p className="text-body mt-8 text-center">
                     <Link href="/people" className={BACK_LINK_CLASS}>Back to People</Link>
                   </p>
                 </div>
               ) : (
                 <div data-contributor-form-state="ready">
-                  <h1 className="text-title text-center text-foreground">Add yourself</h1>
-                  <CalloutCard className="mt-8">
-                    <p>Tell us how you contributed. Submissions go to Priya, who adds people to the list.</p>
-                  </CalloutCard>
+                  <h1 className="sr-only">Add yourself</h1>
                   <form
-                    className="relative mt-8 flex w-full flex-col gap-5"
+                    className="relative flex w-full flex-col gap-5"
                     aria-label="Add yourself to the contributor list"
                     noValidate
                     onSubmit={onSubmit}
@@ -126,16 +124,12 @@ export function AddContributorPage() {
                     </div>
                     <div>
                       <label htmlFor="contributor-name" className="text-label text-foreground">Name</label>
-                      <p id="contributor-name-hint" className="text-body mt-1 text-foreground/80">
-                        How you want to be listed.
-                      </p>
                       <input
                         id="contributor-name"
                         name="name"
                         required
                         autoComplete="name"
                         maxLength={CONTRIBUTOR_NAME_MAX}
-                        aria-describedby="contributor-name-hint"
                         value={name}
                         onChange={(event) => setName(event.target.value)}
                         className={FIELD_CLASS}
@@ -145,16 +139,12 @@ export function AddContributorPage() {
                       <label htmlFor="contributor-contribution" className="text-label text-foreground">
                         How you contributed to Fractal
                       </label>
-                      <p id="contributor-contribution-hint" className="text-body mt-1 text-foreground/80">
-                        For example, a FractalU class you taught, an event series you hosted, stewardship, or design.
-                      </p>
                       <textarea
                         id="contributor-contribution"
                         name="contribution"
                         required
                         rows={5}
                         maxLength={CONTRIBUTOR_CONTRIBUTION_MAX}
-                        aria-describedby="contributor-contribution-hint"
                         value={contribution}
                         onChange={(event) => setContribution(event.target.value)}
                         className={`${FIELD_CLASS} min-h-32`}
@@ -162,37 +152,29 @@ export function AddContributorPage() {
                     </div>
                     <div>
                       <label htmlFor="contributor-links" className="text-label text-foreground">
-                        Personal website or X/Twitter
+                        {LINKS_LABEL}
                       </label>
-                      <p id="contributor-links-hint" className="text-body mt-1 text-foreground/80">
-                        We link personal websites or X, not GitHub or LinkedIn.
-                      </p>
                       <input
                         id="contributor-links"
                         name="links"
                         type="text"
                         autoComplete="url"
                         maxLength={CONTRIBUTOR_LINKS_MAX}
-                        aria-describedby="contributor-links-hint"
                         value={links}
                         onChange={(event) => setLinks(event.target.value)}
                         className={FIELD_CLASS}
                       />
                     </div>
                     <div>
-                      <label htmlFor="contributor-contact" className="text-label text-foreground">Contact</label>
-                      <p id="contributor-contact-hint" className="text-body mt-1 text-foreground/80">
-                        Email, Discord, or an X handle, in case Priya has a quick follow-up question.
-                      </p>
+                      <label htmlFor="contributor-email" className="text-label text-foreground">Email</label>
                       <input
-                        id="contributor-contact"
-                        name="contact"
-                        type="text"
-                        autoComplete="off"
-                        maxLength={CONTRIBUTOR_CONTACT_MAX}
-                        aria-describedby="contributor-contact-hint"
-                        value={contact}
-                        onChange={(event) => setContact(event.target.value)}
+                        id="contributor-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        maxLength={CONTRIBUTOR_EMAIL_MAX}
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
                         className={FIELD_CLASS}
                       />
                     </div>
