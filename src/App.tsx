@@ -8,6 +8,7 @@ import { CampusPage } from "@/pages/CampusPage";
 import { PoliticalClubPage } from "@/pages/PoliticalClubPage";
 import { LibraryPage } from "@/pages/LibraryPage";
 import { PeoplePage } from "@/pages/PeoplePage";
+import { AddContributorPage } from "@/pages/AddContributorPage";
 import { EducationPage } from "@/pages/EducationPage";
 import { CapPage } from "@/pages/CapPage";
 import { MembersPage } from "@/pages/MembersPage";
@@ -22,6 +23,7 @@ const PAGE_BACKGROUND_BY_ROUTE: Record<string, string> = {
   "/": DEFAULT_PAGE_BACKGROUND,
   "/the-protocol": DEFAULT_PAGE_BACKGROUND,
   "/people": "var(--color-section-people)",
+  "/people/add": "var(--color-section-people)",
   "/accelerator": "var(--color-house-education-deep)",
   "/education": "var(--color-house-education-deep)",
   "/new-liberal-arts": "var(--color-house-education-deep)",
@@ -96,6 +98,7 @@ function Router() {
       <Route path="/events" component={EventsPage} />
       <Route path="/political-club" component={PoliticalClubPage} />
       <Route path="/library" component={LibraryPage} />
+      <Route path="/people/add" component={AddContributorPage} />
       <Route path="/people" component={PeoplePage} />
       <Route path="/education" component={EducationPage} />
       <Route path="/apply/:slug" component={ApplyPage} />

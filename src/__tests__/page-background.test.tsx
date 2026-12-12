@@ -27,6 +27,9 @@ vi.mock("@/pages/LibraryPage", () => ({
 vi.mock("@/pages/PeoplePage", () => ({
   PeoplePage: () => <main data-testid="page-people" />,
 }));
+vi.mock("@/pages/AddContributorPage", () => ({
+  AddContributorPage: () => <main data-testid="page-add-contributor" />,
+}));
 vi.mock("@/pages/EducationPage", () => ({
   EducationPage: () => <main data-testid="page-education" />,
 }));
@@ -49,6 +52,7 @@ const CANONICAL_ROUTE_BACKGROUNDS = [
   ["/", CREAM],
   ["/the-protocol", CREAM],
   ["/people", "var(--color-section-people)"],
+  ["/people/add", "var(--color-section-people)"],
   ["/does-not-exist", CREAM],
   ["/co-living", "var(--color-house-co-living-light)"],
   ["/campus", "var(--color-house-campus-light)"],

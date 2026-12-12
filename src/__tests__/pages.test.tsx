@@ -34,6 +34,7 @@ import { EventsPage } from "@/pages/EventsPage";
 import { PoliticalClubPage } from "@/pages/PoliticalClubPage";
 import { LibraryPage } from "@/pages/LibraryPage";
 import { PeoplePage } from "@/pages/PeoplePage";
+import { AddContributorPage } from "@/pages/AddContributorPage";
 import { ProtocolPage } from "@/pages/ProtocolPage";
 import { EducationPage } from "@/pages/EducationPage";
 import { MembersPage } from "@/pages/MembersPage";
@@ -64,6 +65,7 @@ const pages = [
   { name: "PoliticalClubPage", Component: PoliticalClubPage, path: "/political-club", hasNavbar: true },
   { name: "LibraryPage", Component: LibraryPage, path: "/library", hasNavbar: true },
   { name: "PeoplePage", Component: PeoplePage, path: "/people", hasNavbar: true },
+  { name: "AddContributorPage", Component: AddContributorPage, path: "/people/add", hasNavbar: true },
   { name: "ProtocolPage", Component: ProtocolPage, path: "/the-protocol", hasNavbar: true },
   { name: "MembersPage", Component: MembersPage, path: "/members", hasNavbar: true },
 ] as const;
