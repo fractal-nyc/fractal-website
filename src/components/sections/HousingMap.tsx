@@ -28,7 +28,7 @@ const HOUSE_LOCATIONS: House[] = [
   { name: "Canopy", area: "FiDi", lat: 40.7075, lng: -74.0113, side: "bottom" },
   { name: "Lighthouse", area: "Williamsburg", lat: 40.718215, lng: -73.948206, side: "top", url: "https://lighthouse.nyc/" },
   { name: "Moon House", area: "Williamsburg", lat: 40.7118, lng: -73.944, side: "bottom" },
-  { name: "The McKibbin Lofts", area: "East Williamsburg", lat: 40.706, lng: -73.9337, side: "right", url: "https://merlins.place/" },
+  { name: "The McKibbin Lofts", area: "East Williamsburg", lat: 40.706, lng: -73.9337, side: "right", url: "https://merlins-place.ulyart.chatgpt.site" },
   { name: "Bebop", area: "Fort Greene", lat: 40.6893, lng: -73.974, side: "right", url: "https://youtu.be/e79kOV_Qgvw?si=R1_J8vlXz46zlJYh" },
   { name: "Bergen House", area: "Boerum Hill", lat: 40.6845, lng: -73.984, side: "left" },
   { name: "Penelope House", area: "Park Slope", lat: 40.679916, lng: -73.977322, side: "right" },
