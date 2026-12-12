@@ -20,8 +20,8 @@ function renderPeoplePage() {
 }
 
 describe("contributors data", () => {
-  it("lists 110 contributors, including the Fractal Brunch hosts", () => {
-    expect(CONTRIBUTORS).toHaveLength(110);
+  it("lists 111 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(111);
     const names = CONTRIBUTORS.map((person) => person.name);
     expect(names).toEqual(
       [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
@@ -79,8 +79,24 @@ describe("contributors data", () => {
       twitter: "https://x.com/maremarebell",
       instagram: "https://www.instagram.com/maremarebell",
     });
-    expect(CONTRIBUTORS.find((person) => person.name === "Bridget")?.role).toBe(
-      "FractalU instructor, Poetry Through Persona",
+    expect(names).not.toContain("Bridget");
+    expect(names).not.toContain("Max and Isaac");
+    expect(names.indexOf("Brian Kateman")).toBeLessThan(names.indexOf("Bridget MacAvoy"));
+    expect(names.indexOf("Bridget MacAvoy")).toBeLessThan(names.indexOf("Brooks Flannery"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Bridget MacAvoy")).toEqual({
+      name: "Bridget MacAvoy",
+      role: "FractalU instructor, Poetry Through Persona",
+      twitter: "https://x.com/personarotator",
+    });
+    expect(names.indexOf("Ian Howe")).toBeLessThan(names.indexOf("Isaac Rose-Berman"));
+    expect(names.indexOf("Isaac Rose-Berman")).toBeLessThan(names.indexOf("Ivy Zhang"));
+    expect(names.indexOf("Mason Melead")).toBeLessThan(names.indexOf("Max Chiswick"));
+    expect(names.indexOf("Max Chiswick")).toBeLessThan(names.indexOf("Max Nichols"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Isaac Rose-Berman")?.role).toBe(
+      "FractalU instructor, Optimal Decision Making in Gambling and Life",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Max Chiswick")?.role).toBe(
+      "FractalU instructor, Optimal Decision Making in Gambling and Life",
     );
     expect(CONTRIBUTORS.find((person) => person.name === "Julianna Roberts")?.role).toBe(
       "Designer, FractalNYC.com",
@@ -191,11 +207,53 @@ describe("contributors data", () => {
       "https://francisco.garden/",
     ]);
     expect(hrefs("Francisco Carvalho (Xiq)")).not.toContain("https://www.community-archive.org/");
+    expect(hrefs("Allegra Rosenberg")).toEqual(["https://tchotchke.substack.com"]);
+    expect(hrefs("Bridget MacAvoy")).toEqual(["https://x.com/personarotator"]);
+    expect(hrefs("Han Murphy")).toEqual(["https://www.instagram.com/jadis_apparently"]);
+    expect(hrefs("Isaac Rose-Berman")).toEqual([
+      "https://x.com/roundrobin42",
+      "https://howgamblingworks.substack.com",
+      "https://www.isaacroseberman.com",
+    ]);
+    expect(hrefs("Ivy Zhang")).toEqual(["https://ivyzhang.me"]);
+    expect(hrefs("Jakob Wolski (Kuba)")).toEqual(["https://www.humanatplay.com"]);
+    expect(hrefs("Jocelyn Orante")).toEqual(["https://www.jocelynorante.com"]);
+    expect(hrefs("Kyle Barnes")).toEqual(["https://www.kylebarn.es"]);
+    expect(hrefs("Lukas Steinbock")).toEqual([
+      "https://x.com/lukassteinbock",
+      "https://thetakeoff.substack.com",
+    ]);
+    expect(hrefs("Madeline Griswold")).toEqual([
+      "https://x.com/MadelineGris",
+      "https://madelinegriswold.com",
+    ]);
+    expect(hrefs("Max Chiswick")).toEqual(["https://x.com/chisness"]);
+    expect(hrefs("Parth Agrawal")).toEqual([
+      "https://x.com/mr_samosaman",
+      "https://parth.ing",
+    ]);
     expect(hrefs("Pavitthra Pandurangan")).toEqual([
       "https://x.com/pav_light",
+      "https://chaosophia.substack.com",
       "https://pavitthra.com",
     ]);
-    expect(hrefs("Sam Andrews")).toEqual(["https://x.com/_samand_"]);
+    expect(hrefs("Ricki Heicklen")).toEqual([
+      "https://x.com/tradegal_",
+      "https://bayesshammai.substack.com",
+      "https://www.trading.camp",
+    ]);
+    expect(hrefs("Sam Andrews")).toEqual([
+      "https://x.com/_samand_",
+      "https://analogsam.substack.com",
+      "https://samantha-andrews.com",
+      "https://www.youtube.com/@SamanthaAndrews",
+    ]);
+    expect(hrefs("Sebastian Hodge")).toEqual([
+      "https://sebastianhodge.substack.com",
+      "https://sebastiancooperhodge.com",
+    ]);
+    expect(hrefs("Shantanu Bala")).toEqual(["https://breadpad.com"]);
+    expect(hrefs("Sue Morrison")).toEqual(["https://canadianclowning.com"]);
   });
 });
 
@@ -302,7 +360,7 @@ describe("Contributors page", () => {
     const contributors = screen.getByRole("heading", { level: 2, name: "Contributors" });
     expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    // Plain DOM lookups: 110 role queries are slow enough in jsdom to time out
+    // Plain DOM lookups: 111 role queries are slow enough in jsdom to time out
     // when the whole suite runs in parallel.
     const entries = Array.from(document.querySelectorAll("[data-contributor]"));
     expect(entries).toHaveLength(CONTRIBUTORS.length);
