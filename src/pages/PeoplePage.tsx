@@ -14,6 +14,7 @@ import { PeopleBannerSVG } from "@/components/house/PeopleBannerSVG";
 import { SECTIONS } from "@/data/houses";
 import {
   CONTRIBUTORS,
+  contributorInitials,
   contributorLinks,
   contributorRoleParts,
   type Contributor,
@@ -31,13 +32,52 @@ const NOTE_LINK_CLASS =
   "rounded-sm font-sans underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--component-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /**
- * One contributor as a compact index entry: name with logo links on the first
- * line, role beneath. Sized so a screenful shows many people at once.
+ * Round face photo beside a contributor, or their initials when we have no
+ * photo. Decorative: the name sits right next to it, so it is hidden from
+ * assistive tech. Photos are 144px squares shown at 48px.
+ */
+function ContributorPortrait({ person }: { person: Contributor }) {
+  const frame =
+    "size-12 shrink-0 rounded-full border border-foreground/25 bg-foreground/10";
+  if (person.photo) {
+    return (
+      <img
+        src={person.photo}
+        alt=""
+        width={48}
+        height={48}
+        loading="lazy"
+        decoding="async"
+        className={`${frame} object-cover`}
+        data-contributor-photo
+      />
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={`${frame} flex items-center justify-center font-mono text-sm tracking-[0.08em] text-foreground/80`}
+      data-contributor-initials
+    >
+      {contributorInitials(person.name)}
+    </span>
+  );
+}
+
+/**
+ * One contributor as a compact index entry: portrait on the left, then name
+ * with logo links on the first line and role beneath. Sized so a screenful
+ * shows many people at once.
  */
 function ContributorEntry({ person }: { person: Contributor }) {
   const links = contributorLinks(person);
   return (
-    <li className="min-w-0 border-b border-foreground/20 py-2" data-contributor>
+    <li
+      className="flex min-w-0 items-center gap-3 border-b border-foreground/20 py-2"
+      data-contributor
+    >
+      <ContributorPortrait person={person} />
+      <div className="min-w-0 flex-1">
       {/* `ml-auto` on the icons keeps them from wrapping and widens the page
           at 200% text on a phone. Let the name and the logo row wrap inside
           the column instead. */}
@@ -74,6 +114,7 @@ function ContributorEntry({ person }: { person: Contributor }) {
           ),
         )}
       </p>
+      </div>
     </li>
   );
 }
@@ -114,7 +155,10 @@ export function PeoplePage() {
         </div>
         <div className="relative z-10 flex w-full flex-col items-center justify-start pt-16 pb-16 md:pt-24 md:pb-24">
           {/* Column width steps with the breakpoint so it never runs under the
-              fixed pennants: 2 columns from `sm`, 3 from `2xl`. */}
+              fixed pennants. Each entry needs room for a portrait plus the
+              name and logos, so the list is 2 columns at `md` and from `xl`,
+              and 1 column on phones and at `lg`, where the pennants squeeze
+              the column to 34rem. */}
           <section className="page-gutter w-full">
             <div className="mx-auto w-full max-w-2xl lg:max-w-[34rem] xl:max-w-2xl 2xl:max-w-4xl">
             <SectorHeader
@@ -134,7 +178,7 @@ export function PeoplePage() {
               </div>
             </FadeIn>
             <ul
-              className="mt-8 grid grid-cols-1 gap-x-8 border-t border-foreground/20 sm:grid-cols-2 md:mt-10 2xl:grid-cols-3"
+              className="mt-8 grid grid-cols-1 gap-x-8 border-t border-foreground/20 md:mt-10 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
               data-contributor-list
             >
               {CONTRIBUTORS.map((person) => (

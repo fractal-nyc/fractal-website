@@ -1,3 +1,5 @@
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Router as WouterRouter } from "wouter";
@@ -5,6 +7,7 @@ import { memoryLocation } from "wouter/memory-location";
 import { PeoplePage } from "@/pages/PeoplePage";
 import {
   CONTRIBUTORS,
+  contributorInitials,
   contributorLinks,
   contributorRoleParts,
   contributorRoleText,
@@ -33,6 +36,7 @@ describe("contributors data", () => {
     expect(CONTRIBUTORS.find((person) => person.name === "Cece Pizzarelli")).toEqual({
       name: "Cece Pizzarelli",
       role: "Photographer, 2024",
+      photo: "/images/people/cece-pizzarelli.webp",
     });
     expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Cece Pizzarelli")!)).toEqual([]);
     expect(names.indexOf("Chandiran Dhukkaram")).toBeLessThan(names.indexOf("Chris Kroenke"));
@@ -49,6 +53,7 @@ describe("contributors data", () => {
     expect(CONTRIBUTORS.find((person) => person.name === "Francisco Carvalho (Xiq)")).toEqual({
       name: "Francisco Carvalho (Xiq)",
       role: "Host, AI for Collective Sensemaking Unconference; [Community Archive](https://www.community-archive.org/) Hackathon",
+      photo: "/images/people/francisco-carvalho.webp",
       twitter: "https://x.com/exgenesis",
       website: "https://francisco.garden/",
     });
@@ -76,6 +81,7 @@ describe("contributors data", () => {
     expect(CONTRIBUTORS.find((person) => person.name === "Maryann Bell")).toEqual({
       name: "Maryann Bell",
       role: "Host, Claude Squad",
+      photo: "/images/people/maryann-bell.webp",
       twitter: "https://x.com/maremarebell",
       instagram: "https://www.instagram.com/maremarebell",
     });
@@ -86,6 +92,7 @@ describe("contributors data", () => {
     expect(CONTRIBUTORS.find((person) => person.name === "Bridget MacAvoy")).toEqual({
       name: "Bridget MacAvoy",
       role: "FractalU instructor, Poetry Through Persona",
+      photo: "/images/people/bridget-macavoy.webp",
       twitter: "https://x.com/personarotator",
     });
     expect(names.indexOf("Ian Howe")).toBeLessThan(names.indexOf("Isaac Rose-Berman"));
@@ -281,6 +288,54 @@ function linkNamed(prefix: string): HTMLAnchorElement {
   return link;
 }
 
+describe("contributor photos", () => {
+  const photoDir = join(process.cwd(), "public/images/people");
+
+  it("points every photo at a WebP file that exists, and ships no unused photos", () => {
+    const withPhoto = CONTRIBUTORS.filter((person) => person.photo);
+    expect(withPhoto).toHaveLength(91);
+    const used = new Set<string>();
+    for (const person of withPhoto) {
+      expect(person.photo).toMatch(/^\/images\/people\/[a-z0-9-]+\.webp$/);
+      const file = person.photo!.slice("/images/people/".length);
+      expect(existsSync(join(photoDir, file)), `${person.name}: ${file}`).toBe(true);
+      expect(used.has(file), `${file} is used twice`).toBe(false);
+      used.add(file);
+    }
+    expect(readdirSync(photoDir).sort()).toEqual([...used].sort());
+  });
+
+  it("builds up to two initials for people without a photo", () => {
+    expect(contributorInitials("Olivia Tai")).toBe("OT");
+    expect(contributorInitials("Roger’s Bacon")).toBe("RB");
+    expect(contributorInitials("Leo O’Brien")).toBe("LO");
+    expect(contributorInitials("Allie Leilani Boenig")).toBe("AB");
+    expect(contributorInitials("Bea")).toBe("B");
+    expect(contributorInitials("Ms. G")).toBe("MG");
+  });
+
+  it("shows a decorative photo or initials beside every contributor", () => {
+    renderPeoplePage();
+    const entries = Array.from(document.querySelectorAll("[data-contributor]"));
+    expect(entries).toHaveLength(CONTRIBUTORS.length);
+    CONTRIBUTORS.forEach((person, index) => {
+      const entry = entries[index];
+      const photo = entry.querySelector("img[data-contributor-photo]");
+      const initials = entry.querySelector("[data-contributor-initials]");
+      if (person.photo) {
+        expect(photo).toHaveAttribute("src", person.photo);
+        expect(photo).toHaveAttribute("alt", "");
+        expect(photo).toHaveAttribute("loading", "lazy");
+        expect(initials).toBeNull();
+      } else {
+        expect(photo).toBeNull();
+        expect(initials).toHaveTextContent(contributorInitials(person.name));
+        expect(initials).toHaveAttribute("aria-hidden", "true");
+      }
+    });
+  });
+});
+
 describe("linked roles", () => {
   it("splits a role into plain and linked parts", () => {
     expect(contributorRoleParts("Host, Fractal Brunch")).toEqual([{ text: "Host, Fractal Brunch" }]);
@@ -300,6 +355,7 @@ describe("linked roles", () => {
     expect(CONTRIBUTORS.find((person) => person.name === "Christine Shiba")).toEqual({
       name: "Christine Shiba",
       role: "Founder, [Cuties](https://cuties.app/community/fractal/directory)",
+      photo: "/images/people/christine-shiba.webp",
       twitter: "https://x.com/christineist",
       substack: "https://christineist.substack.com/p/my-talking-points",
       website:
@@ -454,7 +510,7 @@ describe("Contributors page", () => {
     // always in A–Z source order.
     const list = document.querySelector<HTMLElement>("[data-contributor-list]")!;
     expect(list.tagName).toBe("UL");
-    expect(list).toHaveClass("grid", "grid-cols-1", "sm:grid-cols-2");
+    expect(list).toHaveClass("grid", "grid-cols-1", "md:grid-cols-2", "lg:grid-cols-1", "xl:grid-cols-2");
     const names = Array.from(list.querySelectorAll(":scope > li h3")).map((node) => node.textContent);
     expect(names).toEqual(CONTRIBUTORS.map((person) => person.name));
 
