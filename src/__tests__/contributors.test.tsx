@@ -23,14 +23,23 @@ function renderPeoplePage() {
 }
 
 describe("contributors data", () => {
-  it("lists 111 contributors, including the Fractal Brunch hosts", () => {
-    expect(CONTRIBUTORS).toHaveLength(111);
+  it("lists 112 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(112);
     const names = CONTRIBUTORS.map((person) => person.name);
     expect(names).toEqual(
       [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
     );
     expect(names[0]).toBe("Aaron Williams");
     expect(names.at(-1)).toBe("Zachary Stephens");
+    expect(names.indexOf("Aaron Williams")).toBeLessThan(names.indexOf("Akpanoluo Etteh"));
+    expect(names.indexOf("Akpanoluo Etteh")).toBeLessThan(names.indexOf("Alejandro Pumarejo"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Akpanoluo Etteh")).toEqual({
+      name: "Akpanoluo Etteh",
+      role: "Host, Data Salon",
+      photo: "/images/people/akpanoluo-etteh.webp",
+      substack: "https://akpanoluo.substack.com",
+      instagram: "https://www.instagram.com/aktopus/",
+    });
     expect(names).not.toContain("Cece");
     expect(names.indexOf("Cece Pizzarelli")).toBeLessThan(names.indexOf("Chandiran Dhukkaram"));
     expect(CONTRIBUTORS.find((person) => person.name === "Cece Pizzarelli")).toEqual({
@@ -179,6 +188,10 @@ describe("contributors data", () => {
       contributorLinks(CONTRIBUTORS.find((person) => person.name === name)!).map((link) => link.href);
 
     expect(hrefs("Aaron Williams")).toEqual(["https://x.com/aaaronwill", "https://awill.co/"]);
+    expect(hrefs("Akpanoluo Etteh")).toEqual([
+      "https://akpanoluo.substack.com",
+      "https://www.instagram.com/aktopus/",
+    ]);
     expect(hrefs("Alex Petralia")).toEqual([
       "https://casewhenthen.substack.com/",
       "https://alexpetralia.com/",
@@ -293,7 +306,7 @@ describe("contributor photos", () => {
 
   it("points every photo at a WebP file that exists, and ships no unused photos", () => {
     const withPhoto = CONTRIBUTORS.filter((person) => person.photo);
-    expect(withPhoto).toHaveLength(95);
+    expect(withPhoto).toHaveLength(96);
     expect(CONTRIBUTORS.find((person) => person.name === "Anna Gregor")?.photo).toBe(
       "/images/people/anna-gregor.webp",
     );
@@ -459,7 +472,7 @@ describe("Contributors page", () => {
     const contributors = screen.getByRole("heading", { level: 2, name: "Contributors" });
     expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    // Plain DOM lookups: 111 role queries are slow enough in jsdom to time out
+    // Plain DOM lookups: 112 role queries are slow enough in jsdom to time out
     // when the whole suite runs in parallel.
     const entries = Array.from(document.querySelectorAll("[data-contributor]"));
     expect(entries).toHaveLength(CONTRIBUTORS.length);
