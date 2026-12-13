@@ -151,6 +151,13 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "https://awill.co/",
   },
   {
+    name: "Akpanoluo Etteh",
+    role: "Host, Data Salon",
+    photo: "/images/people/akpanoluo-etteh.webp",
+    substack: "https://akpanoluo.substack.com",
+    instagram: "https://www.instagram.com/aktopus/",
+  },
+  {
     name: "Alejandro Pumarejo",
     role: "FractalU instructor, Short Stories: Formal Possibilities",
   },
