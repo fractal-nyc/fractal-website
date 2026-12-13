@@ -302,7 +302,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Elena Navarrete",
-    role: "FractalU instructor, Literature",
+    role: "Founder, [Close Reading NYC](https://www.closereadingnyc.com/)",
     substack: "https://closereadingnyc.substack.com/",
     website: "https://closereadingnyc.com/",
   },
