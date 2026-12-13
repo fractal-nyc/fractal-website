@@ -34,8 +34,10 @@ function linkName(title: string) {
 describe("Library media types", () => {
   it("offers All plus one pill for each media type present in the archive", () => {
     const types = getLibraryMediaTypes();
+    expect(PUBLICATION_DOCUMENTS.some((document) => document.id === "ebr-interview")).toBe(false);
     expect(types.map((type) => type.value)).toEqual(["essay", "podcast", "talk", "video", "project"]);
     expect(types.map((type) => type.label)).toEqual(["Essay", "Podcast", "Talk", "Video", "Project"]);
+    expect(types.find((type) => type.value === "podcast")?.count).toBeGreaterThan(0);
     for (const type of types) {
       expect(PUBLICATION_DOCUMENTS.filter((document) => document.category === type.value)).toHaveLength(type.count);
     }

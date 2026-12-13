@@ -292,17 +292,6 @@ export const PUBLICATION_DOCUMENTS: PublicationDocument[] = [
     category: "essay",
     tags: ["altruism", "philosophy", "community", "social"],
   },
-  {
-    id: "ebr-interview",
-    title: "An Interview with Elizabeth Barlow Rogers, Founder of the Central Park Conservancy",
-    authors: ["hailey"],
-    byline: "Hailey Phillips",
-    description:
-      "A conversation with the founder of the Central Park Conservancy on stewarding one of the world's great public spaces.",
-    url: "https://youtu.be/7Wyl8eUstdI?si=ltPh5BhYhMOrqJZM",
-    category: "podcast",
-    tags: ["nyc", "interview", "civic"],
-  },
 ];
 
 // ---------------------------------------------------------------------------

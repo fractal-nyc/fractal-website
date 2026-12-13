@@ -30,7 +30,6 @@ export const TAG_LABELS: Record<string, string> = {
   food: "Food",
   founding: "Founding",
   institutions: "Institutions",
-  interview: "Interview",
   leadership: "Leadership",
   metrics: "Metrics",
   modernity: "Modernity",
