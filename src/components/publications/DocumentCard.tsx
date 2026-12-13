@@ -1,4 +1,8 @@
-import { type PublicationDocument, type DocumentCategory } from "@/data/publications-documents";
+import {
+  DOCUMENT_CATEGORY_LABELS,
+  type DocumentCategory,
+  type PublicationDocument,
+} from "@/data/publications-documents";
 import type { LucideIcon } from "lucide-react";
 import { MandelbrotCorners } from "@/components/ui/MandelbrotCorners";
 import { ComponentColorScope, type ComponentColorwayId } from "@/components/content/ComponentColorScope";
@@ -19,17 +23,14 @@ import {
 // Category icon + label mapping
 // ---------------------------------------------------------------------------
 
-const CATEGORY_META: Record<
-  DocumentCategory,
-  { icon: LucideIcon; label: string }
-> = {
-  substack: { icon: Newspaper, label: "Publication" },
-  essay: { icon: BookOpen, label: "Essay" },
-  podcast: { icon: Mic, label: "Podcast" },
-  talk: { icon: Megaphone, label: "Talk" },
-  video: { icon: Video, label: "Video" },
-  social: { icon: MessageSquare, label: "Social" },
-  project: { icon: Boxes, label: "Project" },
+const CATEGORY_ICONS: Record<DocumentCategory, LucideIcon> = {
+  substack: Newspaper,
+  essay: BookOpen,
+  podcast: Mic,
+  talk: Megaphone,
+  video: Video,
+  social: MessageSquare,
+  project: Boxes,
 };
 
 // ---------------------------------------------------------------------------
@@ -43,8 +44,8 @@ interface DocumentCardProps {
 }
 
 export function DocumentCard({ document, className = "", colorway = "library" }: DocumentCardProps) {
-  const { icon: CategoryIcon, label: categoryLabel } =
-    CATEGORY_META[document.category];
+  const CategoryIcon = CATEGORY_ICONS[document.category];
+  const categoryLabel = DOCUMENT_CATEGORY_LABELS[document.category];
 
   return (
     <ComponentColorScope
