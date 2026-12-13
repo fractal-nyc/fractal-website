@@ -293,7 +293,19 @@ describe("contributor photos", () => {
 
   it("points every photo at a WebP file that exists, and ships no unused photos", () => {
     const withPhoto = CONTRIBUTORS.filter((person) => person.photo);
-    expect(withPhoto).toHaveLength(91);
+    expect(withPhoto).toHaveLength(95);
+    expect(CONTRIBUTORS.find((person) => person.name === "Anna Gregor")?.photo).toBe(
+      "/images/people/anna-gregor.webp",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Exa Viera")?.photo).toBe(
+      "/images/people/exa-viera.webp",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Olivia Tai")?.photo).toBe(
+      "/images/people/olivia-tai.webp",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Sue Morrison")?.photo).toBe(
+      "/images/people/sue-morrison.webp",
+    );
     const used = new Set<string>();
     for (const person of withPhoto) {
       expect(person.photo).toMatch(/^\/images\/people\/[a-z0-9-]+\.webp$/);
