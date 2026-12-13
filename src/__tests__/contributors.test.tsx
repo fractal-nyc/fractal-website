@@ -344,6 +344,22 @@ describe("linked roles", () => {
       "href",
       "https://francisco.garden/",
     );
+    const elena = entry("Elena Navarrete");
+    const closeReading = elena.querySelector("p a")!;
+    expect(elena.querySelector("p")).toHaveTextContent("Founder, Close Reading NYC");
+    expect(closeReading).toHaveTextContent("Close Reading NYC");
+    expect(closeReading).toHaveAttribute("href", "https://www.closereadingnyc.com/");
+    expect(closeReading).toHaveAttribute("target", "_blank");
+    expect(closeReading).toHaveAttribute("rel", "noopener noreferrer");
+    expect(closeReading.previousSibling?.textContent).toBe("Founder, ");
+    expect(linkNamed("Elena Navarrete, Substack")).toHaveAttribute(
+      "href",
+      "https://closereadingnyc.substack.com/",
+    );
+    expect(linkNamed("Elena Navarrete, Website")).toHaveAttribute(
+      "href",
+      "https://closereadingnyc.com/",
+    );
   });
 });
 
