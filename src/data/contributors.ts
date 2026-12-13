@@ -205,6 +205,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Anna Gregor",
     role: "FractalU instructor, Introduction to Painting",
+    photo: "/images/people/anna-gregor.webp",
     website: "https://www.atgregor.com/",
   },
   {
@@ -370,6 +371,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Exa Viera",
     role: "FractalU instructor, How to Write a Novel",
+    photo: "/images/people/exa-viera.webp",
   },
   {
     name: "Francisco Carvalho (Xiq)",
@@ -633,6 +635,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Olivia Tai",
     role: "FractalU instructor, Play Studies",
+    photo: "/images/people/olivia-tai.webp",
     website: "https://oliviatai.com/",
   },
   {
@@ -768,6 +771,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Sue Morrison",
     role: "FractalU instructor, Clown Through Mask",
+    photo: "/images/people/sue-morrison.webp",
   },
   {
     name: "Surya Raghavendran",
