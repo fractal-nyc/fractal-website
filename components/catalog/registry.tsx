@@ -315,6 +315,7 @@ const COMPONENT_REGISTRY_BASE: ComponentRegistryEntry[] = [
     render: () => <div className="library-photo-carousel-stage"><MeetTheSpaceCarousel photos={campusCarouselPhotos} /></div>,
   }),
   reference("origin-story", "Origin Story", "OriginStory", "Brand & complex composites", "src/components/sections/OriginStory.tsx", "Presents the long-form Fractal founding narrative."),
+  reference("as-seen-in", "As Seen In", "AsSeenIn", "Brand & complex composites", "src/components/sections/AsSeenIn.tsx", "Quiet monochrome press wordmarks that close the Home story before the invitation note."),
   reference("sierpinski-carpet", "Sierpinski Carpet", "SierpinskiCarpet", "Brand & complex composites", "src/components/sections/SierpinskiCarpet.tsx", "Renders the reduced-motion-aware recursive brand animation."),
   reference("fractal-city-scene", "Fractal City Scene", "FractalCityScene", "Brand & complex composites", "src/components/three/FractalCityScene.tsx", "Owns the homepage WebGL scene."),
   reference("octahedron-hero", "Octahedron Hero", "OctahedronHero", "Brand & complex composites", "src/components/three/OctahedronHero.tsx", "Renders the interactive house-navigation octahedron."),
@@ -324,7 +325,7 @@ const COMMON_IDS = new Set(["action-buttons", "outbound-link", "outbound-text-li
 const FORM_IDS = new Set(["search-bar", "filter-bar"]);
 const BASIC_BOARD_IDS = new Set(["color-pairing", "page-frame", "type-style", "reading-column", "standard-section-frame", "wide-card-grid", "section-header"]);
 const MEDIA_BOARD_IDS = new Set(["photo-frame", "gallery-image", "photo-gallery"]);
-const PAGE_OWNED_IDS = new Set(["site-navigation", "campus-section", "home-hero", "housing-map", "origin-story", "sierpinski-carpet", "fractal-city-scene", "octahedron-hero"]);
+const PAGE_OWNED_IDS = new Set(["site-navigation", "campus-section", "home-hero", "housing-map", "origin-story", "as-seen-in", "sierpinski-carpet", "fractal-city-scene", "octahedron-hero"]);
 const PENNANT_IDS = new Set(["campus-banner", "co-living-banner", "education-banner", "events-banner", "library-banner", "political-club-banner"]);
 const SUPPORTING_IDS = new Set(["site-footer-marker", "filter-results-summary", "library-article-grid", "metadata-facts-list", "amenity-list", "category-badge", "icon-carousel-control", "archive-toolbar", "education-outbound-compat", "painted-relic-banner"]);
 const GALLERY_IDS = new Set([
