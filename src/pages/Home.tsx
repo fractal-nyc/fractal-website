@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SectorHeader } from "@/components/layout/SectorHeader";
 import { OriginStory } from "@/components/sections/OriginStory";
 import { PhotoGallery } from "@/components/gallery/PhotoGallery";
+import { AsSeenIn } from "@/components/sections/AsSeenIn";
 import { gallerySections } from "@/data/storyPhotos";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CalloutCard } from "@/components/content/CalloutCard";
@@ -73,6 +74,8 @@ export function Home() {
       <OriginStory />
 
       <PhotoGallery sections={gallerySections} />
+
+      <AsSeenIn />
 
       {/* Curious about Fractal? — Discord + one-on-one chat with Ian. Framed to
           match the Visit page callouts: Story-gold border token + grey

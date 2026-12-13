@@ -69,6 +69,7 @@ If step 5 fails, tell Claude what's wrong — one round of correction is usually
   - Octahedron face images: `public/images/banners/` (mapped in `src/components/three/OctahedronHero.tsx`).
   - Background image: `public/images/hero/` (see [Asset swaps](#pattern-e--asset-swaps)).
 - **"A Golden Age Protocol"** — headline and three paragraphs (Founding Fathers… scenius…) inline in `src/pages/Home.tsx`.
+- **"As Seen In"** — press wordmarks, in order: Financial Times, The Atlantic, Bloomberg, Architectural Digest, Astral Codex Ten. Sits between the photo gallery and the "Curious about Fractal?" note. `src/components/sections/AsSeenIn.tsx`.
 
 ### Story (`/story` — `src/pages/StoryPage.tsx`)
 
