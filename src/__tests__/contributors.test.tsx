@@ -506,11 +506,11 @@ describe("Contributors page", () => {
       expect(link).toHaveAttribute("href", "https://cuties.app/community/fractal/directory");
     }
 
-    // Compact index: one column on phones, more columns as the viewport widens,
+    // Face grid: two cards across on phones, more as the viewport widens,
     // always in A–Z source order.
     const list = document.querySelector<HTMLElement>("[data-contributor-list]")!;
     expect(list.tagName).toBe("UL");
-    expect(list).toHaveClass("grid", "grid-cols-1", "md:grid-cols-2", "lg:grid-cols-1", "xl:grid-cols-2");
+    expect(list).toHaveClass("grid", "grid-cols-2", "sm:grid-cols-3", "md:grid-cols-4", "lg:grid-cols-3", "xl:grid-cols-4", "2xl:grid-cols-5");
     const names = Array.from(list.querySelectorAll(":scope > li h3")).map((node) => node.textContent);
     expect(names).toEqual(CONTRIBUTORS.map((person) => person.name));
 

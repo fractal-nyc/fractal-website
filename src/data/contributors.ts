@@ -10,7 +10,7 @@
  * SoundCloud, and Spotify links there get their own logo. LinkedIn and GitHub
  * links are not shown on the site, so do not add them here.
  * `photo` is an optional square face photo in `public/images/people/`
- * (144px WebP, named after the person); without one the page shows initials.
+ * (288px WebP, named after the person); without one the page shows initials.
  * Internal tracking (every role, classes, notes, semesters) is not stored.
  */
 

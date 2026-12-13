@@ -32,20 +32,20 @@ const NOTE_LINK_CLASS =
   "rounded-sm font-sans underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--component-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /**
- * Round face photo beside a contributor, or their initials when we have no
- * photo. Decorative: the name sits right next to it, so it is hidden from
- * assistive tech. Photos are 144px squares shown at 48px.
+ * Round face photo above a contributor's name, or their initials when we have
+ * no photo. Decorative: the name sits right under it, so it is hidden from
+ * assistive tech. Photos are 288px squares shown at up to 128px.
  */
 function ContributorPortrait({ person }: { person: Contributor }) {
   const frame =
-    "size-12 shrink-0 rounded-full border border-foreground/25 bg-foreground/10";
+    "aspect-square w-full max-w-32 rounded-full border border-foreground/25 bg-foreground/10";
   if (person.photo) {
     return (
       <img
         src={person.photo}
         alt=""
-        width={48}
-        height={48}
+        width={128}
+        height={128}
         loading="lazy"
         decoding="async"
         className={`${frame} object-cover`}
@@ -56,7 +56,7 @@ function ContributorPortrait({ person }: { person: Contributor }) {
   return (
     <span
       aria-hidden="true"
-      className={`${frame} flex items-center justify-center font-mono text-sm tracking-[0.08em] text-foreground/80`}
+      className={`${frame} flex items-center justify-center font-mono text-2xl tracking-[0.08em] text-foreground/80`}
       data-contributor-initials
     >
       {contributorInitials(person.name)}
@@ -65,45 +65,19 @@ function ContributorPortrait({ person }: { person: Contributor }) {
 }
 
 /**
- * One contributor as a compact index entry: portrait on the left, then name
- * with logo links on the first line and role beneath. Sized so a screenful
- * shows many people at once.
+ * One contributor as a card in the face grid: portrait, then name, role, and
+ * logo links, all centered. Text wraps inside the card so long names and
+ * roles never widen the page, including at 200% text on a phone.
  */
 function ContributorEntry({ person }: { person: Contributor }) {
   const links = contributorLinks(person);
   return (
-    <li
-      className="flex min-w-0 items-center gap-3 border-b border-foreground/20 py-2"
-      data-contributor
-    >
+    <li className="flex min-w-0 flex-col items-center text-center" data-contributor>
       <ContributorPortrait person={person} />
-      <div className="min-w-0 flex-1">
-      {/* `ml-auto` on the icons keeps them from wrapping and widens the page
-          at 200% text on a phone. Let the name and the logo row wrap inside
-          the column instead. */}
-      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-        <h3 className="min-w-0 text-lg leading-7 tracking-[0.02em] text-foreground [overflow-wrap:anywhere]">
-          {person.name}
-        </h3>
-        {links.length > 0 && (
-          <ul className="flex max-w-full flex-wrap items-center">
-            {links.map((link) => (
-              <li key={link.href} className="flex">
-                <OutboundLink
-                  href={link.href}
-                  variant="inline"
-                  title={link.label}
-                  accessibleName={`${person.name}, ${link.label}`}
-                  className="inline-flex size-8 items-center justify-center no-underline opacity-80 hover:opacity-100 focus-visible:opacity-100 motion-safe:transition-opacity"
-                >
-                  <SocialIcon kind={link.kind} />
-                </OutboundLink>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      <p className="font-sans text-sm italic leading-snug text-foreground/80 [overflow-wrap:anywhere]">
+      <h3 className="mt-3 max-w-full text-lg leading-6 tracking-[0.02em] text-foreground [overflow-wrap:anywhere]">
+        {person.name}
+      </h3>
+      <p className="mt-1 max-w-full font-sans text-sm italic leading-snug text-foreground/80 [overflow-wrap:anywhere]">
         {contributorRoleParts(person.role).map((part, index) =>
           part.href ? (
             <OutboundLink key={index} href={part.href} variant="inline">
@@ -114,7 +88,23 @@ function ContributorEntry({ person }: { person: Contributor }) {
           ),
         )}
       </p>
-      </div>
+      {links.length > 0 && (
+        <ul className="mt-1 flex max-w-full flex-wrap items-center justify-center">
+          {links.map((link) => (
+            <li key={link.href} className="flex">
+              <OutboundLink
+                href={link.href}
+                variant="inline"
+                title={link.label}
+                accessibleName={`${person.name}, ${link.label}`}
+                className="inline-flex size-8 items-center justify-center no-underline opacity-80 hover:opacity-100 focus-visible:opacity-100 motion-safe:transition-opacity"
+              >
+                <SocialIcon kind={link.kind} />
+              </OutboundLink>
+            </li>
+          ))}
+        </ul>
+      )}
     </li>
   );
 }
@@ -155,10 +145,9 @@ export function PeoplePage() {
         </div>
         <div className="relative z-10 flex w-full flex-col items-center justify-start pt-16 pb-16 md:pt-24 md:pb-24">
           {/* Column width steps with the breakpoint so it never runs under the
-              fixed pennants. Each entry needs room for a portrait plus the
-              name and logos, so the list is 2 columns at `md` and from `xl`,
-              and 1 column on phones and at `lg`, where the pennants squeeze
-              the column to 34rem. */}
+              fixed pennants. The face grid keeps each card about 150–180px
+              wide: 2 across on phones, up to 5 on the widest screens, and 3
+              at `lg`, where the pennants squeeze the column to 34rem. */}
           <section className="page-gutter w-full">
             <div className="mx-auto w-full max-w-2xl lg:max-w-[34rem] xl:max-w-2xl 2xl:max-w-4xl">
             <SectorHeader
@@ -178,7 +167,7 @@ export function PeoplePage() {
               </div>
             </FadeIn>
             <ul
-              className="mt-8 grid grid-cols-1 gap-x-8 border-t border-foreground/20 md:mt-10 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+              className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 md:mt-12 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
               data-contributor-list
             >
               {CONTRIBUTORS.map((person) => (
