@@ -27,7 +27,7 @@ export function DocumentGrid({ documents }: DocumentGridProps) {
             No documents match your filters.
           </p>
           <p className="text-body text-foreground-muted mt-2">
-            Try adjusting your search or clearing some tags.
+            Try another media type.
           </p>
         </div>
       );

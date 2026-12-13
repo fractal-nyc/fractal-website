@@ -86,7 +86,7 @@ export function LibraryPage() {
               </div>
             </FadeIn>
 
-            {/* Archive toolbar: search only for MVP v0 (FRAC-8); tags hidden per FRAC-169 cleanup. */}
+            {/* Media-type filters replace the archive search, which stays commented out in ArchiveToolbar until there is more media. Tags stay hidden per FRAC-169. */}
             <FadeIn delay={0.4}>
               <ArchiveToolbar filter={filter} showTags={false} />
             </FadeIn>

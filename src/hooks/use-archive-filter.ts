@@ -1,22 +1,32 @@
 import { useState, useMemo, useCallback } from "react";
 import {
   PUBLICATION_DOCUMENTS,
+  type DocumentCategory,
+  type LibraryMediaType,
   type PublicationDocument,
   getAllTags,
+  getLibraryMediaTypes,
   getTagCounts,
 } from "@/data/publications-documents";
 import { PEOPLE } from "@/data/houses";
 
 // ---------------------------------------------------------------------------
-// useArchiveFilter — client-side search + tag filtering for the Lab archive
+// useArchiveFilter — client-side media-type, search, and tag filtering for the Library archive
 // ---------------------------------------------------------------------------
 
+export const ALL_MEDIA_TYPES = "all" as const;
+export type MediaTypeFilter = typeof ALL_MEDIA_TYPES | DocumentCategory;
+
 export interface ArchiveFilterState {
-  /** Current search query string. */
+  /** Current search query string. The Library search field is paused; this stays for re-enable. */
   query: string;
   /** Set of currently active tag slugs. */
   activeTags: Set<string>;
-  /** Filtered documents (query AND tags compose). */
+  /** Selected media type. `"all"` shows every document. */
+  activeMediaType: MediaTypeFilter;
+  /** Media types that currently appear in the archive. */
+  mediaTypes: LibraryMediaType[];
+  /** Filtered documents (query, media type, and tags compose). */
   filtered: PublicationDocument[];
   /** Total number of documents before filtering. */
   total: number;
@@ -29,6 +39,7 @@ export interface ArchiveFilterState {
 
   // Actions
   setQuery: (q: string) => void;
+  setMediaType: (value: MediaTypeFilter) => void;
   toggleTag: (tag: string) => void;
   clearAll: () => void;
 }
@@ -44,6 +55,7 @@ function buildAuthorNameMap(): Map<string, string> {
 
 export function useArchiveFilter(): ArchiveFilterState {
   const [query, setQuery] = useState("");
+  const [activeMediaType, setActiveMediaType] = useState<MediaTypeFilter>(ALL_MEDIA_TYPES);
   const [activeTags, setActiveTags] = useState<Set<string>>(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
@@ -55,7 +67,12 @@ export function useArchiveFilter(): ArchiveFilterState {
 
   const allTags = useMemo(() => getAllTags(), []);
   const tagCounts = useMemo(() => getTagCounts(), []);
+  const mediaTypes = useMemo(() => getLibraryMediaTypes(), []);
   const authorNames = useMemo(() => buildAuthorNameMap(), []);
+
+  const setMediaType = useCallback((value: MediaTypeFilter) => {
+    setActiveMediaType(value);
+  }, []);
 
   const toggleTag = useCallback((tag: string) => {
     setActiveTags((prev) => {
@@ -72,9 +89,11 @@ export function useArchiveFilter(): ArchiveFilterState {
   const clearAll = useCallback(() => {
     setQuery("");
     setActiveTags(new Set());
+    setActiveMediaType(ALL_MEDIA_TYPES);
   }, []);
 
-  const isFiltering = query.trim().length > 0 || activeTags.size > 0;
+  const isFiltering =
+    query.trim().length > 0 || activeTags.size > 0 || activeMediaType !== ALL_MEDIA_TYPES;
 
   const filtered = useMemo(() => {
     let results = PUBLICATION_DOCUMENTS;
@@ -93,6 +112,10 @@ export function useArchiveFilter(): ArchiveFilterState {
       });
     }
 
+    if (activeMediaType !== ALL_MEDIA_TYPES) {
+      results = results.filter((doc) => doc.category === activeMediaType);
+    }
+
     // Tag filter: OR logic — document matches if it has ANY active tag
     if (activeTags.size > 0) {
       results = results.filter((doc) =>
@@ -101,17 +124,20 @@ export function useArchiveFilter(): ArchiveFilterState {
     }
 
     return results;
-  }, [query, activeTags, authorNames]);
+  }, [query, activeMediaType, activeTags, authorNames]);
 
   return {
     query,
     activeTags,
+    activeMediaType,
+    mediaTypes,
     filtered,
     total: PUBLICATION_DOCUMENTS.length,
     isFiltering,
     allTags,
     tagCounts,
     setQuery,
+    setMediaType,
     toggleTag,
     clearAll,
   };

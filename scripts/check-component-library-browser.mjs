@@ -1287,9 +1287,20 @@ try {
         await articleBylines.first().scrollIntoViewIfNeeded();
         await production.screenshot({ path: `/tmp/frac127-library-${width === 375 ? "375x812" : "1440x900"}.png` });
 
-        const archiveSearchForState = production.getByRole("searchbox", { name: "Search the archive" });
-        await archiveSearchForState.fill("Reversing the Centrifuge of Modernity");
+        assert(await production.getByRole("searchbox", { name: "Search the archive" }).count() === 0, `Production Library still renders the paused search field at ${width}px.`);
+        const mediaFilters = production.getByRole("group", { name: "Filter by media type" });
+        const mediaButtons = mediaFilters.getByRole("button");
+        assert(JSON.stringify(await mediaButtons.allTextContents()) === JSON.stringify(["All", "Essay", "Podcast", "Talk", "Video", "Project"]), `Production Library media types differ at ${width}px: ${(await mediaButtons.allTextContents()).join(", ")}.`);
+        assert(await mediaButtons.evaluateAll((buttons) => buttons.every((button) => Math.round(button.getBoundingClientRect().height) >= 44 && button.getAttribute("aria-pressed") !== null)), `Production Library media filters are not 44px pressed buttons at ${width}px.`);
+        if (width === 375) {
+          assert(new Set(await mediaButtons.evaluateAll((buttons) => buttons.map((button) => Math.round(button.getBoundingClientRect().y)))).size > 1, "Production Library media filters did not wrap at 375px.");
+        }
+        const filterScope = mediaFilters.locator("xpath=ancestor::*[@data-component-colorway='library'][1]");
+        assert(await filterScope.evaluate((element) => getComputedStyle(element).backgroundColor) === "rgba(0, 0, 0, 0)", `Production Library media-type filter paints a background at ${width}px.`);
+        const projectFilter = mediaFilters.getByRole("button", { name: "Project", exact: true });
+        await projectFilter.click();
         await production.waitForFunction(() => document.querySelectorAll("[data-document-byline]").length === 1);
+        assert(await projectFilter.getAttribute("aria-pressed") === "true", `Production Library Project filter is not pressed at ${width}px.`);
         assert(await production.getByText(/Showing\s+1\s+of/).count() === 1, `Production Library partial count is wrong at ${width}px.`);
         const partialSurface = await production.locator("[data-document-byline]").evaluate((byline) => {
           const scope = byline.closest("[data-component-colorway]");
@@ -1301,18 +1312,11 @@ try {
         await production.waitForTimeout(800);
         await production.screenshot({ path: `/tmp/frac127-library-filtered-${width === 375 ? "375x812" : "1440x900"}.png` });
 
-        await archiveSearchForState.fill("no matching fractal archive record zzz");
-        const emptyMessage = production.getByText("No documents match your filters.");
-        await emptyMessage.waitFor();
-        assert(await production.locator("[data-document-byline]").count() === 0 && await production.locator("[data-component-colorway='library']").count() === 0, `Production Library empty state retained Article Card scopes at ${width}px.`);
-        assert(await emptyMessage.locator("..").evaluate((element) => getComputedStyle(element).backgroundColor) === "rgba(0, 0, 0, 0)", `Production Library empty state has a background at ${width}px.`);
-        await production.screenshot({ path: `/tmp/frac127-library-empty-${width === 375 ? "375x812" : "1440x900"}.png` });
-
-        const stateClear = production.getByRole("button", { name: "Clear search" });
-        assert(await stateClear.count() === 1, `Production Library empty state has duplicate clear controls at ${width}px.`);
+        const stateClear = production.getByRole("button", { name: "Clear filters" });
+        assert(await stateClear.count() === 1, `Production Library filter state has duplicate clear controls at ${width}px.`);
         await stateClear.click();
         await production.waitForFunction((expected) => document.querySelectorAll("[data-document-byline]").length === expected, fullArticleCount);
-        assert(await archiveSearchForState.inputValue() === "" && await production.locator("[data-component-colorway='library']").count() === fullArticleCount, `Production Library clear did not recover its full transparent grid at ${width}px.`);
+        assert(await mediaFilters.getByRole("button", { name: "All", exact: true }).getAttribute("aria-pressed") === "true", `Production Library clear did not restore All at ${width}px.`);
       }
       if (route === "/" || route === "/co-living") {
         const label = route === "/" ? "Curious about Fractal?" : "Visiting NYC?";
@@ -1411,19 +1415,17 @@ try {
   await homeSearch.press("Enter");
   await production.waitForURL(`${productionOrigin}/campus`);
   await production.goto(`${productionOrigin}/library`, { waitUntil: "networkidle" });
-  const archiveSearch = production.getByRole("searchbox", { name: "Search the archive" });
-  await archiveSearch.evaluate((input) => input.scrollIntoView({ block: "center" }));
-  await production.waitForTimeout(800);
-  await archiveSearch.fill("community");
-  assert(await production.getByRole("button", { name: "Clear search" }).count() === 1, "Library has duplicate clear controls.");
-  const libraryClear = production.getByRole("button", { name: "Clear search" });
-  const libraryClearRest = await libraryClear.evaluate((button) => getComputedStyle(button).backgroundColor);
-  await libraryClear.hover();
-  await production.waitForTimeout(200);
-  assert(await libraryClear.evaluate((button, resting) => getComputedStyle(button).backgroundColor !== resting, libraryClearRest), "Library clear hover is not reactive.");
-  await production.locator("[data-search-bar]").screenshot({ path: "/tmp/frac125-production-library-clear-hover-1440x900.png" });
-  await libraryClear.click();
-  await production.waitForFunction((input) => input.value === "" && document.activeElement === input, await archiveSearch.elementHandle());
+  assert(await production.getByRole("searchbox", { name: "Search the archive" }).count() === 0, "Library search is still rendered.");
+  const libraryMediaFilters = production.getByRole("group", { name: "Filter by media type" });
+  await libraryMediaFilters.evaluate((group) => group.scrollIntoView({ block: "center" }));
+  const libraryBefore = await production.locator("[data-document-byline]").count();
+  const libraryTalk = libraryMediaFilters.getByRole("button", { name: "Talk", exact: true });
+  await libraryTalk.click();
+  const libraryAfter = await production.locator("[data-document-byline]").count();
+  assert(await libraryTalk.getAttribute("aria-pressed") === "true" && libraryAfter > 0 && libraryAfter < libraryBefore, `Library Talk filter did not narrow the archive (${libraryBefore} -> ${libraryAfter}).`);
+  await production.screenshot({ path: "/tmp/frac125-production-library-media-filter-1440x900.png" });
+  await libraryMediaFilters.getByRole("button", { name: "All", exact: true }).click();
+  await production.waitForFunction((expected) => document.querySelectorAll("[data-document-byline]").length === expected, libraryBefore);
   await production.goto(`${productionOrigin}/education`, { waitUntil: "networkidle" });
   assert(await production.locator("[data-filter-mode='single']").count() >= 1, "Education is not using the shared single-select Filter Bar.");
   await production.goto(`${productionOrigin}/campus`, { waitUntil: "networkidle" });

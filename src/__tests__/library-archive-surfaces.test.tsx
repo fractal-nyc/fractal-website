@@ -49,6 +49,7 @@ describe("Library archive surfaces", () => {
   it("renders a transparent, card-scope-free empty result state", () => {
     const { container } = render(<DocumentGrid documents={[]} />);
     const message = screen.getByText("No documents match your filters.");
+    expect(screen.getByText("Try another media type.")).toBeInTheDocument();
     expect(message.closest(".py-16")).not.toHaveClass("bg-background");
     expect(container.querySelector("[data-component-colorway]")).toBeNull();
   });

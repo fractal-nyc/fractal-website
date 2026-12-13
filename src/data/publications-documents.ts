@@ -15,6 +15,34 @@ export type DocumentCategory =
   | "social"
   | "project";
 
+/** Visible media-type names. Cards and Library filters share this map. */
+export const DOCUMENT_CATEGORY_LABELS: Record<DocumentCategory, string> = {
+  substack: "Publication",
+  essay: "Essay",
+  podcast: "Podcast",
+  talk: "Talk",
+  video: "Video",
+  social: "Social",
+  project: "Project",
+};
+
+/** Editorial order for media-type filters. Types with no documents are omitted. */
+const MEDIA_TYPE_ORDER: readonly DocumentCategory[] = [
+  "essay",
+  "podcast",
+  "talk",
+  "video",
+  "project",
+  "substack",
+  "social",
+];
+
+export interface LibraryMediaType {
+  value: DocumentCategory;
+  label: string;
+  count: number;
+}
+
 /**
  * A document in the Lab archive (essay, podcast, talk, video, etc.).
  *
@@ -300,6 +328,26 @@ export function getAllTags(): string[] {
     }
   }
   return Array.from(tagSet).sort();
+}
+
+/**
+ * Media types that actually appear in the archive, in editorial order.
+ * Union members with no documents (for example `substack`) stay out of the UI.
+ */
+export function getLibraryMediaTypes(
+  documents: readonly PublicationDocument[] = PUBLICATION_DOCUMENTS,
+): LibraryMediaType[] {
+  const counts = new Map<DocumentCategory, number>();
+  for (const doc of documents) {
+    counts.set(doc.category, (counts.get(doc.category) ?? 0) + 1);
+  }
+  const ordered = MEDIA_TYPE_ORDER.filter((value) => (counts.get(value) ?? 0) > 0);
+  const extras = [...counts.keys()].filter((value) => !ordered.includes(value));
+  return [...ordered, ...extras].map((value) => ({
+    value,
+    label: DOCUMENT_CATEGORY_LABELS[value],
+    count: counts.get(value) ?? 0,
+  }));
 }
 
 /** Return a map of tag → count of documents that have that tag. */
