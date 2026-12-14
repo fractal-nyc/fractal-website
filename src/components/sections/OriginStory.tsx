@@ -36,7 +36,7 @@ export function OriginStory() {
       <div className="max-w-5xl mx-auto page-gutter mt-5 md:mt-8">
         <FadeIn>
           <p className="text-body-lead">
-            We help small groups of friends create their own neighborhood campuses. That lead to{" "}
+            We help small groups of friends create their own neighborhood campuses. That led to{" "}
             <OutboundLink href="https://fractalgva.ch/" variant="inline">
               Fractal Geneva
             </OutboundLink>
@@ -45,6 +45,17 @@ export function OriginStory() {
               Fractal Boston
             </OutboundLink>
             , and half a dozen other campuses worldwide.
+          </p>
+          <p className="text-body-lead mt-4">
+            Fractal is soil from which new institutions, communities, and ideas emerge. Some remain part of Fractal. Others take on lives of their own, like{" "}
+            <OutboundLink href="https://www.maximumnewyork.com/about" variant="inline">
+              Maximum New York
+            </OutboundLink>
+            , which started in a Fractal living room, or{" "}
+            <OutboundLink href="https://www.closereadingnyc.com/" variant="inline">
+              Close Reading NYC
+            </OutboundLink>
+            , which grew out of a FractalU class.
           </p>
         </FadeIn>
       </div>
