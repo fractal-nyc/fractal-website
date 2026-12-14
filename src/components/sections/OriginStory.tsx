@@ -48,7 +48,7 @@ export function OriginStory() {
           </p>
           <p className="text-body-lead mt-4">
             Fractal is soil from which new institutions, communities, and ideas emerge. Some remain part of Fractal. Others take on lives of their own, like{" "}
-            <OutboundLink href="https://www.maximumnewyork.com/" variant="inline">
+            <OutboundLink href="https://www.maximumnewyork.com/about" variant="inline">
               Maximum New York
             </OutboundLink>
             , which started in a Fractal living room, or{" "}
