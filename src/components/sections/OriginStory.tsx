@@ -14,7 +14,7 @@ export function OriginStory() {
               The focus of a fractal is on integrating all the aspects of a healthy adult life: work, hobbies, family life, partying, and friendship. This isn{"’"}t anything new. In our grandparents{"’"} time it was called civic society. It was extremely common to be a part of voluntary organizations with overlapping membership: trade unions, service clubs, churches, neighborhood associations, and so on. A fractal is just a structure for revitalizing this sort of active community living.
             </p>
             <p className="text-body-lead">
-              The first of these was called Fractal NYC. In 2021, our small group of friends decided to live, learn, and build together in NYC. It started as just a single apartment with weekly dinners where people gave 5-minute talks. And has grown into co-living houses across NYC, over a hundred classes taught at our community university, and multiple third spaces.
+              The first of these was called Fractal NYC. In 2021, our small group of friends decided to live, learn, and build together in NYC. It started as just a single apartment with weekly dinners where people gave 5-minute talks. And has grown into co-living houses across NYC, over 100 classes taught at our community university, and multiple third spaces.
             </p>
           </div>
         </FadeIn>
