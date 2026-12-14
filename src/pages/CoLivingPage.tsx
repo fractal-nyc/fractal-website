@@ -24,6 +24,19 @@ const PHOTOS = [
   { src: "/images/story/story-16.webp", alt: "Living room conversation" },
 ];
 
+const REELS = [
+  {
+    url: "https://www.instagram.com/reel/DP0736mkfO1/",
+    creator: "@gaybritishbear",
+    caption: "Beau on Fractal and Merlin’s Place",
+  },
+  {
+    url: "https://www.instagram.com/reel/Dbq14m-v6Gn/",
+    creator: "@morellomunch",
+    caption: "Live With Friends, featuring a quote from Priya",
+  },
+];
+
 export function CoLivingPage() {
   const bannerRef = useRef<HTMLDivElement>(null);
   useBannerAboveFooter(bannerRef);
@@ -116,6 +129,55 @@ export function CoLivingPage() {
                   ))}
                 </div>
               </FadeIn>
+            </div>
+          </div>
+        </section>
+
+        <section className="w-full mt-16 md:mt-24">
+          <div className="max-w-7xl mx-auto page-gutter">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-title mb-4 md:mb-6">Life at Fractal</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {REELS.map(({ url, creator, caption }) => (
+                  <figure key={url} className="w-full max-w-sm min-w-0 mx-auto">
+                    <iframe
+                      src={`${url}embed/`}
+                      title={`${caption} by ${creator} on Instagram`}
+                      loading="lazy"
+                      allowFullScreen
+                      className="block w-full aspect-[9/16] rounded-sm bg-background text-foreground"
+                    />
+                    <figcaption className="text-body mt-3">
+                      <p>{caption}</p>
+                      <OutboundLink
+                        href={url}
+                        variant="outbound"
+                        arrowClassName="text-house-co-living-deep"
+                      >
+                        Watch {creator} on Instagram
+                      </OutboundLink>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <figure className="mt-6">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/3HCyNaxEzU0"
+                  title="Fractal: An Experiment in Living (Trailer) by Jina Zhao"
+                  loading="lazy"
+                  allowFullScreen
+                  className="block w-full aspect-video rounded-sm bg-background text-foreground"
+                />
+                <figcaption className="text-body mt-3">
+                  <OutboundLink
+                    href="https://www.youtube.com/watch?v=3HCyNaxEzU0"
+                    variant="outbound"
+                    arrowClassName="text-house-co-living-deep"
+                  >
+                    Fractal: An Experiment in Living (Trailer) by Jina Zhao on YouTube
+                  </OutboundLink>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
