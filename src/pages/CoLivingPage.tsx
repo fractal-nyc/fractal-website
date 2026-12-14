@@ -21,12 +21,6 @@ import { HOUSES } from "@/data/houses";
 // presentation attributes); sourced from the canonical Co-Living (neighborhood) palette.
 const CO_LIVING_COLOR = HOUSES.find((h) => h.id === "neighborhood")!.palette.deep;
 
-const PHOTOS = [
-  { src: "/images/story/story-06.jpg", alt: "Community dinner at a Fractal house" },
-  { src: "/images/story/story-14.webp", alt: "Community brunch spread" },
-  { src: "/images/story/story-16.webp", alt: "Living room conversation" },
-];
-
 const FEATURED_VIDEO = {
   id: "3HCyNaxEzU0",
   title: "Fractal: An Experiment in Living (Trailer)",
@@ -139,31 +133,6 @@ export function CoLivingPage() {
           </div>
         </section>
 
-        {/* Photo strip */}
-        <section className="w-full mt-10 md:mt-14">
-          <div className="max-w-7xl mx-auto page-gutter">
-            <div className="max-w-3xl mx-auto">
-              <FadeIn delay={0.1}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {PHOTOS.map((photo) => (
-                    <div
-                      key={photo.src}
-                      className="overflow-hidden rounded-sm aspect-[4/3]"
-                    >
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </FadeIn>
-            </div>
-          </div>
-        </section>
-
         {/* Life at Fractal — videos */}
         <section className="w-full mt-16 md:mt-24">
           <div className="max-w-7xl mx-auto page-gutter">
@@ -255,8 +224,8 @@ export function CoLivingPage() {
         </section>
 
         {/* Visiting NYC? callout — intentionally keeps its own narrower
-            max-w-xl box (not the Campus content column); only the map + photo
-            strip above track Campus width. */}
+            max-w-xl box (not the Campus content column); only the map + video
+            sections above track Campus width. */}
         <section className="w-full mt-16 md:mt-24">
           <div className="page-gutter max-w-xl mx-auto">
             <FadeIn delay={0.1}>
