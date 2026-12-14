@@ -73,54 +73,6 @@ export function Home() {
 
       <OriginStory />
 
-      <section aria-labelledby="soil-heading" className="py-12 md:py-20">
-        <div className="max-w-5xl mx-auto page-gutter">
-          <FadeIn>
-            <h2 id="soil-heading" className="text-title normal-case mb-4">
-              Fractal is soil.
-            </h2>
-            <p className="text-body-lead">
-              We create the conditions for new institutions, communities, and ideas to emerge.
-              Some remain part of Fractal; others take on lives of their own.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mt-8">
-              <article className="min-w-0 space-y-4">
-                <h3 className="text-subtitle normal-case">Close Reading NYC</h3>
-                <p className="text-body">
-                  What began as a FractalU class on <em>East of Eden</em> in 2024 has grown into a thriving independent literary community.
-                  Its founder, Elena Navarrete, has since left her consulting career to pursue Close Reading full-time.
-                </p>
-                <p className="text-body">
-                  Teaching at FractalU “shifted something in how I saw myself,”{" "}
-                  <OutboundLink href="https://closereadingnyc.substack.com/p/why-i-built-close-reading" variant="inline">
-                    Elena writes
-                  </OutboundLink>
-                  .
-                </p>
-                <p className="text-body">
-                  <OutboundLink href="https://www.closereadingnyc.com/" variant="inline">
-                    Visit Close Reading NYC
-                  </OutboundLink>
-                </p>
-              </article>
-              <article className="min-w-0 space-y-4">
-                <h3 className="text-subtitle normal-case">Maximum New York</h3>
-                <p className="text-body">
-                  Founded by Daniel Golliher in 2021, Maximum New York's curriculum was brainstormed on a Fractal couch,
-                  its launch was announced at Fractal Sunday dinner, and its first class took place at Fractal.
-                  Today, it is an independent school of civics.
-                </p>
-                <p className="text-body">
-                  <OutboundLink href="https://www.maximumnewyork.com/" variant="inline">
-                    Visit Maximum New York
-                  </OutboundLink>
-                </p>
-              </article>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
       <PhotoGallery sections={gallerySections} />
 
       <AsSeenIn />
