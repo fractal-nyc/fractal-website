@@ -8,13 +8,13 @@ export function OriginStory() {
         <FadeIn>
           <div className="space-y-4">
             <p className="text-body-lead">
-              A {"“"}fractal{"”"} {"–"} aka a {"“"}neighborhood campus{"”"} {"–"} is a social template (like a {"“"}church,{"”"} {"“"}college,{"”"} or {"“"}kibbutz{"”"}).
+              A fractal{"—"}a neighborhood campus{"—"}is a social template, like a church, college, or kibbutz.
             </p>
             <p className="text-body-lead">
-              The focus of a fractal is on integrating all the aspects of a healthy adult life: work, hobbies, family life, partying, and friendship. This isn{"’"}t anything new. In our grandparents{"’"} time it was called civic society. It was extremely common to be a part of voluntary organizations with overlapping membership: trade unions, service clubs, churches, neighborhood associations, and so on. A fractal is just a structure for revitalizing this sort of active community living.
+              It integrates every part of a healthy adult life: work, hobbies, family, partying, and friendship. None of this is new. In our grandparents{"’"} time, it was civic society{"—"}overlapping voluntary groups like unions, service clubs, churches, and neighborhood associations. A fractal is a modern structure for bringing that active community life back.
             </p>
             <p className="text-body-lead">
-              The first of these was called Fractal NYC. In 2021, our small group of friends decided to live, learn, and build together in NYC. It started as just a single apartment with weekly dinners where people gave 5-minute talks. And has grown into co-living houses across NYC, over 100 classes taught at our community university, and multiple third spaces.
+              Fractal NYC was the first. In 2021, a small group of friends decided to live, learn, and build together here. What started as weekly dinners with 5-minute talks in a single apartment has grown into co-living houses across the city, multiple third spaces, and over 100 classes taught at FractalU, our community university.
             </p>
           </div>
         </FadeIn>
@@ -36,7 +36,7 @@ export function OriginStory() {
       <div className="max-w-5xl mx-auto page-gutter mt-5 md:mt-8">
         <FadeIn>
           <p className="text-body-lead">
-            We help small groups of friends create their own neighborhood campuses. That led to{" "}
+            Today, we also help other friend groups launch their own campuses{"—"}including{" "}
             <OutboundLink href="https://fractalgva.ch/" variant="inline">
               Fractal Geneva
             </OutboundLink>
@@ -44,7 +44,7 @@ export function OriginStory() {
             <OutboundLink href="https://fractal.boston/" variant="inline">
               Fractal Boston
             </OutboundLink>
-            , and half a dozen other campuses worldwide.
+            , and half a dozen more worldwide.
           </p>
           <p className="text-body-lead mt-4">
             Fractal is soil from which new institutions, communities, and ideas emerge. Some remain part of Fractal. Others take on lives of their own, like{" "}
