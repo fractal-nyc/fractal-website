@@ -1,7 +1,7 @@
 import { DISCORD_URL } from "@/data/member-links";
 import type { CSSProperties } from "react";
-import { useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { useBannerAboveFooter } from "@/hooks/useBannerAboveFooter";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Navbar } from "@/components/layout/Navbar";
@@ -26,6 +26,7 @@ const FEATURED_VIDEO = {
   title: "Fractal: An Experiment in Living (Trailer)",
   creator: "Jina Zhao",
   embedUrl: "https://www.youtube.com/embed/3HCyNaxEzU0?rel=0",
+  poster: "/images/co-living/trailer-poster.webp",
   url: "https://www.youtube.com/watch?v=3HCyNaxEzU0",
 } as const;
 
@@ -61,8 +62,46 @@ const INSTAGRAM_REELS: readonly InstagramReelItem[] = [
   },
 ];
 
+function ReelPreviewVideo({ src, poster }: { src: string; poster: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          void video.play()?.catch(() => {});
+        } else {
+          video.pause?.();
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      className="h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+    />
+  );
+}
+
 export function CoLivingPage() {
   const bannerRef = useRef<HTMLDivElement>(null);
+  const [trailerPlaying, setTrailerPlaying] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
   useBannerAboveFooter(bannerRef);
 
@@ -145,15 +184,38 @@ export function CoLivingPage() {
                 <FadeIn delay={0.1}>
                   <figure className="bg-background text-foreground border border-foreground-faint rounded-md overflow-hidden">
                     <div className="aspect-video w-full bg-foreground/5">
-                      <iframe
-                        src={FEATURED_VIDEO.embedUrl}
-                        title={FEATURED_VIDEO.title}
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                        className="h-full w-full border-0"
-                      />
+                      {trailerPlaying ? (
+                        <iframe
+                          src={`${FEATURED_VIDEO.embedUrl}&autoplay=1`}
+                          title={FEATURED_VIDEO.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          allowFullScreen
+                          className="h-full w-full border-0"
+                        />
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setTrailerPlaying(true)}
+                          aria-label={`Play ${FEATURED_VIDEO.title}`}
+                          className="group relative block h-full w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground"
+                        >
+                          <img
+                            src={FEATURED_VIDEO.poster}
+                            alt={FEATURED_VIDEO.title}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 flex items-center justify-center bg-foreground/15 transition-colors duration-200 group-hover:bg-foreground/25"
+                          >
+                            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-foreground/85 text-background shadow-md transition-transform duration-200 motion-safe:group-hover:scale-105">
+                              <Play size={26} fill="currentColor" strokeWidth={1.5} className="ml-0.5" />
+                            </span>
+                          </span>
+                        </button>
+                      )}
                     </div>
                     <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 sm:px-5 border-t border-foreground-faint">
                       <span className="text-body text-foreground">
@@ -179,16 +241,9 @@ export function CoLivingPage() {
                       >
                         <div className="relative aspect-[2/3] w-full overflow-hidden bg-foreground/5">
                           {reel.videoSrc && !prefersReducedMotion ? (
-                            <video
+                            <ReelPreviewVideo
                               src={reel.videoSrc}
                               poster={reel.poster}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
-                              preload="metadata"
-                              aria-hidden="true"
-                              className="h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
                             />
                           ) : (
                             <img

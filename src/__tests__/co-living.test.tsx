@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { Router as WouterRouter } from "wouter";
 import { memoryLocation } from "wouter/memory-location";
@@ -136,11 +136,17 @@ describe("Co-Living page — content", () => {
     expect(contentColumn).toBeTruthy();
     expect(contentColumn!.parentElement).toHaveClass("max-w-7xl", "mx-auto", "page-gutter");
 
+    const playButton = screen.getByRole("button", {
+      name: "Play Fractal: An Experiment in Living (Trailer)",
+    });
+    expect(playButton).toBeTruthy();
+
+    fireEvent.click(playButton);
     const trailer = screen.getByTitle("Fractal: An Experiment in Living (Trailer)");
     expect(trailer.tagName).toBe("IFRAME");
     expect(trailer).toHaveAttribute(
       "src",
-      "https://www.youtube.com/embed/3HCyNaxEzU0?rel=0",
+      "https://www.youtube.com/embed/3HCyNaxEzU0?rel=0&autoplay=1",
     );
     expect(trailer).toHaveAttribute("allowfullscreen");
 
