@@ -1,7 +1,9 @@
 import { DISCORD_URL } from "@/data/member-links";
 import type { CSSProperties } from "react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { useBannerAboveFooter } from "@/hooks/useBannerAboveFooter";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SectorHeader } from "@/components/layout/SectorHeader";
@@ -10,6 +12,7 @@ import { FractalPattern } from "@/components/ui/FractalPattern";
 import { HousingMap } from "@/components/sections/HousingMap";
 import { CalloutCard } from "@/components/content/CalloutCard";
 import { OutboundLink } from "@/components/content/OutboundLink";
+import { SocialIcon } from "@/components/content/SocialIcon";
 import { ComponentColorScope } from "@/components/content/ComponentColorScope";
 import { CoLivingBannerSVG } from "@/components/house/CoLivingBannerSVG";
 import { HOUSES } from "@/data/houses";
@@ -18,14 +21,88 @@ import { HOUSES } from "@/data/houses";
 // presentation attributes); sourced from the canonical Co-Living (neighborhood) palette.
 const CO_LIVING_COLOR = HOUSES.find((h) => h.id === "neighborhood")!.palette.deep;
 
-const PHOTOS = [
-  { src: "/images/story/story-06.jpg", alt: "Community dinner at a Fractal house" },
-  { src: "/images/story/story-14.webp", alt: "Community brunch spread" },
-  { src: "/images/story/story-16.webp", alt: "Living room conversation" },
+const FEATURED_VIDEO = {
+  id: "3HCyNaxEzU0",
+  title: "Fractal: An Experiment in Living (Trailer)",
+  creator: "Jina Zhao",
+  embedUrl: "https://www.youtube.com/embed/3HCyNaxEzU0?rel=0",
+  poster: "/images/co-living/trailer-poster.webp",
+  url: "https://www.youtube.com/watch?v=3HCyNaxEzU0",
+} as const;
+
+interface InstagramReelItem {
+  readonly id: string;
+  readonly title: string;
+  readonly handle: string;
+  readonly url: string;
+  readonly poster: string;
+  readonly posterAlt: string;
+  /** Optional local MP4 preview (muted, looping); clicking still opens Instagram. */
+  readonly videoSrc?: string;
+}
+
+const INSTAGRAM_REELS: readonly InstagramReelItem[] = [
+  {
+    id: "DP0736mkfO1",
+    title: "Cohousing in New York",
+    handle: "@gaybritishbear",
+    url: "https://www.instagram.com/reel/DP0736mkfO1/",
+    poster: "/images/co-living/reel-cohousing-nyc.webp",
+    posterAlt: "Cohousing in New York — Instagram Reel by @gaybritishbear",
+    videoSrc: "/videos/co-living/reel-cohousing-nyc.mp4",
+  },
+  {
+    id: "Dbq14m-v6Gn",
+    title: "Live with Friends",
+    handle: "@morellomunch",
+    url: "https://www.instagram.com/reel/Dbq14m-v6Gn/",
+    poster: "/images/co-living/reel-live-with-friends.webp",
+    posterAlt: "Live with friends — Instagram Reel by @morellomunch",
+    videoSrc: "/videos/co-living/reel-live-with-friends.mp4",
+  },
 ];
+
+function ReelPreviewVideo({ src, poster }: { src: string; poster: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          void video.play()?.catch(() => {});
+        } else {
+          video.pause?.();
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      className="h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+    />
+  );
+}
 
 export function CoLivingPage() {
   const bannerRef = useRef<HTMLDivElement>(null);
+  const [trailerPlaying, setTrailerPlaying] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
   useBannerAboveFooter(bannerRef);
 
   return (
@@ -95,34 +172,115 @@ export function CoLivingPage() {
           </div>
         </section>
 
-        {/* Photo strip */}
-        <section className="w-full mt-10 md:mt-14">
+        {/* Life at Fractal — videos */}
+        <section className="w-full mt-16 md:mt-24">
           <div className="max-w-7xl mx-auto page-gutter">
             <div className="max-w-3xl mx-auto">
-              <FadeIn delay={0.1}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {PHOTOS.map((photo) => (
-                    <div
-                      key={photo.src}
-                      className="overflow-hidden rounded-sm aspect-[4/3]"
-                    >
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
+              <FadeIn>
+                <h2 className="text-title mb-4 md:mb-6">Life at Fractal</h2>
               </FadeIn>
+
+              <div className="space-y-6">
+                <FadeIn delay={0.1}>
+                  <figure className="bg-background text-foreground border border-foreground-faint rounded-md overflow-hidden">
+                    <div className="aspect-video w-full bg-foreground/5">
+                      {trailerPlaying ? (
+                        <iframe
+                          src={`${FEATURED_VIDEO.embedUrl}&autoplay=1`}
+                          title={FEATURED_VIDEO.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          allowFullScreen
+                          className="h-full w-full border-0"
+                        />
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setTrailerPlaying(true)}
+                          aria-label={`Play ${FEATURED_VIDEO.title}`}
+                          className="group relative block h-full w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground"
+                        >
+                          <img
+                            src={FEATURED_VIDEO.poster}
+                            alt={FEATURED_VIDEO.title}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 flex items-center justify-center bg-foreground/15 transition-colors duration-200 group-hover:bg-foreground/25"
+                          >
+                            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-foreground/85 text-background shadow-md transition-transform duration-200 motion-safe:group-hover:scale-105">
+                              <Play size={26} fill="currentColor" strokeWidth={1.5} className="ml-0.5" />
+                            </span>
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                    <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 sm:px-5 border-t border-foreground-faint">
+                      <span className="text-body text-foreground">
+                        {FEATURED_VIDEO.title}
+                      </span>
+                      <span className="text-aside text-foreground-muted">
+                        {FEATURED_VIDEO.creator}
+                      </span>
+                    </figcaption>
+                  </figure>
+                </FadeIn>
+
+                <FadeIn delay={0.15}>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {INSTAGRAM_REELS.map((reel) => (
+                      <a
+                        key={reel.id}
+                        href={reel.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${reel.title} by ${reel.handle} on Instagram (opens in a new tab)`}
+                        className="group flex flex-col bg-background text-foreground border border-foreground-faint rounded-md overflow-hidden transition-[border-color,transform,box-shadow] duration-200 hover:border-house-co-living-deep motion-safe:hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-house-co-living-light"
+                      >
+                        <div className="relative aspect-[2/3] w-full overflow-hidden bg-foreground/5">
+                          {reel.videoSrc && !prefersReducedMotion ? (
+                            <ReelPreviewVideo
+                              src={reel.videoSrc}
+                              poster={reel.poster}
+                            />
+                          ) : (
+                            <img
+                              src={reel.poster}
+                              alt={reel.posterAlt}
+                              loading="lazy"
+                              className="h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+                            />
+                          )}
+                        </div>
+                        <div className="flex flex-1 flex-col justify-between gap-2 px-4 py-3.5 sm:px-5 border-t border-foreground-faint">
+                          <p className="text-body text-foreground leading-snug">
+                            {reel.title}
+                          </p>
+                          <div className="flex items-center justify-between gap-2 pt-0.5">
+                            <span className="text-aside text-foreground-muted">
+                              {reel.handle}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 text-label text-house-co-living-deep">
+                              <SocialIcon kind="instagram" size={14} />
+                              Watch
+                              <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                            </span>
+                          </div>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </FadeIn>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Visiting NYC? callout — intentionally keeps its own narrower
-            max-w-xl box (not the Campus content column); only the map + photo
-            strip above track Campus width. */}
+            max-w-xl box (not the Campus content column); only the map + video
+            sections above track Campus width. */}
         <section className="w-full mt-16 md:mt-24">
           <div className="page-gutter max-w-xl mx-auto">
             <FadeIn delay={0.1}>
