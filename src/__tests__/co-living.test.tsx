@@ -127,4 +127,49 @@ describe("Co-Living page — content", () => {
     );
     expect(centeredSection).toBeTruthy();
   });
+
+  it("renders the Life at Fractal video section with the YouTube trailer and both Instagram Reels", () => {
+    renderCoLiving();
+
+    const heading = screen.getByRole("heading", { name: "Life at Fractal" });
+    const contentColumn = heading.closest(".max-w-3xl");
+    expect(contentColumn).toBeTruthy();
+    expect(contentColumn!.parentElement).toHaveClass("max-w-7xl", "mx-auto", "page-gutter");
+
+    const trailer = screen.getByTitle("Fractal: An Experiment in Living (Trailer)");
+    expect(trailer.tagName).toBe("IFRAME");
+    expect(trailer).toHaveAttribute(
+      "src",
+      "https://www.youtube.com/embed/3HCyNaxEzU0?rel=0",
+    );
+    expect(trailer).toHaveAttribute("allowfullscreen");
+
+    const cohousingReel = screen.getByRole("link", {
+      name: "Cohousing in New York by @gaybritishbear on Instagram (opens in a new tab)",
+    });
+    expect(cohousingReel).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/reel/DP0736mkfO1/",
+    );
+    expect(cohousingReel).toHaveAttribute("target", "_blank");
+    expect(cohousingReel).toHaveAttribute("rel", "noopener noreferrer");
+
+    const friendsReel = screen.getByRole("link", {
+      name: "Live with Friends by @morellomunch on Instagram (opens in a new tab)",
+    });
+    expect(friendsReel).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/reel/Dbq14m-v6Gn/",
+    );
+    expect(friendsReel).toHaveAttribute("target", "_blank");
+    expect(friendsReel).toHaveAttribute("rel", "noopener noreferrer");
+
+    // Featured trailer appears before the two Instagram Reels in DOM order.
+    expect(
+      trailer.compareDocumentPosition(cohousingReel) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      cohousingReel.compareDocumentPosition(friendsReel) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
 });
