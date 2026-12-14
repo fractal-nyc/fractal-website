@@ -153,6 +153,10 @@ describe("Co-Living page — content", () => {
     );
     expect(cohousingReel).toHaveAttribute("target", "_blank");
     expect(cohousingReel).toHaveAttribute("rel", "noopener noreferrer");
+    expect(cohousingReel.querySelector("video")).toHaveAttribute(
+      "src",
+      "/videos/co-living/reel-cohousing-nyc.mp4",
+    );
 
     const friendsReel = screen.getByRole("link", {
       name: "Live with Friends by @morellomunch on Instagram (opens in a new tab)",
@@ -163,6 +167,10 @@ describe("Co-Living page — content", () => {
     );
     expect(friendsReel).toHaveAttribute("target", "_blank");
     expect(friendsReel).toHaveAttribute("rel", "noopener noreferrer");
+    expect(friendsReel.querySelector("video")).toHaveAttribute(
+      "src",
+      "/videos/co-living/reel-live-with-friends.mp4",
+    );
 
     // Featured trailer appears before the two Instagram Reels in DOM order.
     expect(

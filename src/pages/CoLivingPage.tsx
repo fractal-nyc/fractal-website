@@ -54,6 +54,7 @@ const INSTAGRAM_REELS: readonly InstagramReelItem[] = [
     url: "https://www.instagram.com/reel/DP0736mkfO1/",
     poster: "/images/co-living/reel-cohousing-nyc.webp",
     posterAlt: "Cohousing in New York — Instagram Reel by @gaybritishbear",
+    videoSrc: "/videos/co-living/reel-cohousing-nyc.mp4",
   },
   {
     id: "Dbq14m-v6Gn",
@@ -62,6 +63,7 @@ const INSTAGRAM_REELS: readonly InstagramReelItem[] = [
     url: "https://www.instagram.com/reel/Dbq14m-v6Gn/",
     poster: "/images/co-living/reel-live-with-friends.webp",
     posterAlt: "Live with friends — Instagram Reel by @morellomunch",
+    videoSrc: "/videos/co-living/reel-live-with-friends.mp4",
   },
 ];
 
@@ -215,6 +217,7 @@ export function CoLivingPage() {
                               muted
                               loop
                               playsInline
+                              preload="metadata"
                               aria-hidden="true"
                               className="h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
                             />
