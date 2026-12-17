@@ -14,6 +14,7 @@ import { ComponentColorScope } from "@/components/content/ComponentColorScope";
 import { SECTIONS } from "@/data/houses";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useEffect } from "react";
+import { Link } from "wouter";
 
 // Story's single gold identity accent matches the octahedron Story face. Used
 // only as the SectorHeader letter/label tint.
@@ -106,6 +107,12 @@ export function Home() {
             </CalloutCard>
             </ComponentColorScope>
           </FadeIn>
+          <Link
+            href="/impact"
+            className="text-label mx-auto mt-5 flex min-h-11 w-fit items-center text-foreground-muted underline decoration-foreground/40 underline-offset-4 hover:text-foreground hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Impact dashboard
+          </Link>
         </div>
       </section>
 
