@@ -45,10 +45,10 @@ export const campus = {
   membersSince: "June 2024",
   payingMembersAtLeast: 147,
   membershipNote: "This count excludes day passes and memberships from our earlier billing system.",
-  sisterCampuses: [
-    { name: "Boston", url: "https://fractal.boston/" },
-    { name: "Geneva", url: "https://fractalgva.ch/" },
-  ],
+  sisterCampuses: {
+    boston: "https://fractal.boston/",
+    geneva: "https://fractalgva.ch/",
+  },
   accelerator: "https://fractalnyc.substack.com/p/announcing-the-fractal-campus-accelerator",
 } as const;
 

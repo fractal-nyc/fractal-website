@@ -25,7 +25,7 @@ const highlights = [
   {
     label: "FractalU students",
     value: `${university.studentsAtLeast.toLocaleString("en-US")}+`,
-    context: `First ${university.semesters} terms, repeats possible`,
+    context: `First ${university.semesters} terms, may include repeats`,
     href: "#university",
   },
   {
@@ -49,10 +49,10 @@ function Highlights() {
         <li key={label}>
           <a
             href={href}
-            className="group grid h-full grid-cols-[1fr_auto_auto] items-center gap-x-2 gap-y-1 py-4 hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 lg:grid-cols-[1fr_auto] lg:content-start lg:gap-y-3 lg:px-3 lg:py-6 xl:px-5"
+            className="group grid h-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 py-4 hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 lg:grid-cols-[1fr_auto] lg:content-start lg:gap-y-3 lg:px-3 lg:py-6 xl:px-5"
           >
-            <span className="text-label group-hover:underline underline-offset-4">{label}</span>
-            <span className="text-display row-span-2 lg:row-start-2 lg:col-span-2 lg:row-span-1">{value}</span>
+            <span className="text-label group-hover:underline underline-offset-4">{label}</span>{" "}
+            <span className="text-display row-span-2 lg:row-start-2 lg:col-span-2 lg:row-span-1">{value}</span>{" "}
             <span className="text-body text-foreground-muted col-start-1 row-start-2 lg:col-span-2 lg:row-start-3">{context}</span>
             <ArrowDown className="row-span-2 col-start-3 row-start-1 lg:col-start-2 lg:row-span-1" size={16} aria-hidden="true" />
           </a>
@@ -107,7 +107,7 @@ function Education() {
         <ol className="my-6 grid gap-3">
           {catalog.map(({ term, listings }) => (
             <li className="grid grid-cols-[7rem_1fr_2rem] items-center gap-3" key={term}>
-              <span className="text-body">{term}</span>
+              <span className="text-body">{term}</span>{" "}
               <span aria-hidden="true" className="bg-foreground/5 text-foreground">
                 <span
                   className="block h-3 bg-foreground text-background"
@@ -200,7 +200,7 @@ export function ImpactPage() {
         <Community />
         <section className="border-t py-12">
           <h2 className="text-title text-balance">What grew out of Fractal</h2>
-          <p className="text-body-lead mt-4">Here are three projects our neighbors went on to run independently.</p>
+          <p className="text-body-lead mt-4">Three independent projects with roots in our community.</p>
           <ul className="mt-6 grid gap-6 lg:grid-cols-3 lg:gap-10">
             {projects.map(({ name, story, source }) => (
               <li key={name}>
@@ -213,9 +213,9 @@ export function ImpactPage() {
             In 2025, the{" "}
             <OutboundLink href={campus.accelerator} variant="inline">Fractal Campus Accelerator</OutboundLink>{" "}
             helped launch about a dozen neighborhood campuses worldwide, including Geneva and Porto.
-            We now have sister campuses in{" "}
-            <OutboundLink href={campus.sisterCampuses[0].url} variant="inline">Boston</OutboundLink> and{" "}
-            <OutboundLink href={campus.sisterCampuses[1].url} variant="inline">Geneva</OutboundLink>.
+            Our two sister campuses are in{" "}
+            <OutboundLink href={campus.sisterCampuses.boston} variant="inline">Boston</OutboundLink> and{" "}
+            <OutboundLink href={campus.sisterCampuses.geneva} variant="inline">Geneva</OutboundLink>.
           </p>
         </section>
         <section className="border-t pt-8">
