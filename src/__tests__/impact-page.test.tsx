@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
 
@@ -18,27 +18,41 @@ afterEach(() => {
 });
 
 describe("Impact dashboard", () => {
-  it.each([320, 375, 1024, 1280])("renders directly and links each figure to its explanation at %ipx", (width) => {
+  it.each([320, 375, 1024, 1280])("renders six plain label and number pairs at %ipx", (width) => {
     const { container } = openPage("/impact", width);
     expect(screen.getByRole("heading", { level: 1, name: "Fractal in numbers" })).toBeVisible();
-    expect(screen.getByText("December 2026 update")).toHaveAttribute("datetime", "2026-12-01");
     expect(document.title).toBe("Fractal in numbers | Fractal NYC");
     expect(document.documentElement.style.getPropertyValue("--page-background")).toBe("var(--color-background)");
     expect(container.querySelector("[data-site-navbar]")).toBeInTheDocument();
     expect(container.querySelector("[data-site-footer]")).toBeInTheDocument();
-    const highlights = screen.getByRole("link", { name: /AI Accelerator 67/ }).closest("ul")!;
-    expect(highlights).toHaveClass("grid-cols-1", "lg:grid-cols-4");
-    const jumps = within(highlights).getAllByRole("link");
-    expect(jumps.map((jump) => jump.getAttribute("href"))).toEqual([
-      "#enrollment", "#university", "#catalog", "#events",
+
+    const figures = container.querySelector("dl")!;
+    expect(figures).toHaveClass("grid-cols-1", "@min-[17rem]:grid-cols-2", "@min-[48rem]:lg:grid-cols-3");
+    expect(figures.querySelector("a, button, svg, p")).toBeNull();
+    expect(Array.from(figures.children, (pair) => [
+      pair.querySelector("dt")?.textContent, pair.querySelector("dd")?.textContent,
+    ])).toEqual([
+      ["AI students", "150+"],
+      ["FractalU students", "2,000+"],
+      ["FractalU classes", "200+"],
+      ["Community events", "1,000+"],
+      ["Guest signups", "12,000+"],
+      ["Residents to date", "200+"],
     ]);
-    for (const jump of jumps) {
-      expect(container.querySelector(jump.getAttribute("href")!)).toHaveClass("scroll-mt-32");
-    }
-    expect(jumps[0]).toHaveAccessibleName(/AI Accelerator 67.*Students across 3 cohorts in 2026/);
-    expect(jumps[1]).toHaveAccessibleName(/FractalU About 2,000 Course enrollments through Fall 2026/);
-    expect(jumps[2]).toHaveAccessibleName(/Catalog listings 241.*11 semesters/);
-    expect(jumps[3]).toHaveAccessibleName(/Community events About 1,000.*2022 to September 3, 2026/);
+    expect(screen.getByText("12,000+")).toHaveClass("whitespace-nowrap");
+  });
+
+  it("puts the student story directly between the figures and the only remaining section", () => {
+    const { container } = openPage("/impact");
+    const figures = container.querySelector("dl")!;
+    const story = screen.getByRole("link", { name: "One student’s income story" });
+    const projects = screen.getByRole("heading", { level: 2, name: "What grew out of Fractal" });
+    expect(figures.nextElementSibling).toContainElement(story);
+    expect(figures.nextElementSibling?.nextElementSibling).toContainElement(projects);
+    expect(story).toHaveClass("underline");
+    expect(screen.getAllByRole("heading")).toHaveLength(2);
+    expect(container.querySelector("details, table, figure, time, a[href^='#']")).toBeNull();
+    expect(container.querySelector("main")).not.toHaveTextContent(/Campus & co-living|How we count|semester|Luma/);
   });
 
   it.each([375, 1280])("keeps the single home link below the final callout and out of navigation at %ipx", (width) => {
@@ -64,95 +78,16 @@ describe("Impact dashboard", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Fractal in numbers" })).toBeVisible();
   });
 
-  it("deduplicates AI Accelerator seats and separates Bootcamp estimates from roster counts", () => {
+  it("links to public stories and the first-party Campus Accelerator archive", () => {
     openPage("/impact");
-    for (const [month, seats] of [["July", "25"], ["September", "23"], ["November", "29"]]) {
-      expect(screen.getByText(`${month} 2026 cohort`).nextElementSibling).toHaveTextContent(seats);
-    }
-    expect(screen.getByText("67 students").parentElement).toHaveTextContent(/77 seats.*10 repeat enrollments/);
-    expect(screen.getByText(/December 1, 2026 count/)).toHaveTextContent(/includes free seats and excludes staff and auditors.*completion/);
-    expect(screen.getByText(/Payment records suggest/)).toHaveTextContent(
-      /about 90 enrollments.*deposits.*6 cohort rosters document 78 attendees from summer 2024 through spring 2026.*Accelerator/,
-    );
-    expect(screen.queryByText(/121 people enrolled/)).not.toBeInTheDocument();
-  });
-
-  it("explains the FractalU enrollment estimate using the first five terms as a baseline", () => {
-    openPage("/impact");
-    expect(screen.getByText("about 2,000 course enrollments").parentElement).toHaveTextContent(/Fall 2026.*counts three times/);
-    expect(screen.getByText(/By May 2025/)).toHaveTextContent(/62 instructors.*100\+ classes.*1,000\+ students.*first 5 semesters/);
-    const summary = screen.getByText("How we estimate course enrollments");
-    fireEvent.click(summary);
-    expect(summary.closest("details")).toHaveAttribute("open");
-    expect(screen.getByText(/1,000 students across 123 early listings/)).toHaveTextContent(
-      /8.1 enrollments per listing.*241 listings.*nearest hundred/,
-    );
-  });
-
-  it("shows exact semester values outside the decorative bars and scales from zero to the largest listing count", () => {
-    openPage("/impact");
-    const chart = screen.getByRole("figure", { name: "FractalU catalog by semester" });
-    expect(chart).toHaveTextContent("241 offerings listed over 11 semesters");
-    expect(chart).toHaveTextContent(/partner courses.*canceled classes/);
-    const rows = within(chart).getAllByRole("listitem");
-    const counts = [4, 27, 30, 37, 25, 25, 17, 17, 16, 24, 19];
-    expect(rows).toHaveLength(counts.length);
-    expect(rows[0]).toHaveTextContent("Fall 2023");
-    expect(rows.at(-1)).toHaveTextContent("Fall 2026");
-    rows.forEach((row, index) => {
-      expect(within(row).getByText(String(counts[index]))).toBeVisible();
-      const bar = row.querySelector<HTMLElement>('[aria-hidden="true"] > span')!;
-      expect(parseFloat(bar.style.width)).toBeCloseTo((counts[index] / 37) * 100);
-    });
-  });
-
-  it("rounds the broader event estimate once and explains where sources overlap", () => {
-    openPage("/impact");
-    expect(screen.getByText("about 1,000 gatherings").parentElement).toHaveTextContent(/2022 through September 3, 2026/);
-    expect(screen.getByRole("link", { name: "Sunday dinners" }).closest("dt")?.nextElementSibling).toHaveTextContent("About 50");
-    expect(screen.getByRole("link", { name: "Merlin’s Place events" }).closest("dt")?.nextElementSibling).toHaveTextContent("250+");
-    expect(screen.getByText("Campus calendar listings").nextElementSibling).toHaveTextContent("571");
-    expect(screen.getByText("Additional Partiful invites").nextElementSibling).toHaveTextContent("About 100");
-    expect(screen.getByText(/calendar and Partiful counts/)).toHaveTextContent(/May 2024 through September 3, 2026/);
-    const summary = screen.getByText("How we checked for overlap");
-    fireEvent.click(summary);
-    expect(summary.closest("details")).toHaveAttribute("open");
-    expect(summary.closest("details")).toHaveTextContent(
-      /3 calendar listings from April 2024.*titles, dates, hosts and locations.*101 invitations that appeared distinct/,
-    );
-    expect(summary.closest("details")).toHaveTextContent(/missed private events.*cancellations and duplicates/);
-  });
-
-  it("reports Luma registration coverage and membership with their September cutoff", () => {
-    openPage("/impact");
-    const table = screen.getByRole("table", { name: /recorded registrations/ });
-    expect(table.closest("section")).toHaveTextContent(/Luma.*April 2024 through September 3, 2026/);
-    expect(within(table).getByRole("row", { name: "Apr–Dec 2024 143 2,686" })).toBeInTheDocument();
-    expect(within(table).getByRole("row", { name: "2025 219 6,259" })).toBeInTheDocument();
-    expect(within(table).getByRole("row", { name: "Jan–Sep 3, 2026 212 3,632" })).toBeInTheDocument();
-    expect(within(table).getByRole("row", { name: "Total 574 12,577" })).toBeInTheDocument();
-    expect(screen.getByText(/Of 574 past listings/)).toHaveTextContent(
-      /391 showed one or more signups.*more than once.*don’t confirm attendance/,
-    );
-    expect(screen.getByText(/From June 2024 through September 3, 2026/)).toHaveTextContent(/at least 147 people.*excludes day passes/);
-    expect(screen.getByText(/original apartment building/)).toHaveTextContent(/40\+ Fractal residents.*10 more co-living houses/);
-    expect(screen.getByRole("link", { name: "co-living houses" })).toHaveAttribute("href", "/co-living");
-  });
-
-  it("links to public sources for the snapshot and independent projects", () => {
-    openPage("/impact");
-    expect(screen.getByText(/Three independent projects/)).toBeVisible();
+    expect(screen.getByText(/started a third space together/)).toBeVisible();
     const sources = {
       "One student’s income story": "https://andrewjrose.substack.com/p/how-harrison-3xed-his-income-in-7",
-      "first 5 semesters": "https://prigoose.substack.com/p/how-to-start-a-university",
-      "Semester archives": "https://fractaluniversity.substack.com/archive",
-      "Sunday dinners": "https://tweets.malcolmocean.com/threads/first-follower-dinner-parties/",
-      "Merlin’s Place events": "https://supernuclear.substack.com/p/case-study-merlins-place",
-      "NYC events calendar": "https://lu.ma/nyc-tech",
       "Maximum New York": "https://www.maximumnewyork.com/about",
       "Close Reading NYC": "https://closereadingnyc.substack.com/p/what-i-learned-at-fractal",
       "Merlin’s Place": "https://supernuclear.substack.com/p/case-study-merlins-place",
-      "Fractal Campus Accelerator": "https://fractalnyc.substack.com/p/announcing-the-fractal-campus-accelerator",
+      Boston: "https://fractal.boston/",
+      Geneva: "https://fractalgva.ch/",
     };
     for (const [name, href] of Object.entries(sources)) {
       const source = screen.getByRole("link", { name });
@@ -160,5 +95,12 @@ describe("Impact dashboard", () => {
       expect(source).toHaveAttribute("target", "_blank");
       expect(source).toHaveAttribute("rel", "noopener noreferrer");
     }
+
+    const accelerator = screen.getByRole("link", { name: "Fractal Campus Accelerator" });
+    expect(accelerator).toHaveAttribute("href", "/cap");
+    expect(accelerator).not.toHaveAttribute("target");
+    fireEvent.click(accelerator);
+    expect(window.location.pathname).toBe("/cap");
+    expect(screen.getByText("Historical archive")).toBeVisible();
   });
 });
