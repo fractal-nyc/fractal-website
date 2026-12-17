@@ -46,15 +46,15 @@ function Highlights() {
   return (
     <ul className="grid grid-cols-1 divide-y border-y lg:grid-cols-4 lg:divide-x lg:divide-y-0">
       {highlights.map(({ label, value, context, href }) => (
-        <li key={label}>
+        <li key={label} className="@container min-w-0">
           <a
             href={href}
-            className="group grid h-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 py-4 hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 lg:grid-cols-[1fr_auto] lg:content-start lg:gap-y-3 lg:px-3 lg:py-6 xl:px-5"
+            className="group grid h-full grid-cols-[minmax(0,1fr)_auto] @min-[17rem]:max-lg:grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 py-4 hover:bg-foreground/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 lg:content-start lg:gap-y-3 lg:px-3 lg:py-6 @min-[16rem]:lg:px-5"
           >
             <span className="text-label group-hover:underline underline-offset-4">{label}</span>{" "}
-            <span className="text-display row-span-2 lg:row-start-2 lg:col-span-2 lg:row-span-1">{value}</span>{" "}
-            <span className="text-body text-foreground-muted col-start-1 row-start-2 lg:col-span-2 lg:row-start-3">{context}</span>
-            <ArrowDown className="row-span-2 col-start-3 row-start-1 lg:col-start-2 lg:row-span-1" size={16} aria-hidden="true" />
+            <span className="text-display col-span-2 whitespace-nowrap @min-[17rem]:max-lg:col-auto @min-[17rem]:max-lg:row-span-2 text-[length:min(var(--text-4xl),25cqi)]! md:text-[length:min(var(--text-7xl),23cqi)]!">{value}</span>{" "}
+            <span className="text-body text-foreground-muted col-span-2 @min-[17rem]:max-lg:col-span-1">{context}</span>
+            <ArrowDown className="col-start-2 row-start-1 @min-[17rem]:max-lg:col-start-3 @min-[17rem]:max-lg:row-[1/span_2]" size={16} aria-hidden="true" />
           </a>
         </li>
       ))}
@@ -64,7 +64,7 @@ function Highlights() {
 
 function Education() {
   return (
-    <div className="grid gap-10 py-12 lg:grid-cols-2 lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 py-12 lg:grid-cols-2 lg:gap-16">
       <div className="space-y-8">
         <section id="enrollment" className="scroll-mt-32">
           <h2 className="text-subtitle">Bootcamp &amp; AI Accelerator</h2>
@@ -99,16 +99,16 @@ function Education() {
         </section>
       </div>
 
-      <figure className="border-t pt-8 lg:border-0 lg:pt-0" aria-labelledby="catalog-title">
+      <figure className="@container min-w-0 border-t pt-8 lg:border-0 lg:pt-0" aria-labelledby="catalog-title">
         <figcaption>
           <h2 id="catalog-title" className="text-subtitle">FractalU catalog by semester</h2>
           <p className="text-body mt-3">{offerings} offerings listed over {catalog.length} semesters</p>
         </figcaption>
-        <ol className="my-6 grid gap-3">
+        <ol className="my-6 grid grid-cols-1 gap-3">
           {catalog.map(({ term, listings }) => (
-            <li className="grid grid-cols-[7rem_1fr_2rem] items-center gap-3" key={term}>
+            <li className="grid grid-cols-[1fr_auto] items-center gap-2 @min-[16rem]:grid-cols-[7rem_1fr_2rem] @min-[16rem]:gap-3" key={term}>
               <span className="text-body">{term}</span>{" "}
-              <span aria-hidden="true" className="bg-foreground/5 text-foreground">
+              <span aria-hidden="true" className="bg-foreground/5 text-foreground @max-[16rem]:col-span-2 @max-[16rem]:row-start-2">
                 <span
                   className="block h-3 bg-foreground text-background"
                   style={{ width: `${(listings / maxListings) * 100}%` }}
@@ -127,7 +127,7 @@ function Education() {
 
 function Community() {
   return (
-    <div className="grid gap-10 border-t py-12 lg:grid-cols-2 lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 border-t py-12 lg:grid-cols-2 lg:gap-16">
       <section className="space-y-4">
         <h2 className="text-subtitle">Campus &amp; co-living</h2>
         <p className="text-body">
@@ -144,11 +144,11 @@ function Community() {
         </p>
       </section>
 
-      <section id="events" className="scroll-mt-32">
+      <section id="events" className="@container min-w-0 scroll-mt-32">
         <h2 className="text-subtitle">Fractal Campus NYC calendar</h2>
-        <table className="text-body my-4 w-full text-right tabular-nums">
+        <table className="text-body my-4 w-full text-right tabular-nums @max-[16rem]:[&_tr]:grid @max-[16rem]:[&_th]:text-left @max-[16rem]:[&_td]:flex @max-[16rem]:[&_td]:justify-between @max-[16rem]:[&_td]:pb-2">
           <caption className="sr-only">Past event listings and recorded registrations by period</caption>
-          <thead className="text-label">
+          <thead className="text-label @max-[16rem]:sr-only">
             <tr>
               <th scope="col" className="py-2 text-left font-medium">Period</th>
               <th scope="col" className="px-2 font-medium">Events</th>
@@ -159,16 +159,28 @@ function Community() {
             {campus.periods.map(({ period, events, registrations }) => (
               <tr key={period} className="border-t">
                 <th scope="row" className="py-2 text-left font-normal">{period}</th>
-                <td className="px-2">{events}</td>
-                <td>{registrations.toLocaleString("en-US")}</td>
+                <td className="@min-[16rem]:px-2">
+                  <span aria-hidden="true" className="text-label @min-[16rem]:hidden">Events</span>
+                  {events}
+                </td>
+                <td>
+                  <span aria-hidden="true" className="text-label @min-[16rem]:hidden">Signups</span>
+                  {registrations.toLocaleString("en-US")}
+                </td>
               </tr>
             ))}
           </tbody>
           <tfoot>
             <tr className="border-t font-semibold">
               <th scope="row" className="py-2 text-left font-semibold">Total</th>
-              <td className="px-2">{events}</td>
-              <td>{registrations.toLocaleString("en-US")}</td>
+              <td className="@min-[16rem]:px-2">
+                <span aria-hidden="true" className="text-label @min-[16rem]:hidden">Events</span>
+                {events}
+              </td>
+              <td>
+                <span aria-hidden="true" className="text-label @min-[16rem]:hidden">Signups</span>
+                {registrations.toLocaleString("en-US")}
+              </td>
             </tr>
           </tfoot>
         </table>
