@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { Switch, Route, Redirect, Router as WouterRouter, useLocation } from "wouter";
 import { Home } from "@/pages/Home";
+import { ImpactPage } from "@/pages/ImpactPage";
 import { ProtocolPage } from "@/pages/ProtocolPage";
 import { CoLivingPage } from "@/pages/CoLivingPage";
 import { EventsPage } from "@/pages/EventsPage";
@@ -21,6 +22,7 @@ const DEFAULT_PAGE_BACKGROUND = "var(--color-background)";
 
 const PAGE_BACKGROUND_BY_ROUTE: Record<string, string> = {
   "/": DEFAULT_PAGE_BACKGROUND,
+  "/impact": DEFAULT_PAGE_BACKGROUND,
   "/the-protocol": DEFAULT_PAGE_BACKGROUND,
   "/people": "var(--color-section-people)",
   "/people/add": "var(--color-section-people)",
@@ -91,6 +93,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/impact" component={ImpactPage} />
       <Route path="/the-protocol" component={ProtocolPage} />
       <Route path="/co-living" component={CoLivingPage} />
       <Route path="/campus" component={CampusPage} />

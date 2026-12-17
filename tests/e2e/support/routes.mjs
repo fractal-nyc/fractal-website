@@ -1,5 +1,6 @@
 export const RENDERED_ROUTES = [
   "/",
+  "/impact",
   "/the-protocol",
   "/co-living",
   "/campus",
