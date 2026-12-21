@@ -502,6 +502,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Joe Pisano",
     role: "Facilities manager, Fractal Campus",
+    photo: "/images/people/joe-pisano.webp",
   },
   {
     name: "Julianna Roberts",

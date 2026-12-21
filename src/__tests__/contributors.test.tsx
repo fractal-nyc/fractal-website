@@ -168,6 +168,7 @@ describe("contributors data", () => {
     expect(CONTRIBUTORS.find((person) => person.name === "Joe Pisano")).toEqual({
       name: "Joe Pisano",
       role: "Facilities manager, Fractal Campus",
+      photo: "/images/people/joe-pisano.webp",
     });
     expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Joe Pisano")!)).toEqual([]);
     expect(names.indexOf("Kez Knopp")).toBeLessThan(names.indexOf("Konrad Seifert"));
@@ -400,7 +401,7 @@ describe("contributor photos", () => {
 
   it("points every photo at a WebP file that exists, and ships no unused photos", () => {
     const withPhoto = CONTRIBUTORS.filter((person) => person.photo);
-    expect(withPhoto).toHaveLength(102);
+    expect(withPhoto).toHaveLength(103);
     expect(CONTRIBUTORS.find((person) => person.name === "Anna Gregor")?.photo).toBe(
       "/images/people/anna-gregor.webp",
     );
@@ -416,7 +417,9 @@ describe("contributor photos", () => {
     expect(CONTRIBUTORS.find((person) => person.name === "Derek Razo")?.photo).toBe(
       "/images/people/derek-razo.webp",
     );
-    expect(CONTRIBUTORS.find((person) => person.name === "Joe Pisano")?.photo).toBeUndefined();
+    expect(CONTRIBUTORS.find((person) => person.name === "Joe Pisano")?.photo).toBe(
+      "/images/people/joe-pisano.webp",
+    );
     expect(CONTRIBUTORS.find((person) => person.name === "Zu Shi")?.photo).toBe(
       "/images/people/zu-shi.webp",
     );
