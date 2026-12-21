@@ -23,14 +23,14 @@ function renderPeoplePage() {
 }
 
 describe("contributors data", () => {
-  it("lists 112 contributors, including the Fractal Brunch hosts", () => {
-    expect(CONTRIBUTORS).toHaveLength(112);
+  it("lists 119 contributors, including the Fractal Brunch hosts", () => {
+    expect(CONTRIBUTORS).toHaveLength(119);
     const names = CONTRIBUTORS.map((person) => person.name);
     expect(names).toEqual(
       [...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
     );
     expect(names[0]).toBe("Aaron Williams");
-    expect(names.at(-1)).toBe("Zachary Stephens");
+    expect(names.at(-1)).toBe("Zu Shi");
     expect(names.indexOf("Aaron Williams")).toBeLessThan(names.indexOf("Akpanoluo Etteh"));
     expect(names.indexOf("Akpanoluo Etteh")).toBeLessThan(names.indexOf("Alejandro Pumarejo"));
     expect(CONTRIBUTORS.find((person) => person.name === "Akpanoluo Etteh")).toEqual({
@@ -126,6 +126,69 @@ describe("contributors data", () => {
     expect(CONTRIBUTORS.find((person) => person.name === "Taco Belle")?.role).toBe(
       "FractalU instructor, Communication, Conflict, and Reality",
     );
+    expect(names.indexOf("David Shimel")).toBeLessThan(names.indexOf("Derek Razo"));
+    expect(names.indexOf("Derek Razo")).toBeLessThan(names.indexOf("Dorothy Ren"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Derek Razo")).toEqual({
+      name: "Derek Razo",
+      role: "Sales Coach, Fractal Accelerator",
+      photo: "/images/people/derek-razo.webp",
+    });
+    expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Derek Razo")!)).toEqual([]);
+    expect(names.indexOf("Alejandro Pumarejo")).toBeLessThan(names.indexOf("Alex Grin"));
+    expect(names.indexOf("Alex Grin")).toBeLessThan(names.indexOf("Alex Petralia"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Alex Grin")).toEqual({
+      name: "Alex Grin",
+      role: "Co-founder, [Fractal Boston](https://fractal.boston/)",
+      photo: "/images/people/alex-grin.webp",
+      twitter: "https://x.com/grin_io",
+      substack: "https://substack.com/@grin",
+      website: "https://grin.io",
+    });
+    expect(names.indexOf("Bea")).toBeLessThan(names.indexOf("Ben Orenstein"));
+    expect(names.indexOf("Ben Orenstein")).toBeLessThan(names.indexOf("Brendan Donovan"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Ben Orenstein")).toEqual({
+      name: "Ben Orenstein",
+      role: "Co-founder, [Fractal Boston](https://fractal.boston/)",
+      photo: "/images/people/ben-orenstein.webp",
+      twitter: "https://x.com/r00k",
+      substack: "https://substack.com/@benorenstein",
+      website: "https://ben.net",
+    });
+    expect(names.indexOf("Chandiran Dhukkaram")).toBeLessThan(names.indexOf("Chiara Gerosa"));
+    expect(names.indexOf("Chiara Gerosa")).toBeLessThan(names.indexOf("Chris Kroenke"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Chiara Gerosa")).toEqual({
+      name: "Chiara Gerosa",
+      role: "Co-founder, [Fractal Geneva](https://fractalgva.ch/)",
+      photo: "/images/people/chiara-gerosa.webp",
+      twitter: "https://x.com/chiaragerosa",
+      substack: "https://notquitechiara.substack.com/",
+    });
+    expect(names.indexOf("Jocelyn Orante")).toBeLessThan(names.indexOf("Joe Pisano"));
+    expect(names.indexOf("Joe Pisano")).toBeLessThan(names.indexOf("Julianna Roberts"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Joe Pisano")).toEqual({
+      name: "Joe Pisano",
+      role: "Facilities manager, Fractal Campus",
+      photo: "/images/people/joe-pisano.webp",
+    });
+    expect(contributorLinks(CONTRIBUTORS.find((person) => person.name === "Joe Pisano")!)).toEqual([]);
+    expect(names.indexOf("Kez Knopp")).toBeLessThan(names.indexOf("Konrad Seifert"));
+    expect(names.indexOf("Konrad Seifert")).toBeLessThan(names.indexOf("Kshitij Lauria"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Konrad Seifert")).toEqual({
+      name: "Konrad Seifert",
+      role: "Co-founder, [Fractal Geneva](https://fractalgva.ch/)",
+      photo: "/images/people/konrad-seifert.webp",
+      twitter: "https://x.com/praeterproptr",
+      substack: "https://konradseifert.substack.com/",
+      website: "https://konrads.link",
+    });
+    expect(names.indexOf("Zachary Stephens")).toBeLessThan(names.indexOf("Zu Shi"));
+    expect(CONTRIBUTORS.find((person) => person.name === "Zu Shi")).toEqual({
+      name: "Zu Shi",
+      role: "Co-founder, [Merlin’s Place](https://supernuclear.substack.com/p/case-study-merlins-place)",
+      photo: "/images/people/zu-shi.webp",
+      twitter: "https://x.com/__zushi",
+      substack: "https://substack.com/@zushi",
+    });
   });
 
   it("keeps only the public role and links", () => {
@@ -287,7 +350,39 @@ describe("contributors data", () => {
       "https://sebastiancooperhodge.com",
       "https://www.instagram.com/sebastianhodge",
     ]);
+    expect(CONTRIBUTORS.find((person) => person.name === "Sebastian Hodge")).toEqual({
+      name: "Sebastian Hodge",
+      role: "Muralist, Fractal Campus",
+      photo: "/images/people/sebastian-hodge.webp",
+      website: "https://sebastiancooperhodge.com",
+      instagram: "https://www.instagram.com/sebastianhodge",
+    });
+    expect(hrefs("Alex Grin")).toEqual([
+      "https://x.com/grin_io",
+      "https://substack.com/@grin",
+      "https://grin.io",
+    ]);
+    expect(hrefs("Ben Orenstein")).toEqual([
+      "https://x.com/r00k",
+      "https://substack.com/@benorenstein",
+      "https://ben.net",
+    ]);
+    expect(hrefs("Chiara Gerosa")).toEqual([
+      "https://x.com/chiaragerosa",
+      "https://notquitechiara.substack.com/",
+    ]);
+    expect(hrefs("Konrad Seifert")).toEqual([
+      "https://x.com/praeterproptr",
+      "https://konradseifert.substack.com/",
+      "https://konrads.link",
+    ]);
+    expect(hrefs("Zu Shi")).toEqual([
+      "https://x.com/__zushi",
+      "https://substack.com/@zushi",
+    ]);
     expect(hrefs("Shantanu Bala")).toEqual([]);
+    expect(hrefs("Derek Razo")).toEqual([]);
+    expect(hrefs("Joe Pisano")).toEqual([]);
     expect(hrefs("Sue Morrison")).toEqual([]);
   });
 });
@@ -306,7 +401,7 @@ describe("contributor photos", () => {
 
   it("points every photo at a WebP file that exists, and ships no unused photos", () => {
     const withPhoto = CONTRIBUTORS.filter((person) => person.photo);
-    expect(withPhoto).toHaveLength(96);
+    expect(withPhoto).toHaveLength(103);
     expect(CONTRIBUTORS.find((person) => person.name === "Anna Gregor")?.photo).toBe(
       "/images/people/anna-gregor.webp",
     );
@@ -318,6 +413,15 @@ describe("contributor photos", () => {
     );
     expect(CONTRIBUTORS.find((person) => person.name === "Sue Morrison")?.photo).toBe(
       "/images/people/sue-morrison.webp",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Derek Razo")?.photo).toBe(
+      "/images/people/derek-razo.webp",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Joe Pisano")?.photo).toBe(
+      "/images/people/joe-pisano.webp",
+    );
+    expect(CONTRIBUTORS.find((person) => person.name === "Zu Shi")?.photo).toBe(
+      "/images/people/zu-shi.webp",
     );
     const used = new Set<string>();
     for (const person of withPhoto) {
@@ -433,6 +537,21 @@ describe("linked roles", () => {
     expect(closeReading).toHaveAttribute("target", "_blank");
     expect(closeReading).toHaveAttribute("rel", "noopener noreferrer");
     expect(closeReading.previousSibling?.textContent).toBe("Founder, ");
+    const boston = entry("Alex Grin").querySelector("p a")!;
+    expect(entry("Alex Grin").querySelector("p")).toHaveTextContent("Co-founder, Fractal Boston");
+    expect(boston).toHaveTextContent("Fractal Boston");
+    expect(boston).toHaveAttribute("href", "https://fractal.boston/");
+    const geneva = entry("Chiara Gerosa").querySelector("p a")!;
+    expect(entry("Chiara Gerosa").querySelector("p")).toHaveTextContent("Co-founder, Fractal Geneva");
+    expect(geneva).toHaveTextContent("Fractal Geneva");
+    expect(geneva).toHaveAttribute("href", "https://fractalgva.ch/");
+    const zuMerlin = entry("Zu Shi").querySelector("p a")!;
+    expect(entry("Zu Shi").querySelector("p")).toHaveTextContent("Co-founder, Merlin’s Place");
+    expect(zuMerlin).toHaveTextContent("Merlin’s Place");
+    expect(zuMerlin).toHaveAttribute(
+      "href",
+      "https://supernuclear.substack.com/p/case-study-merlins-place",
+    );
     expect(linkNamed("Elena Navarrete, Substack")).toHaveAttribute(
       "href",
       "https://closereadingnyc.substack.com/",
@@ -472,7 +591,7 @@ describe("Contributors page", () => {
     const contributors = screen.getByRole("heading", { level: 2, name: "Contributors" });
     expect(contributors.compareDocumentPosition(screen.getByText("Here are some of Fractal's contributors...")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    // Plain DOM lookups: 112 role queries are slow enough in jsdom to time out
+    // Plain DOM lookups: 119 role queries are slow enough in jsdom to time out
     // when the whole suite runs in parallel.
     const entries = Array.from(document.querySelectorAll("[data-contributor]"));
     expect(entries).toHaveLength(CONTRIBUTORS.length);

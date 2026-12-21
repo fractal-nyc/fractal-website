@@ -162,6 +162,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "FractalU instructor, Short Stories: Formal Possibilities",
   },
   {
+    name: "Alex Grin",
+    role: "Co-founder, [Fractal Boston](https://fractal.boston/)",
+    photo: "/images/people/alex-grin.webp",
+    twitter: "https://x.com/grin_io",
+    substack: "https://substack.com/@grin",
+    website: "https://grin.io",
+  },
+  {
     name: "Alex Petralia",
     role: "FractalU instructor, SQL",
     photo: "/images/people/alex-petralia.webp",
@@ -246,6 +254,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     twitter: "https://x.com/babieswithb",
   },
   {
+    name: "Ben Orenstein",
+    role: "Co-founder, [Fractal Boston](https://fractal.boston/)",
+    photo: "/images/people/ben-orenstein.webp",
+    twitter: "https://x.com/r00k",
+    substack: "https://substack.com/@benorenstein",
+    website: "https://ben.net",
+  },
+  {
     name: "Brendan Donovan",
     role: "FractalU instructor, Music Producers’ Workshop",
   },
@@ -275,6 +291,13 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     role: "Host, SideQuest IRL",
     photo: "/images/people/chandiran-dhukkaram.webp",
     twitter: "https://x.com/patxnoir",
+  },
+  {
+    name: "Chiara Gerosa",
+    role: "Co-founder, [Fractal Geneva](https://fractalgva.ch/)",
+    photo: "/images/people/chiara-gerosa.webp",
+    twitter: "https://x.com/chiaragerosa",
+    substack: "https://notquitechiara.substack.com/",
   },
   {
     name: "Chris Kroenke",
@@ -344,6 +367,11 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "http://davidshimel.com",
     instagram: "https://instagram.com/davidshimel",
     other: ["https://www.youtube.com/davidshimel", "https://soundcloud.com/fvn-stvff", "https://open.spotify.com/artist/6RD5KbCKJe6q1eZnsozWWl"],
+  },
+  {
+    name: "Derek Razo",
+    role: "Sales Coach, Fractal Accelerator",
+    photo: "/images/people/derek-razo.webp",
   },
   {
     name: "Dorothy Ren",
@@ -472,6 +500,11 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     website: "https://www.jocelynorante.com",
   },
   {
+    name: "Joe Pisano",
+    role: "Facilities manager, Fractal Campus",
+    photo: "/images/people/joe-pisano.webp",
+  },
+  {
     name: "Julianna Roberts",
     role: "Designer, FractalNYC.com",
     photo: "/images/people/julianna-roberts.webp",
@@ -502,6 +535,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Kez Knopp",
     role: "FractalU instructor, Relational Repair",
+  },
+  {
+    name: "Konrad Seifert",
+    role: "Co-founder, [Fractal Geneva](https://fractalgva.ch/)",
+    photo: "/images/people/konrad-seifert.webp",
+    twitter: "https://x.com/praeterproptr",
+    substack: "https://konradseifert.substack.com/",
+    website: "https://konrads.link",
   },
   {
     name: "Kshitij Lauria",
@@ -740,7 +781,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Sebastian Hodge",
-    role: "FractalU instructor, Collaborative Drawing",
+    role: "Muralist, Fractal Campus",
     photo: "/images/people/sebastian-hodge.webp",
     website: "https://sebastiancooperhodge.com",
     instagram: "https://www.instagram.com/sebastianhodge",
@@ -835,5 +876,12 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     name: "Zachary Stephens",
     role: "FractalU instructor, Intelligent Partner Training",
+  },
+  {
+    name: "Zu Shi",
+    role: "Co-founder, [Merlin’s Place](https://supernuclear.substack.com/p/case-study-merlins-place)",
+    photo: "/images/people/zu-shi.webp",
+    twitter: "https://x.com/__zushi",
+    substack: "https://substack.com/@zushi",
   },
 ];
