@@ -346,6 +346,11 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     other: ["https://www.youtube.com/davidshimel", "https://soundcloud.com/fvn-stvff", "https://open.spotify.com/artist/6RD5KbCKJe6q1eZnsozWWl"],
   },
   {
+    name: "Derek Razo",
+    role: "Sales Coach, Fractal Accelerator",
+    photo: "/images/people/derek-razo.webp",
+  },
+  {
     name: "Dorothy Ren",
     role: "Host, Lovelace Labs",
     photo: "/images/people/dorothy-ren.webp",
