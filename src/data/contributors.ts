@@ -740,7 +740,7 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   },
   {
     name: "Sebastian Hodge",
-    role: "FractalU instructor, Collaborative Drawing",
+    role: "Muralist, Fractal Campus",
     photo: "/images/people/sebastian-hodge.webp",
     website: "https://sebastiancooperhodge.com",
     instagram: "https://www.instagram.com/sebastianhodge",

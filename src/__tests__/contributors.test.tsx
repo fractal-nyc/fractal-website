@@ -287,6 +287,13 @@ describe("contributors data", () => {
       "https://sebastiancooperhodge.com",
       "https://www.instagram.com/sebastianhodge",
     ]);
+    expect(CONTRIBUTORS.find((person) => person.name === "Sebastian Hodge")).toEqual({
+      name: "Sebastian Hodge",
+      role: "Muralist, Fractal Campus",
+      photo: "/images/people/sebastian-hodge.webp",
+      website: "https://sebastiancooperhodge.com",
+      instagram: "https://www.instagram.com/sebastianhodge",
+    });
     expect(hrefs("Shantanu Bala")).toEqual([]);
     expect(hrefs("Sue Morrison")).toEqual([]);
   });
