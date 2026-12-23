@@ -119,6 +119,12 @@ describe("Co-Living page — content", () => {
     expect(name.parentElement).toHaveTextContent("Park Slope");
   });
 
+  it("does not show Bergen House on the Where We Live map", () => {
+    renderCoLiving();
+    expect(screen.queryByText("Bergen House")).not.toBeInTheDocument();
+    expect(screen.queryByText("Boerum Hill")).not.toBeInTheDocument();
+  });
+
   it("should use a full-viewport-height top-aligned layout (mobile-first)", () => {
     const { container } = renderCoLiving();
     // Content wrapper is a full-viewport flex column, top-aligned (justify-start).
