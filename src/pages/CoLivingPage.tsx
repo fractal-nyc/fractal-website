@@ -32,6 +32,7 @@ const FEATURED_VIDEO = {
 
 interface InstagramReelItem {
   readonly id: string;
+  /** Full card title for posterAlt and Instagram link accessible names */
   readonly title: string;
   readonly handle: string;
   readonly url: string;
@@ -39,7 +40,13 @@ interface InstagramReelItem {
   readonly posterAlt: string;
   /** Optional local MP4 preview (muted, looping); clicking still opens Instagram. */
   readonly videoSrc?: string;
+  /** When present, visible title is `titleLead` + inline link; `title` remains full phrase for a11y */
+  readonly titleLead?: string;
+  readonly venueLink?: { readonly label: string; readonly href: string };
 }
+
+/** Same destination as The McKibbin Lofts marker in HousingMap. */
+const MERLINS_PLACE_URL = "https://merlins-place.ulyart.chatgpt.site";
 
 const INSTAGRAM_REELS: readonly InstagramReelItem[] = [
   {
@@ -52,13 +59,15 @@ const INSTAGRAM_REELS: readonly InstagramReelItem[] = [
     videoSrc: "/videos/co-living/reel-cohousing-nyc.mp4",
   },
   {
-    id: "Dbq14m-v6Gn",
-    title: "Live with Friends",
+    id: "DhCW1jCvBnv",
+    title: "Karaoke at Merlin's Place",
+    titleLead: "Karaoke at ",
+    venueLink: { label: "Merlin's Place", href: MERLINS_PLACE_URL },
     handle: "@morellomunch",
-    url: "https://www.instagram.com/reel/Dbq14m-v6Gn/",
-    poster: "/images/co-living/reel-live-with-friends.webp",
-    posterAlt: "Live with friends — Instagram Reel by @morellomunch",
-    videoSrc: "/videos/co-living/reel-live-with-friends.mp4",
+    url: "https://www.instagram.com/reel/DhCW1jCvBnv/",
+    poster: "/images/co-living/reel-live-band-karaoke.webp",
+    posterAlt: "Karaoke at Merlin's Place — Instagram Reel by @morellomunch",
+    videoSrc: "/videos/co-living/reel-live-band-karaoke.mp4",
   },
 ];
 
@@ -231,15 +240,17 @@ export function CoLivingPage() {
                 <FadeIn delay={0.15}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {INSTAGRAM_REELS.map((reel) => (
-                      <a
+                      <article
                         key={reel.id}
-                        href={reel.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${reel.title} by ${reel.handle} on Instagram (opens in a new tab)`}
-                        className="group flex flex-col bg-background text-foreground border border-foreground-faint rounded-md overflow-hidden transition-[border-color,transform,box-shadow] duration-200 hover:border-house-co-living-deep motion-safe:hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-house-co-living-light"
+                        className="group flex flex-col bg-background text-foreground border border-foreground-faint rounded-md overflow-hidden transition-[border-color,transform,box-shadow] duration-200 hover:border-house-co-living-deep motion-safe:hover:-translate-y-0.5 hover:shadow-md focus-within:outline-none focus-within:ring-2 focus-within:ring-foreground focus-within:ring-offset-2 focus-within:ring-offset-house-co-living-light"
                       >
-                        <div className="relative aspect-[2/3] w-full overflow-hidden bg-foreground/5">
+                        <a
+                          href={reel.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Watch ${reel.title} reel preview on Instagram (opens in a new tab)`}
+                          className="relative block aspect-[2/3] w-full overflow-hidden bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground"
+                        >
                           {reel.videoSrc && !prefersReducedMotion ? (
                             <ReelPreviewVideo
                               src={reel.videoSrc}
@@ -253,23 +264,42 @@ export function CoLivingPage() {
                               className="h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
                             />
                           )}
-                        </div>
+                        </a>
                         <div className="flex flex-1 flex-col justify-between gap-2 px-4 py-3.5 sm:px-5 border-t border-foreground-faint">
                           <p className="text-body text-foreground leading-snug">
-                            {reel.title}
+                            {reel.venueLink ? (
+                              <>
+                                {reel.titleLead}
+                                <OutboundLink
+                                  href={reel.venueLink.href}
+                                  variant="inline"
+                                  accessibleName={reel.venueLink.label}
+                                >
+                                  {reel.venueLink.label}
+                                </OutboundLink>
+                              </>
+                            ) : (
+                              reel.title
+                            )}
                           </p>
                           <div className="flex items-center justify-between gap-2 pt-0.5">
                             <span className="text-aside text-foreground-muted">
                               {reel.handle}
                             </span>
-                            <span className="inline-flex items-center gap-1.5 text-label text-house-co-living-deep">
+                            <a
+                              href={reel.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Watch ${reel.title} on Instagram (opens in a new tab)`}
+                              className="inline-flex items-center gap-1.5 text-label text-house-co-living-deep rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                            >
                               <SocialIcon kind="instagram" size={14} />
                               Watch
                               <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                            </span>
+                            </a>
                           </div>
                         </div>
-                      </a>
+                      </article>
                     ))}
                   </div>
                 </FadeIn>

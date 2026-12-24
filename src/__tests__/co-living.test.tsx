@@ -156,40 +156,75 @@ describe("Co-Living page — content", () => {
     );
     expect(trailer).toHaveAttribute("allowfullscreen");
 
-    const cohousingReel = screen.getByRole("link", {
-      name: "Cohousing in New York by @gaybritishbear on Instagram (opens in a new tab)",
+    const cohousingPreview = screen.getByRole("link", {
+      name: "Watch Cohousing in New York reel preview on Instagram (opens in a new tab)",
     });
-    expect(cohousingReel).toHaveAttribute(
+    expect(cohousingPreview).toHaveAttribute(
       "href",
       "https://www.instagram.com/reel/DP0736mkfO1/",
     );
-    expect(cohousingReel).toHaveAttribute("target", "_blank");
-    expect(cohousingReel).toHaveAttribute("rel", "noopener noreferrer");
-    expect(cohousingReel.querySelector("video")).toHaveAttribute(
+    expect(cohousingPreview).toHaveAttribute("target", "_blank");
+    expect(cohousingPreview).toHaveAttribute("rel", "noopener noreferrer");
+    expect(cohousingPreview.querySelector("video")).toHaveAttribute(
       "src",
       "/videos/co-living/reel-cohousing-nyc.mp4",
     );
 
-    const friendsReel = screen.getByRole("link", {
-      name: "Live with Friends by @morellomunch on Instagram (opens in a new tab)",
+    const cohousingWatch = screen.getByRole("link", {
+      name: "Watch Cohousing in New York on Instagram (opens in a new tab)",
     });
-    expect(friendsReel).toHaveAttribute(
+    expect(cohousingWatch).toHaveAttribute(
       "href",
-      "https://www.instagram.com/reel/Dbq14m-v6Gn/",
+      "https://www.instagram.com/reel/DP0736mkfO1/",
     );
-    expect(friendsReel).toHaveAttribute("target", "_blank");
-    expect(friendsReel).toHaveAttribute("rel", "noopener noreferrer");
-    expect(friendsReel.querySelector("video")).toHaveAttribute(
+    expect(cohousingWatch).toHaveAttribute("target", "_blank");
+    expect(cohousingWatch).toHaveAttribute("rel", "noopener noreferrer");
+
+    const karaokePreview = screen.getByRole("link", {
+      name: "Watch Karaoke at Merlin's Place reel preview on Instagram (opens in a new tab)",
+    });
+    expect(karaokePreview).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/reel/DhCW1jCvBnv/",
+    );
+    expect(karaokePreview).toHaveAttribute("target", "_blank");
+    expect(karaokePreview).toHaveAttribute("rel", "noopener noreferrer");
+    expect(karaokePreview.querySelector("video")).toHaveAttribute(
       "src",
-      "/videos/co-living/reel-live-with-friends.mp4",
+      "/videos/co-living/reel-live-band-karaoke.mp4",
     );
+
+    const karaokeWatch = screen.getByRole("link", {
+      name: "Watch Karaoke at Merlin's Place on Instagram (opens in a new tab)",
+    });
+    expect(karaokeWatch).toHaveAttribute(
+      "href",
+      "https://www.instagram.com/reel/DhCW1jCvBnv/",
+    );
+    expect(karaokeWatch).toHaveAttribute("target", "_blank");
+    expect(karaokeWatch).toHaveAttribute("rel", "noopener noreferrer");
+
+    const merlinsPlace = screen.getByRole("link", {
+      name: "Merlin's Place (opens in a new tab)",
+    });
+    expect(merlinsPlace).toHaveAttribute(
+      "href",
+      "https://merlins-place.ulyart.chatgpt.site",
+    );
+    expect(merlinsPlace).toHaveAttribute("target", "_blank");
+    expect(merlinsPlace).toHaveAttribute("rel", "noopener noreferrer");
+    expect(merlinsPlace.closest("p")).toHaveTextContent("Karaoke at Merlin's Place");
+    expect(screen.queryByText("Live Band Karaoke")).not.toBeInTheDocument();
+    expect(merlinsPlace.closest("a")?.querySelector("a")).toBeNull();
+    expect(karaokePreview.closest("article")?.querySelectorAll("a a")).toHaveLength(0);
 
     // Featured trailer appears before the two Instagram Reels in DOM order.
     expect(
-      trailer.compareDocumentPosition(cohousingReel) & Node.DOCUMENT_POSITION_FOLLOWING,
+      trailer.compareDocumentPosition(cohousingPreview) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      cohousingReel.compareDocumentPosition(friendsReel) & Node.DOCUMENT_POSITION_FOLLOWING,
+      cohousingPreview.compareDocumentPosition(karaokePreview) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
 });
