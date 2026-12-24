@@ -52,13 +52,13 @@ const INSTAGRAM_REELS: readonly InstagramReelItem[] = [
     videoSrc: "/videos/co-living/reel-cohousing-nyc.mp4",
   },
   {
-    id: "Dbq14m-v6Gn",
-    title: "Live with Friends",
+    id: "DhCW1jCvBnv",
+    title: "Live Band Karaoke",
     handle: "@morellomunch",
-    url: "https://www.instagram.com/reel/Dbq14m-v6Gn/",
-    poster: "/images/co-living/reel-live-with-friends.webp",
-    posterAlt: "Live with friends — Instagram Reel by @morellomunch",
-    videoSrc: "/videos/co-living/reel-live-with-friends.mp4",
+    url: "https://www.instagram.com/reel/DhCW1jCvBnv/",
+    poster: "/images/co-living/reel-live-band-karaoke.webp",
+    posterAlt: "Live Band Karaoke — Instagram Reel by @morellomunch",
+    videoSrc: "/videos/co-living/reel-live-band-karaoke.mp4",
   },
 ];
 

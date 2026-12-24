@@ -170,18 +170,18 @@ describe("Co-Living page — content", () => {
       "/videos/co-living/reel-cohousing-nyc.mp4",
     );
 
-    const friendsReel = screen.getByRole("link", {
-      name: "Live with Friends by @morellomunch on Instagram (opens in a new tab)",
+    const karaokeReel = screen.getByRole("link", {
+      name: "Live Band Karaoke by @morellomunch on Instagram (opens in a new tab)",
     });
-    expect(friendsReel).toHaveAttribute(
+    expect(karaokeReel).toHaveAttribute(
       "href",
-      "https://www.instagram.com/reel/Dbq14m-v6Gn/",
+      "https://www.instagram.com/reel/DhCW1jCvBnv/",
     );
-    expect(friendsReel).toHaveAttribute("target", "_blank");
-    expect(friendsReel).toHaveAttribute("rel", "noopener noreferrer");
-    expect(friendsReel.querySelector("video")).toHaveAttribute(
+    expect(karaokeReel).toHaveAttribute("target", "_blank");
+    expect(karaokeReel).toHaveAttribute("rel", "noopener noreferrer");
+    expect(karaokeReel.querySelector("video")).toHaveAttribute(
       "src",
-      "/videos/co-living/reel-live-with-friends.mp4",
+      "/videos/co-living/reel-live-band-karaoke.mp4",
     );
 
     // Featured trailer appears before the two Instagram Reels in DOM order.
@@ -189,7 +189,7 @@ describe("Co-Living page — content", () => {
       trailer.compareDocumentPosition(cohousingReel) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      cohousingReel.compareDocumentPosition(friendsReel) & Node.DOCUMENT_POSITION_FOLLOWING,
+      cohousingReel.compareDocumentPosition(karaokeReel) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
 });
